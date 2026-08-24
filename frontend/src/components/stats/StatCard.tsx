@@ -33,10 +33,10 @@ export function StatCard({ label, value, variant, icon }: StatCardProps) {
       className={`flex flex-1 items-center justify-between rounded-4xl p-6 ${variantClasses[variant]}`}
     >
       <div>
-        <p className="mb-1 text-xs font-bold uppercase">
+        <p className="mb-4 text-xs font-bold uppercase">
           {label}
         </p>
-        <p className="font-heading text-5xl font-black">{value}</p>
+        <p className="font-heading text-4xl font-black">{value}</p>
       </div>
       <div className="self-end">{iconMap[icon]}</div>
     </div>
