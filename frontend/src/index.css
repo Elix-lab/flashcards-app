@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@import "@fontsource/inter/900.css";
+@import "@fontsource/roboto/100.css";
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/roboto/900.css";
+
+@theme {
+  /* Font */
+  --font-heading: var(--heading);
+  --font-body: var(--body);
+
+  /* Backgrounds */
+  --color-bg: var(--background);
+  --color-bg-orange: var(--background-orange);
+  --color-bg-lavender: var(--background-lavender);
+  --color-bg-dark: var(--background-dark);
+  --color-card: var(--background-card);
+
+  /* Text */
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-text-accent: var(--text-accent);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-card: var(--border-card);
+
+  /* Status / accents */
+  --color-dot-red: #ef4444;
+  --color-dot-purple: #a78bfa;
+  --color-dot-green: #34d399;
+}
+
+:root {
+  /* Fonts */
+  --heading: "Inter", system-ui, sans-serif; 
+  --body: "Roboto", system-ui, sans-serif;
+
+  /* Backgrounds */
+  --background: #fdf6ec;
+  --background-orange: #f5a623;
+  --background-lavender: #d4b5ff;
+  --background-dark: #1e293b;
+  --background-card: #ffffff;
+
+  /* Text */
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --text-inverse: #ffffff;
+  --text-accent: #ffb232;
+
+  /* Borders */
+  --border: #e5e7eb;
+  --border-card: #e5e5e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Backgrounds */
+    --background: #1a1a2e;
+    --background-orange: #e89b1d;
+    --background-lavender: #b494e0;
+    --background-dark: #0f172a;
+
+    /* Text */
+    --text: #f3f4f6;
+    --text-muted: #9ca3af;
+    --text-inverse: #ffffff;
+    --text-accent: #f5a623;
+
+    /* Borders */
+    --border: #374151;
+    --border-card: #1f2937;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-body m-0 p-0
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading
+  }
+}

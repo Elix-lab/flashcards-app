@@ -1,0 +1,30 @@
+import type { Topic } from "../../data/mockData";
+import { TopicCard } from "./TopicCard";
+
+interface TopicsSidebarProps {
+  topics: Topic[];
+}
+
+export function TopicsSidebar({ topics }: TopicsSidebarProps) {
+  return (
+    <aside className="w-64 shrink-0">
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="text-lg font-bold text-primary">Topics</h2>
+        <button className="flex h-7 w-7 items-center justify-center rounded-full text-lg font-medium text-secondary">
+          +
+        </button>
+      </div>
+      <div className="flex flex-col gap-1">
+        {topics.map((topic) => (
+          <TopicCard
+            key={topic.id}
+            name={topic.name}
+            cardCount={topic.cardCount}
+            dotColor={topic.dotColor}
+            isSelected={topic.isSelected}
+          />
+        ))}
+      </div>
+    </aside>
+  );
+}
