@@ -21,9 +21,9 @@ export interface Deck {
 }
 
 export interface Stats {
-  totalCards: number;
-  mastered: number;
-  streak: number;
+  topics: number;
+  decks: number;
+  cards: number;
 }
 
 export const mockTopics: Topic[] = [
@@ -47,7 +47,7 @@ export const mockDeck: Deck = {
 };
 
 export const mockStats: Stats = {
-  totalCards: 2,
-  mastered: 0,
-  streak: 7,
+  topics: 3,
+  decks: 6,
+  cards: 25,
 };
