@@ -19,6 +19,7 @@
   --color-bg-lavender: var(--background-lavender);
   --color-bg-dark: var(--background-dark);
   --color-card: var(--background-card);
+  --color-muted-card: var(--background-muted-card);
 
   /* Text */
   --color-text: var(--text);
@@ -29,6 +30,7 @@
   /* Borders */
   --color-border: var(--border);
   --color-border-card: var(--border-card);
+  --color-border-dark: var(--border-dark);
 
   /* Status / accents */
   --color-dot-red: #ef4444;
@@ -43,10 +45,11 @@
 
   /* Backgrounds */
   --background: #fdf6ec;
-  --background-orange: #f5a623;
+  --background-orange: #ffb232;
   --background-lavender: #d4b5ff;
   --background-dark: #1e293b;
   --background-card: #ffffff;
+  --background-muted-card: #ede7db80;
 
   /* Text */
   --text: #1a1a2e;
@@ -57,6 +60,7 @@
   /* Borders */
   --border: #e5e7eb;
   --border-card: #e5e5e5;
+  --border-dark: #1e293b;
 }
 
 @media (prefers-color-scheme: dark) {

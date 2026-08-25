@@ -2,7 +2,6 @@ export interface Topic {
   id: string;
   name: string;
   cardCount: number;
-  dotColor: "red" | "purple" | "green";
   isSelected: boolean;
 }
 
@@ -27,9 +26,9 @@ export interface Stats {
 }
 
 export const mockTopics: Topic[] = [
-  { id: "1", name: "Design basics", cardCount: 1, dotColor: "red", isSelected: true },
-  { id: "2", name: "Spanish starters", cardCount: 0, dotColor: "purple", isSelected: false },
-  { id: "3", name: "Product thinking", cardCount: 1, dotColor: "green", isSelected: false },
+  { id: "1", name: "Design basics", cardCount: 1, isSelected: true },
+  { id: "2", name: "Spanish starters", cardCount: 0, isSelected: false },
+  { id: "3", name: "Product thinking", cardCount: 1, isSelected: false },
 ];
 
 export const mockDeck: Deck = {
