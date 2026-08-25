@@ -1,15 +1,10 @@
 export function SearchBar() {
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="7" cy="7" r="5" className="stroke-secondary" strokeWidth="1.5" />
-        <path d="M11 11L14 14" className="stroke-secondary" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
+    <div className="flex flex-1 items-center rounded-full border border-border-card bg-card px-4 py-2.5 h-full">
       <input
         type="text"
         placeholder="Search cards..."
-        className="flex-1 bg-transparent text-sm text-primary outline-none"
-        readOnly
+        className="text-sm px-1 text-primary outline-none w-full"
       />
     </div>
   );
