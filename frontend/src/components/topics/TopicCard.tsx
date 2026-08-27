@@ -15,9 +15,9 @@ export function TopicCard({ name, cardCount, isSelected }: TopicCardProps) {
         <span
           className={`inline-block h-2.5 w-2.5 rounded-full ${isSelected ? 'bg-bg-orange': 'bg-bg-orange/50'}`}
         />
-        <span className="text-sm font-semibold text-primary">{name}</span>
+        <span className="text-sm font-semibold">{name}</span>
       </div>
-      <p className="text-xs text-text-muted">{cardCount} cards</p>
+      <p className="text-xs">{cardCount} cards</p>
     </div>
   );
 }

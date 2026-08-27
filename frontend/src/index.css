@@ -40,7 +40,7 @@
 
 :root {
   /* Fonts */
-  --heading: "Inter", system-ui, sans-serif; 
+  --heading: "Inter", system-ui, sans-serif;
   --body: "Roboto", system-ui, sans-serif;
 
   /* Backgrounds */
@@ -70,6 +70,8 @@
     --background-orange: #e89b1d;
     --background-lavender: #b494e0;
     --background-dark: #0f172a;
+    --background-card: #1e293b;
+    --background-muted-card: #18212fb8;
 
     /* Text */
     --text: #f3f4f6;
@@ -80,12 +82,13 @@
     /* Borders */
     --border: #374151;
     --border-card: #1f2937;
+    --border-dark: #f3f4f6;
   }
 }
 
 @layer base {
   body {
-    @apply bg-bg text-text font-body m-0 p-0
+    @apply bg-bg text-text font-body m-0 p-0;
   }
 
   h1,
@@ -94,6 +97,6 @@
   h4,
   h5,
   h6 {
-    @apply font-heading
+    @apply font-heading;
   }
 }
