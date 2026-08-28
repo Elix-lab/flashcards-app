@@ -1,3 +1,7 @@
+/*
+ Main component for the Stats section
+ */
+
 import StatCard from "./StatCard";
 import { useEffect, useState } from "react";
 
@@ -21,10 +25,11 @@ const StatsRow = () => {
         const data = await res.json();
         if (!ignore) {
           setStats(data);
-          console.log(data);
         }
       } catch (error) {
-        console.error(error);
+        if (!ignore) {
+          console.error(error);
+        }
       }
     };
     fetchStats();
@@ -35,9 +40,9 @@ const StatsRow = () => {
 
   return (
     <section className="flex gap-4 py-4">
-      <StatCard stat={stats?.topicsCount} label={'Topics'} />
-      <StatCard stat={stats?.decksCount} label={'Decks'} />
-      <StatCard stat={stats?.cardsCount} label={'Cards'} />
+      <StatCard stat={stats?.topicsCount} label={"Topics"} />
+      <StatCard stat={stats?.decksCount} label={"Decks"} />
+      <StatCard stat={stats?.cardsCount} label={"Cards"} />
     </section>
   );
 };

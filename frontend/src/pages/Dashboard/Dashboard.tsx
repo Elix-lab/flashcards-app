@@ -3,7 +3,7 @@ import { HeroSection } from "../../components/hero/HeroSection";
 import StatsRow from "../../components/stats/StatsRow";
 import { TopicsSidebar } from "../../components/topics/TopicsSidebar";
 import { DeckView } from "../../components/deck/DeckView";
-import { mockTopics, mockDeck, mockStats } from "../../data/mockData";
+import { mockTopics, mockDeck } from "../../data/mockData";
 
 const Dashboard = () => {
   return (

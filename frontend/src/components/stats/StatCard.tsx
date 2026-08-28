@@ -1,41 +1,45 @@
+/* 
+Cards shown in the Stats section
+*/
+
 import { LuBookOpen, LuWalletCards } from "react-icons/lu";
 import { PiCards } from "react-icons/pi";
 
 type StatCardProps = {
-  label: 'Topics'|'Decks'|'Cards'
+  label: "Topics" | "Decks" | "Cards";
   stat: number | undefined;
-}
+};
 
 const variants = {
-  Topics:{
-    style: 'bg-bg-orange',
-    icon: <LuBookOpen strokeWidth={2} size={30}/>,
+  Topics: {
+    style: "bg-bg-orange",
+    icon: <LuBookOpen strokeWidth={2} size={30} />,
   },
   Decks: {
-    style: 'bg-bg-lavender',
-    icon: <LuWalletCards strokeWidth={2} size={30}/>
+    style: "bg-bg-lavender",
+    icon: <LuWalletCards strokeWidth={2} size={30} />,
   },
   Cards: {
     style: "bg-bg-dark text-text-inverse",
-    icon: <PiCards strokeWidth={2} size={30}/>
-  }
-}
+    icon: <PiCards strokeWidth={2} size={30} />,
+  },
+};
 
-const StatCard = ({label, stat}: StatCardProps) => {
-  const {style, icon} = variants[label]
+const StatCard = ({ label, stat }: StatCardProps) => {
+  const { style, icon } = variants[label];
   return (
     <div
       className={`flex flex-1 items-center justify-between rounded-4xl p-6 ${style}`}
     >
       <div>
-        <p className="mb-4 text-xs font-bold uppercase">
-          {label}
+        <p className="mb-4 text-xs font-bold uppercase">{label}</p>
+        <p className="font-heading text-4xl font-black">
+          {!stat ? "..." : stat}
         </p>
-        <p className="font-heading text-4xl font-black">{!stat ? '...' : stat}</p>
       </div>
       <div className="self-end">{icon}</div>
     </div>
   );
-}
+};
 
-export default StatCard
+export default StatCard;
