@@ -4,6 +4,7 @@ const app = express();
 import { connectDB } from "./util/database.js";
 import topicRoutes from "./routes/topics.routes.js";
 import deckRoutes from "./routes/decks.routes.js";
+import statsRoutes from "./routes/stats.routes.js";
 
 // CORS middleware
 app.use((req, res, next) => {
@@ -23,6 +24,7 @@ app.use(express.json())
 app.use('/api/topics', topicRoutes)
 app.use('/api/decks', deckRoutes)
 // app.use('/api/cards', )
+app.use('/api/stats', statsRoutes)
 
 // Server
 const startServer = async () => {

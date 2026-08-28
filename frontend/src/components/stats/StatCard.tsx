@@ -1,44 +1,41 @@
 import { LuBookOpen, LuWalletCards } from "react-icons/lu";
 import { PiCards } from "react-icons/pi";
 
-
-interface StatCardProps {
-  label: string;
-  value: number;
-  variant: "orange" | "lavender" | "dark";
-  icon: "book" | "sparkles" | "flame";
+type StatCardProps = {
+  label: 'Topics'|'Decks'|'Cards'
+  stat: number | undefined;
 }
 
-const variantClasses = {
-  orange: "bg-bg-orange",
-  lavender: "bg-bg-lavender",
-  dark: "bg-bg-dark text-text-inverse",
-};
+const variants = {
+  Topics:{
+    style: 'bg-bg-orange',
+    icon: <LuBookOpen strokeWidth={2} size={30}/>,
+  },
+  Decks: {
+    style: 'bg-bg-lavender',
+    icon: <LuWalletCards strokeWidth={2} size={30}/>
+  },
+  Cards: {
+    style: "bg-bg-dark text-text-inverse",
+    icon: <PiCards strokeWidth={2} size={30}/>
+  }
+}
 
-const iconMap = {
-  book: (
-    <LuBookOpen strokeWidth={2} size={30}/>
-  ),
-  sparkles: (
-    <LuWalletCards strokeWidth={2} size={30}/>
-  ),
-  flame: (
-    <PiCards strokeWidth={2} size={30}/>
-  ),
-};
-
-export function StatCard({ label, value, variant, icon }: StatCardProps) {
+const StatCard = ({label, stat}: StatCardProps) => {
+  const {style, icon} = variants[label]
   return (
     <div
-      className={`flex flex-1 items-center justify-between rounded-4xl p-6 ${variantClasses[variant]}`}
+      className={`flex flex-1 items-center justify-between rounded-4xl p-6 ${style}`}
     >
       <div>
         <p className="mb-4 text-xs font-bold uppercase">
           {label}
         </p>
-        <p className="font-heading text-4xl font-black">{value}</p>
+        <p className="font-heading text-4xl font-black">{!stat ? '...' : stat}</p>
       </div>
-      <div className="self-end">{iconMap[icon]}</div>
+      <div className="self-end">{icon}</div>
     </div>
   );
 }
+
+export default StatCard
