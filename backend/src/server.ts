@@ -3,6 +3,7 @@ import express from "express";
 const app = express();
 import { connectDB } from "./util/database.js";
 import topicRoutes from "./routes/topics.routes.js";
+import deckRoutes from "./routes/decks.routes.js";
 
 // CORS middleware
 app.use((req, res, next) => {
@@ -20,6 +21,8 @@ app.use(express.json())
 
 // Routes
 app.use('/api/topics', topicRoutes)
+app.use('/api/decks', deckRoutes)
+// app.use('/api/cards', )
 
 // Server
 const startServer = async () => {

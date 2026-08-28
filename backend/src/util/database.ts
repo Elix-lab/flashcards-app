@@ -5,7 +5,6 @@ export const connectDB = async () => {
     if(!uri) {
         throw new Error('MONGO_URI variable in .env file is missing')
     }
-
     try {
         await mongoose.connect(uri)
         console.log('MongoDB connected')

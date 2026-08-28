@@ -1,16 +1,11 @@
 import express from 'express'
 import { type Router } from 'express'
+import { createTopic } from '../controllers/topics.controller.js'
+import { createDeck } from '../controllers/decks.controller.js'
 
 const router: Router = express.Router()
 
-router.get('/', (req,res,next) => {
-    res.send('TOPICS')
-})
-
-router.post('/', (req,res,next)=>{
-    res.status(201).json({
-        body: req.body
-    })
-})
+router.post('/', createTopic)
+router.post('/:topicId/decks', createDeck)
 
 export default router
