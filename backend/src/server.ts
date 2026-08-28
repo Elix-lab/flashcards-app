@@ -1,8 +1,8 @@
 import "dotenv/config";
-import http from "http";
 import express from "express";
 const app = express();
 import { connectDB } from "./util/database.js";
+import topicRoutes from "./routes/topics.routes.js";
 
 // CORS middleware
 app.use((req, res, next) => {
@@ -14,6 +14,12 @@ app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   next();
 });
+
+// Allowing to read the req.body 
+app.use(express.json())
+
+// Routes
+app.use('/api/topics', topicRoutes)
 
 // Server
 const startServer = async () => {
