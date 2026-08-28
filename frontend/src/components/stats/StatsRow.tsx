@@ -4,6 +4,7 @@
 
 import StatCard from "./StatCard";
 import { useEffect, useState } from "react";
+import { API_URL } from "../../lib/api";
 
 type Stats = {
   topicsCount: number;
@@ -18,7 +19,7 @@ const StatsRow = () => {
     let ignore = false;
     const fetchStats = async () => {
       try {
-        const res = await fetch("http://localhost:8080/api/stats");
+        const res = await fetch(`${API_URL}/stats`);
         if (!res.ok) {
           throw new Error(`Error: ${res.status}`);
         }

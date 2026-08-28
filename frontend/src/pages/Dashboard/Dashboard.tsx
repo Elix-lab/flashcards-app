@@ -1,9 +1,9 @@
 import { Navbar } from "../../components/navbar/Navbar";
 import { HeroSection } from "../../components/hero/HeroSection";
 import StatsRow from "../../components/stats/StatsRow";
-import { TopicsSidebar } from "../../components/topics/TopicsSidebar";
+import TopicsSidebar from "../../components/topics/TopicsSidebar";
 import { DeckView } from "../../components/deck/DeckView";
-import { mockTopics, mockDeck } from "../../data/mockData";
+import { mockDeck } from "../../data/mockData";
 
 const Dashboard = () => {
   return (
@@ -12,7 +12,7 @@ const Dashboard = () => {
       <HeroSection />
       <StatsRow />
       <section className="flex gap-8 py-6">
-        <TopicsSidebar topics={mockTopics} />
+        <TopicsSidebar />
         <DeckView deck={mockDeck} />
       </section>
     </div>

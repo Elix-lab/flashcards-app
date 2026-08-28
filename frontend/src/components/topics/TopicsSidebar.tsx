@@ -1,11 +1,47 @@
-import type { Topic } from "../../data/mockData";
-import { TopicCard } from "./TopicCard";
+import { useState, useEffect } from "react";
+import { API_URL } from "../../lib/api";
+import TopicCard from "./TopicCard";
 
-interface TopicsSidebarProps {
-  topics: Topic[];
-}
+type Topic = {
+  createdAt: string;
+  description: string;
+  name: string;
+  updatedAt: string;
+  _id: string;
+  decksCount: number
+};
 
-export function TopicsSidebar({ topics }: TopicsSidebarProps) {
+const TopicsSidebar = () => {
+  const [topics, setTopics] = useState<Topic[] | null>(null);
+  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+
+  const handleSelect = (topicId: string) => {
+    setSelectedTopic(topicId);
+  };
+
+  useEffect(() => {
+    let ignore = false;
+    const fetchTopics = async () => {
+      try {
+        const res = await fetch(`${API_URL}/topics`);
+        if (!res.ok) {
+          throw new Error(`Error: ${res.status}`);
+        }
+        const data = await res.json();
+        if (!ignore) {
+          setTopics(data);
+          console.log(data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchTopics();
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
   return (
     <aside className="w-64 shrink-0">
       <div className="mb-3 flex items-center justify-between">
@@ -15,15 +51,18 @@ export function TopicsSidebar({ topics }: TopicsSidebarProps) {
         </button>
       </div>
       <div className="flex flex-col gap-y-2.5">
-        {topics.map((topic) => (
-          <TopicCard
-            key={topic.id}
-            name={topic.name}
-            cardCount={topic.cardCount}
-            isSelected={topic.isSelected}
-          />
-        ))}
+        {topics &&
+          topics.map((topic) => (
+            <TopicCard
+              key={topic._id}
+              topic={topic}
+              isSelected={selectedTopic === topic._id}
+              onSelect={handleSelect}
+            />
+          ))}
       </div>
     </aside>
   );
-}
+};
+
+export default TopicsSidebar;
