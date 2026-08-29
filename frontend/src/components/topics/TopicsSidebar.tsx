@@ -52,11 +52,11 @@ const TopicsSidebar = () => {
       </div>
       <div className="flex flex-col gap-y-2.5">
         {topics &&
-          topics.map((topic) => (
+          topics.map((topic,index) => (
             <TopicCard
               key={topic._id}
               topic={topic}
-              isSelected={selectedTopic === topic._id}
+              isSelected={selectedTopic ? selectedTopic === topic._id: index===0}
               onSelect={handleSelect}
             />
           ))}
