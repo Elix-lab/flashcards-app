@@ -1,10 +1,10 @@
 import { LuPencil, LuTrash2 } from "react-icons/lu";
 
-interface DeckHeaderProps {
-  name: string;
-}
+// interface TopicHeaderProps {
+//   name: string;
+// }
 
-export function DeckHeader({ name }: DeckHeaderProps) {
+export function TopicHeader({ name }) {
   return (
     <div className="flex items-center gap-3 [&>div>button]:hover:bg-muted-card">
       <h2 className="font-heading text-2xl font-black text-primary">{name}</h2>

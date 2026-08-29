@@ -10,13 +10,22 @@ type Topic = {
   _id: string;
   decksCount: number
 };
+type TopicSidebarProps = {
+  topicHandler: (topicId:string) => void;
+  selectedTopic: string | null
+}
 
-const TopicsSidebar = () => {
+const TopicsSidebar = ({topicHandler, selectedTopic}: TopicSidebarProps) => {
   const [topics, setTopics] = useState<Topic[] | null>(null);
-  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+
+  useEffect(()=>{
+    if(!selectedTopic && topics && topics.length > 0){
+      topicHandler(topics[0]._id)
+    }
+  },[topics, selectedTopic, topicHandler])
 
   const handleSelect = (topicId: string) => {
-    setSelectedTopic(topicId);
+    topicHandler(topicId);
   };
 
   useEffect(() => {
@@ -30,7 +39,6 @@ const TopicsSidebar = () => {
         const data = await res.json();
         if (!ignore) {
           setTopics(data);
-          console.log(data);
         }
       } catch (error) {
         console.error(error);
@@ -56,7 +64,7 @@ const TopicsSidebar = () => {
             <TopicCard
               key={topic._id}
               topic={topic}
-              isSelected={selectedTopic ? selectedTopic === topic._id: index===0}
+              isSelected={selectedTopic ? selectedTopic === topic._id : index===0}
               onSelect={handleSelect}
             />
           ))}

@@ -23,7 +23,21 @@ export const getTopics = async (req: Request, res: Response) => {
     )
 
     res.status(200).json(topicsWithCounts)
-  } catch (err) {
-    res.status(500).json({ message: 'Error al obtener los topics', error: err })
+  } catch (error) {
+    res.status(500).json({ message: 'Error getting topics', error: error })
+  }
+}
+
+export const getDecksByTopic = async (req:Request, res: Response) => {
+  try {
+  const {topicId} = req.params
+  if(!topicId) {
+    return res.status(400).json({message: 'No topicId found in the URL'})
+  }
+    const decks = await Deck.find({topic: topicId})
+    res.status(200).json(decks)
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({message: 'Error getting decks from this topic', error:error})
   }
 }

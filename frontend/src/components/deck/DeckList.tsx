@@ -1,0 +1,37 @@
+import DeckItem from "./DeckItem";
+import type { Deck } from "../../types";
+
+const DeckList = ({decks}: {decks: Deck[]}) => {
+  return(
+    <div className="flex flex-col gap-2">
+      {decks && decks.map((deck, index)=>(
+        <DeckItem key={deck._id} index={index} name={deck.name} description={deck.description}/>
+      ))}
+    </div>
+  )
+};
+
+export default DeckList;
+
+// import type { FlashCard } from "../../data/mockData";
+// import { DeckItem } from "./DeckItem";
+
+// interface DeckListProps {
+//   cards: FlashCard[];
+// }
+
+// export function DeckList({ decks }) {
+//   return (
+//     <div className="flex flex-col gap-2">
+//       {decks.map((deck, index) => (
+//         <DeckItem
+//           key={deck.id}
+//           index={index + 1}
+//           question={deck}
+//           answer={deck.answer}
+//           status={deck.status}
+//         />
+//       ))}
+//     </div>
+//   );
+// }
