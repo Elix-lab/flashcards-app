@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import type { Topic } from "../../types";
 import { API_URL } from "../../lib/api";
 import { LuPlus } from "react-icons/lu";
+import { ImSpinner2 } from "react-icons/im";
 
 const Dashboard = () => {
   const [topics, setTopics] = useState<Topic[] | null>(null);
@@ -53,7 +54,7 @@ const Dashboard = () => {
         <HeroSection />
         <StatsRow />
         <section className="flex justify-center gap-8 py-6">
-          <span className="text-2xl font-bold animate-pulse">Loading...</span>
+          <span className="text-2xl font-bold animate-pulse"><ImSpinner2 size={36} className="animate-spin"/></span>
         </section>
       </div>
     );
@@ -83,7 +84,7 @@ const Dashboard = () => {
       <section className="flex justify-center gap-8 py-6">
         {topics?.length === 0 ? (
           <div className="flex flex-col items-center gap-3">
-            <h2 className="text-4xl font-bold tracking-tighter">
+            <h2 className="text-4xl font-bold">
               Add a new topic
             </h2>
             <button className="flex items-center gap-2 rounded-full bg-bg-orange px-4 py-2 text-sm font-semibold shadow-[4px_4px_0_var(--border-dark)] cursor-pointer hover:translate-y-0.5 transition hover:shadow-none">

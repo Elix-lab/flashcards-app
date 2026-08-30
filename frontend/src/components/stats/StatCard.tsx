@@ -4,37 +4,43 @@ Cards shown in the Stats section
 
 import { LuBookOpen, LuWalletCards } from "react-icons/lu";
 import { PiCards } from "react-icons/pi";
+import { ImSpinner2 } from "react-icons/im";
 
-type StatCardProps = {
+export type StatCardProps = {
   label: "Topics" | "Decks" | "Cards";
   stat: number | undefined;
+  isLoading: boolean;
+  isError: boolean;
 };
 
 const variants = {
   Topics: {
+    label: "Topics",
     style: "bg-bg-orange",
     icon: <LuBookOpen strokeWidth={2} size={30} />,
   },
   Decks: {
+    label: "Decks",
     style: "bg-bg-lavender",
     icon: <LuWalletCards strokeWidth={2} size={30} />,
   },
   Cards: {
+    label: "Cards",
     style: "bg-bg-dark text-text-inverse",
     icon: <PiCards strokeWidth={2} size={30} />,
   },
 };
 
-const StatCard = ({ label, stat }: StatCardProps) => {
+const StatCard = ({ label, stat, isLoading, isError }: StatCardProps) => {
   const { style, icon } = variants[label];
   return (
     <div
-      className={`flex flex-1 items-center justify-between rounded-4xl p-6 ${style}`}
+      className={`flex flex-1 items-center justify-between rounded-4xl p-6 ${style} h-30`}
     >
-      <div>
+      <div className="flex flex-col justify-between h-full">
         <p className="mb-4 text-xs font-bold uppercase">{label}</p>
         <p className="font-heading text-4xl font-black">
-          {!stat ? "..." : stat}
+          {isError ? "..." : isLoading ? <ImSpinner2 size={36} className="animate-spin"/> : stat}
         </p>
       </div>
       <div className="self-end">{icon}</div>
