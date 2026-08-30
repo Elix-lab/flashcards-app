@@ -1,48 +1,27 @@
-import { useState, useEffect } from "react";
-import { API_URL } from "../../lib/api";
+import { useEffect } from "react";
 import TopicCard from "./TopicCard";
 import type { Topic } from "../../types";
 
-
 type TopicSidebarProps = {
+  topics: Topic[]|null;
   topicHandler: (topic: Topic) => void;
-  selectedTopic: string | null
-}
+  selectedTopic: string | null;
+};
 
-const TopicsSidebar = ({topicHandler, selectedTopic}: TopicSidebarProps) => {
-  const [topics, setTopics] = useState<Topic[] | null>(null);
-
-  useEffect(()=>{
-    if(!selectedTopic && topics && topics.length > 0){
-      topicHandler(topics[0])
+const TopicsSidebar = ({
+  topics,
+  topicHandler,
+  selectedTopic,
+}: TopicSidebarProps) => {
+  useEffect(() => {
+    if (!selectedTopic && topics && topics.length > 0) {
+      topicHandler(topics[0]);
     }
-  },[topics, selectedTopic, topicHandler])
+  }, [topics, selectedTopic, topicHandler]);
 
   const handleSelect = (topic: Topic) => {
     topicHandler(topic);
   };
-
-  useEffect(() => {
-    let ignore = false;
-    const fetchTopics = async () => {
-      try {
-        const res = await fetch(`${API_URL}/topics`);
-        if (!res.ok) {
-          throw new Error(`Error: ${res.status}`);
-        }
-        const data = await res.json();
-        if (!ignore) {
-          setTopics(data);
-        }
-      } catch (error) {
-        console.error(error);
-      }
-    };
-    fetchTopics();
-    return () => {
-      ignore = true;
-    };
-  }, []);
 
   return (
     <aside className="w-64 shrink-0">
@@ -54,11 +33,13 @@ const TopicsSidebar = ({topicHandler, selectedTopic}: TopicSidebarProps) => {
       </div>
       <div className="flex flex-col gap-y-2.5">
         {topics &&
-          topics.map((topic,index) => (
+          topics.map((topic: Topic, index: number) => (
             <TopicCard
               key={topic._id}
               topic={topic}
-              isSelected={selectedTopic ? selectedTopic === topic._id : index===0}
+              isSelected={
+                selectedTopic ? selectedTopic === topic._id : index === 0
+              }
               onSelect={handleSelect}
             />
           ))}

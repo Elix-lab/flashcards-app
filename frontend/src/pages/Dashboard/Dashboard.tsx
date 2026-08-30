@@ -3,16 +3,76 @@ import { HeroSection } from "../../components/hero/HeroSection";
 import { DeckView } from "../../components/deck/DeckView";
 import { Navbar } from "../../components/navbar/Navbar";
 import StatsRow from "../../components/stats/StatsRow";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Topic } from "../../types";
-
-
+import { API_URL } from "../../lib/api";
+import { LuPlus } from "react-icons/lu";
 
 const Dashboard = () => {
+  const [topics, setTopics] = useState<Topic[] | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
+  const [error, setError] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const topicHandler = (topic:Topic) => {
-    setSelectedTopic(topic)
+  useEffect(() => {
+    let ignore = false;
+    setIsLoading(true);
+    setError(false);
+    const fetchTopics = async () => {
+      try {
+        const res = await fetch(`${API_URL}/topics`);
+        if (!res.ok) {
+          throw new Error(`Error: ${res.status}`);
+        }
+        const data = await res.json();
+        if (!ignore) {
+          setError(false);
+          setTopics(data);
+          setIsLoading(false);
+        }
+      } catch (error) {
+        console.error(error);
+        setIsLoading(false);
+        setError(true);
+      }
+    };
+    fetchTopics();
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  const topicHandler = (topic: Topic) => {
+    setSelectedTopic(topic);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="max-w-6xl mx-auto">
+        <Navbar />
+        <HeroSection />
+        <StatsRow />
+        <section className="flex justify-center gap-8 py-6">
+          <span className="text-2xl font-bold animate-pulse">Loading...</span>
+        </section>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="max-w-6xl mx-auto">
+        <Navbar />
+        <HeroSection />
+        <StatsRow />
+        <section className="flex justify-center gap-8 py-6">
+          <span className="text-text-error">
+            An Error has occurred while loading the topics. (Please try
+            refreshing the page.)
+          </span>
+        </section>
+      </div>
+    );
   }
 
   return (
@@ -20,9 +80,27 @@ const Dashboard = () => {
       <Navbar />
       <HeroSection />
       <StatsRow />
-      <section className="flex gap-8 py-6">
-        <TopicsSidebar topicHandler={topicHandler} selectedTopic={selectedTopic?._id ?? null}/>
-        {/* <DeckView selectedTopic={selectedTopic}/> */}
+      <section className="flex justify-center gap-8 py-6">
+        {topics?.length === 0 ? (
+          <div className="flex flex-col items-center gap-3">
+            <h2 className="text-4xl font-bold tracking-tighter">
+              Add a new topic
+            </h2>
+            <button className="flex items-center gap-2 rounded-full bg-bg-orange px-4 py-2 text-sm font-semibold shadow-[4px_4px_0_var(--border-dark)] cursor-pointer hover:translate-y-0.5 transition hover:shadow-none">
+              <LuPlus />
+              New Topic
+            </button>
+          </div>
+        ) : (
+          <>
+            <TopicsSidebar
+              topics={topics}
+              topicHandler={topicHandler}
+              selectedTopic={selectedTopic?._id ?? null}
+            />
+            <DeckView selectedTopic={selectedTopic} />
+          </>
+        )}
       </section>
     </div>
   );

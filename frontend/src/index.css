@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 @import "@fontsource/inter/900.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/200.css";
+@import "@fontsource/inter/100.css";
 @import "@fontsource/roboto/100.css";
 @import "@fontsource/roboto/300.css";
 @import "@fontsource/roboto/400.css";
@@ -26,6 +32,7 @@
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
   --color-text-accent: var(--text-accent);
+  --color-text-error: var(--text-error);
 
   /* Borders */
   --color-border: var(--border);
@@ -56,6 +63,7 @@
   --text-muted: #6b7280;
   --text-inverse: #ffffff;
   --text-accent: #ffb232;
+  --text-error: #dc2a2a;
 
   /* Borders */
   --border: #e5e7eb;
@@ -98,5 +106,6 @@
   h5,
   h6 {
     @apply font-heading;
+    font-weight: 500;
   }
 }
