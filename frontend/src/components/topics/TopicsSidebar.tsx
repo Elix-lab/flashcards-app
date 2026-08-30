@@ -1,17 +1,11 @@
 import { useState, useEffect } from "react";
 import { API_URL } from "../../lib/api";
 import TopicCard from "./TopicCard";
+import type { Topic } from "../../types";
 
-type Topic = {
-  createdAt: string;
-  description: string;
-  name: string;
-  updatedAt: string;
-  _id: string;
-  decksCount: number
-};
+
 type TopicSidebarProps = {
-  topicHandler: (topicId:string) => void;
+  topicHandler: (topic: Topic) => void;
   selectedTopic: string | null
 }
 
@@ -20,12 +14,12 @@ const TopicsSidebar = ({topicHandler, selectedTopic}: TopicSidebarProps) => {
 
   useEffect(()=>{
     if(!selectedTopic && topics && topics.length > 0){
-      topicHandler(topics[0]._id)
+      topicHandler(topics[0])
     }
   },[topics, selectedTopic, topicHandler])
 
-  const handleSelect = (topicId: string) => {
-    topicHandler(topicId);
+  const handleSelect = (topic: Topic) => {
+    topicHandler(topic);
   };
 
   useEffect(() => {

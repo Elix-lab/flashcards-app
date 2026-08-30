@@ -7,3 +7,12 @@ export type Deck = {
   updatedAt: string;
   __v: number;
 };
+
+export type Topic = {
+  createdAt: string;
+  description: string;
+  name: string;
+  updatedAt: string;
+  _id: string;
+  decksCount: number;
+};

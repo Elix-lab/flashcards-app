@@ -1,23 +1,14 @@
 // import type { Deck } from "../../data/mockData";
-// import { TopicHeader } from "./TopicHeader";
-// import { SearchBar } from "./SearchBar";
-// import { LuPlus } from "react-icons/lu";
+import { TopicHeader } from "./TopicHeader";
+import { SearchBar } from "./SearchBar";
+import { LuPlus } from "react-icons/lu";
 import { useEffect, useState } from "react";
 import { API_URL } from "../../lib/api";
 import DeckList from "./DeckList";
-import type { Deck } from "../../types";
-
-// type Topic = {
-//   createdAt: string;
-//   description: string;
-//   name: string;
-//   updatedAt: string;
-//   _id: string;
-//   decksCount: number;
-// };
+import type { Deck, Topic } from "../../types";
 
 type DeckViewProps = {
-  selectedTopic: string | null;
+  selectedTopic: Topic | null;
 };
 
 export function DeckView({ selectedTopic }: DeckViewProps) {
@@ -28,7 +19,9 @@ export function DeckView({ selectedTopic }: DeckViewProps) {
 
     const fetchDecks = async () => {
       try {
-        const res = await fetch(`${API_URL}/topics/${selectedTopic}/decks`);
+        const res = await fetch(
+          `${API_URL}/topics/${selectedTopic?._id}/decks`,
+        );
         if (!res.ok) {
           throw new Error(`Error: ${res.status}`);
         }
@@ -51,12 +44,14 @@ export function DeckView({ selectedTopic }: DeckViewProps) {
     };
   }, [selectedTopic]);
 
-  return decks ? (
+  return selectedTopic ? (
     <div className="flex-1">
-      {/* <div className="mb-3 flex items-start justify-between">
+      <div className="mb-3 flex items-start justify-between">
         <div>
-          <TopicHeader name={deck.name} />
-          <p className="mt-1 text-sm text-text-muted">{deck.description}</p>
+          <TopicHeader
+            topicName={selectedTopic?.name ?? null}
+            topicDescription={selectedTopic?.description ?? null}
+          />
         </div>
         <button className="flex items-center gap-2 rounded-full bg-bg-orange px-4 py-2 text-sm font-semibold shadow-[4px_4px_0_var(--border-dark)] cursor-pointer hover:translate-y-0.5 transition hover:shadow-none">
           <LuPlus />
@@ -69,9 +64,9 @@ export function DeckView({ selectedTopic }: DeckViewProps) {
         <button className="flex items-center gap-2 h-full rounded-full border border-dark bg-card px-4 py-2.5 text-sm font-semibold hover:bg-muted-card transition-colors cursor-pointer">
           Search
         </button>
-      </div> */}
+      </div>
 
-      <DeckList decks={decks} />
+      {decks ? <DeckList decks={decks} /> : null}
     </div>
   ) : null;
 }

@@ -14,11 +14,11 @@ const TopicCard = ({
 }: {
   topic: Topic;
   isSelected: boolean;
-  onSelect: (topicId:string)=>void
+  onSelect: (topic: Topic)=>void
 }) => {
   return (
     <div
-      onClick={() => onSelect(topic._id)}
+      onClick={() => onSelect(topic)}
       className={`cursor-pointer rounded-3xl border px-4 py-3 transition-all hover:-translate-y-0.5 ${
         isSelected
           ? "border-border-dark bg-card shadow-[3px_3px_0_var(--border-dark)]"
