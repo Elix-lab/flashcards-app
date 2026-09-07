@@ -11,7 +11,7 @@ export type Deck = {
 export type Topic = {
   createdAt: string;
   description: string;
-  name: string;
+  title: string;
   updatedAt: string;
   _id: string;
   decksCount: number;

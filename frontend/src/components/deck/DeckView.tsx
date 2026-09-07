@@ -49,11 +49,11 @@ export function DeckView({ selectedTopic }: DeckViewProps) {
       <div className="mb-3 flex items-start justify-between">
         <div>
           <TopicHeader
-            topicName={selectedTopic?.name ?? null}
+            topicName={selectedTopic?.title ?? null}
             topicDescription={selectedTopic?.description ?? null}
           />
         </div>
-        <button className="flex items-center gap-2 rounded-full bg-bg-orange px-4 py-2 text-sm font-semibold shadow-[4px_4px_0_var(--border-dark)] cursor-pointer hover:translate-y-0.5 transition hover:shadow-none">
+        <button className="flex items-center gap-2 rounded-full bg-bg-orange px-4 py-2 text-sm font-semibold shadow-[4px_4px_0_var(--border-dark)] cursor-pointer text-text-inverse hover:translate-y-0.5 transition hover:shadow-none">
           <LuPlus />
           New Deck
         </button>

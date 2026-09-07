@@ -1,7 +1,7 @@
 import mongoose, { Schema, model } from "mongoose";
 
 const topicSchema = new Schema({
-  name: {
+  title: {
     type: String,
     required: true,
     trim: true,

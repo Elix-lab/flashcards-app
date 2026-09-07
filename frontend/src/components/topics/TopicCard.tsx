@@ -1,11 +1,4 @@
-type Topic = {
-  createdAt: string;
-  description: string;
-  name: string;
-  updatedAt: string;
-  _id: string;
-  decksCount: number
-};
+import type { Topic } from "../../types";
 
 
 const TopicCard = ({
@@ -30,7 +23,7 @@ const TopicCard = ({
         <span
           className={`inline-block h-2.5 w-2.5 rounded-full ${isSelected ? "bg-bg-orange" : "bg-bg-orange/50"}`}
         />
-        <span className="text-sm font-semibold">{topic.name}</span>
+        <span className="text-sm font-semibold">{topic.title}</span>
       </div>
       <p className="text-xs">{topic.decksCount} cards</p>
     </div>
