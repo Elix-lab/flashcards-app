@@ -5,7 +5,7 @@ export function HeroSection() {
         ✨A little practice, every day
       </span>
 
-      <h1 className="text-6xl font-black text-primary md:text-7xl">
+      <h1 className="text-6xl font-black md:text-7xl">
         Make
         <br />
         knowledge{" "}

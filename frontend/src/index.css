@@ -7,6 +7,7 @@
 @import "@fontsource/inter/300.css";
 @import "@fontsource/inter/200.css";
 @import "@fontsource/inter/100.css";
+
 @import "@fontsource/roboto/100.css";
 @import "@fontsource/roboto/300.css";
 @import "@fontsource/roboto/400.css";
@@ -14,35 +15,71 @@
 @import "@fontsource/roboto/700.css";
 @import "@fontsource/roboto/900.css";
 
-@theme {
-  /* Font */
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Fonts */
   --font-heading: var(--heading);
   --font-body: var(--body);
 
-  /* Backgrounds */
-  --color-bg: var(--background);
+  /* Main shadcn colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Your custom colors */
   --color-bg-orange: var(--background-orange);
   --color-bg-lavender: var(--background-lavender);
   --color-bg-dark: var(--background-dark);
-  --color-card: var(--background-card);
   --color-muted-card: var(--background-muted-card);
 
-  /* Text */
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
   --color-text-accent: var(--text-accent);
   --color-text-error: var(--text-error);
 
-  /* Borders */
-  --color-border: var(--border);
   --color-border-card: var(--border-card);
   --color-border-dark: var(--border-dark);
 
-  /* Status / accents */
   --color-dot-red: #ef4444;
   --color-dot-purple: #a78bfa;
   --color-dot-green: #34d399;
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
@@ -50,7 +87,7 @@
   --heading: "Inter", system-ui, sans-serif;
   --body: "Roboto", system-ui, sans-serif;
 
-  /* Backgrounds */
+  /* Your original colors */
   --background: #fdf6ec;
   --background-orange: #ffb232;
   --background-lavender: #d4b5ff;
@@ -58,22 +95,48 @@
   --background-card: #ffffff;
   --background-muted-card: #ede7db9c;
 
-  /* Text */
   --text: #1a1a2e;
   --text-muted: #6b7280;
   --text-inverse: #ffffff;
   --text-accent: #ffb232;
   --text-error: #dc2a2a;
 
-  /* Borders */
-  --border: #e5e7eb;
   --border-card: #e5e5e5;
   --border-dark: #1e293b;
+
+  /* shadcn semantic variables */
+  --foreground: #1a1a2e;
+
+  --card: #ffffff;
+  --card-foreground: #1a1a2e;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a1a2e;
+
+  --primary: #ffb232;
+  --primary-foreground: #1a1a2e;
+
+  --secondary: #ede7db;
+  --secondary-foreground: #1a1a2e;
+
+  --muted: #ede7db;
+  --muted-foreground: #6b7280;
+
+  --accent: #d4b5ff;
+  --accent-foreground: #1a1a2e;
+
+  --destructive: #dc2a2a;
+
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #ffb232;
+
+  --radius: 0.625rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Backgrounds */
+    /* Your original dark colors */
     --background: #1a1a2e;
     --background-orange: #e89b1d;
     --background-lavender: #b494e0;
@@ -81,22 +144,51 @@
     --background-card: #1e293b;
     --background-muted-card: #18212fb8;
 
-    /* Text */
     --text: #f3f4f6;
     --text-muted: #9ca3af;
     --text-inverse: #ffffff;
     --text-accent: #f5a623;
+    --text-error: #dc2a2a;
 
-    /* Borders */
-    --border: #374151;
     --border-card: #1f2937;
     --border-dark: #f3f4f6;
+
+    /* shadcn semantic variables */
+    --foreground: #f3f4f6;
+
+    --card: #1e293b;
+    --card-foreground: #f3f4f6;
+
+    --popover: #1e293b;
+    --popover-foreground: #f3f4f6;
+
+    --primary: #f5a623;
+    --primary-foreground: #1a1a2e;
+
+    --secondary: #243662;
+    --secondary-foreground: #f3f4f6;
+
+    --muted: #243662;
+    --muted-foreground: #9ca3af;
+
+    --accent: #b494e0;
+    --accent-foreground: #1a1a2e;
+
+    --destructive: #dc2a2a;
+
+    --border: #374151;
+    --input: #374151;
+    --ring: #f5a623;
   }
 }
 
 @layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
   body {
-    @apply bg-bg text-text font-body m-0 p-0;
+    @apply bg-background text-foreground font-body m-0 p-0;
   }
 
   h1,

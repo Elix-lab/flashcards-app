@@ -4,7 +4,7 @@ export function SearchBar() {
       <input
         type="text"
         placeholder="Search decks..."
-        className="text-sm px-1 text-primary outline-none w-full"
+        className="text-sm px-1 outline-none w-full"
       />
     </div>
   );
