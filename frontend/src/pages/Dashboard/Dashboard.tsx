@@ -10,10 +10,10 @@ import { LuPlus } from "react-icons/lu";
 import { ImSpinner2 } from "react-icons/im";
 
 const Dashboard = () => {
-  const [topics, setTopics] = useState<Topic[] | null>(null);
+  const [topics, setTopics] = useState<Topic[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [error, setError] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     let ignore = false;

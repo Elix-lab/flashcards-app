@@ -3,7 +3,7 @@ import TopicCard from "./TopicCard";
 import type { Topic } from "../../types";
 
 type TopicSidebarProps = {
-  topics: Topic[]|null;
+  topics: Topic[];
   topicHandler: (topic: Topic) => void;
   selectedTopic: string | null;
 };
@@ -14,7 +14,7 @@ const TopicsSidebar = ({
   selectedTopic,
 }: TopicSidebarProps) => {
   useEffect(() => {
-    if (!selectedTopic && topics && topics.length > 0) {
+    if (!selectedTopic) {
       topicHandler(topics[0]);
     }
   }, [topics, selectedTopic, topicHandler]);
