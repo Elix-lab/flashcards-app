@@ -26,7 +26,7 @@ const variants = {
   },
   Cards: {
     label: "Cards",
-    style: "bg-bg-dark",
+    style: "bg-bg-dark text-text-inverse dark:text-text",
     icon: <PiCards strokeWidth={2} size={30} />,
   },
 };

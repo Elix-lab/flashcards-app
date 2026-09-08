@@ -1,4 +1,3 @@
-// import type { Deck } from "../../data/mockData";
 import { TopicHeader } from "./TopicHeader";
 import { SearchBar } from "./SearchBar";
 import { LuPlus } from "react-icons/lu";

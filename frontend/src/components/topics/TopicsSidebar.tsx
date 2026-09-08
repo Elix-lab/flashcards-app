@@ -12,6 +12,8 @@ import {
   PopoverTrigger,
 } from "#components/ui/popover";
 import { Button } from "#components/ui/button";
+import { API_URL } from "#lib/api";
+import { ImSpinner2 } from "react-icons/im";
 
 // Types
 type TopicSidebarProps = {
@@ -39,6 +41,8 @@ const TopicsSidebar = ({
     title: string;
     description: string;
   }>(initialFormData);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
 
   // Handlers
   const handleChange = (
@@ -48,6 +52,30 @@ const TopicsSidebar = ({
   };
   const handleSelect = (topic: Topic) => {
     topicHandler(topic);
+  };
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      setIsError(false);
+      setIsLoading(true);
+      const res = await fetch(`${API_URL}/topics`, {
+        method: "post",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) {
+        setIsLoading(false);
+        setIsError(true);
+        throw new Error(`Error: ${res.status}}`);
+      }
+      setIsError(false)
+      setIsLoading(false)
+      setFormData(initialFormData)
+    } catch (error) {
+      console.error(error)
+      setIsLoading(false)
+      setIsError(true)
+    }
   };
 
   // First Topic is selected if the user didn't select any topic manually
@@ -73,8 +101,7 @@ const TopicsSidebar = ({
           />
           <PopoverContent align="center" className="p-6">
             <form
-              action="/api/topics"
-              method="post"
+              onSubmit={handleSubmit}
               className="flex flex-col justify-center gap-1.5 font-medium text-sm"
             >
               <span className="font-semibold uppercase text-base">
@@ -92,7 +119,7 @@ const TopicsSidebar = ({
                 </div>
                 <input
                   type="text"
-                  name="topicTitle"
+                  name="title"
                   id="title"
                   maxLength={titleMaxLength}
                   className="border border-border rounded-lg bg-card px-3 py-2.5 h-10"
@@ -114,7 +141,7 @@ const TopicsSidebar = ({
                   </span>
                 </div>
                 <textarea
-                  name="topicdDscription"
+                  name="description"
                   id="description"
                   rows={3}
                   maxLength={descriptionMaxLength}
@@ -124,9 +151,10 @@ const TopicsSidebar = ({
                 />
               </div>
               {/* Create Topic button */}
-              <Button type="submit" className="mt-2 cursor-pointer">
-                Create
+              <Button type="submit" className="mt-2 cursor-pointer" disabled={isLoading}>
+                {isLoading ? <span className="text-2xl font-bold animate-pulse"><ImSpinner2 size={36} className="animate-spin"/></span> : 'Create'}
               </Button>
+              {isError ? <p className="mx-auto text-xs text-text-error">Error creating Topic. Please try again</p> : null}
             </form>
           </PopoverContent>
         </Popover>
