@@ -1,6 +1,6 @@
 export type Deck = {
   _id: string;
-  name: string;
+  title: string;
   description: string;
   topic: string;
   createdAt: string;

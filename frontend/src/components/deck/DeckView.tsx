@@ -5,6 +5,12 @@ import { useEffect, useState } from "react";
 import { API_URL } from "../../lib/api";
 import DeckList from "./DeckList";
 import type { Deck, Topic } from "../../types";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "#components/ui/popover";
+import TopicAndDeckForm from "#components/TopicAndDeckForm";
 
 type DeckViewProps = {
   selectedTopic: Topic | null;
@@ -52,10 +58,19 @@ export function DeckView({ selectedTopic }: DeckViewProps) {
             topicDescription={selectedTopic?.description ?? null}
           />
         </div>
-        <button className="flex items-center gap-2 rounded-full bg-bg-orange px-4 py-2 text-sm font-semibold shadow-[4px_4px_0_var(--border-dark)] cursor-pointer text-text-inverse hover:translate-y-0.5 transition hover:shadow-none">
-          <LuPlus />
-          New Deck
-        </button>
+        <Popover>
+          <PopoverTrigger
+            render={
+              <button className="flex items-center gap-2 rounded-full bg-bg-orange px-4 py-2 text-sm font-semibold shadow-[4px_4px_0_var(--border-dark)] cursor-pointer text-text-inverse hover:translate-y-0.5 transition hover:shadow-none">
+                <LuPlus />
+                New Deck
+              </button>
+            }
+          />
+          <PopoverContent>
+            <TopicAndDeckForm route="decks" entityType="Deck" topicId={selectedTopic._id}/>
+          </PopoverContent>
+        </Popover>
       </div>
 
       <div className="mb-4 flex items-center gap-2 h-12">

@@ -5,7 +5,7 @@ const DeckList = ({decks}: {decks: Deck[]}) => {
   return(
     <div className="flex flex-col gap-2">
       {decks && decks.map((deck, index)=>(
-        <DeckItem key={deck._id} index={index} name={deck.name} description={deck.description}/>
+        <DeckItem key={deck._id} index={index} name={deck.title} description={deck.description}/>
       ))}
     </div>
   )
