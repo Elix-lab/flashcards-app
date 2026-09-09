@@ -29,11 +29,6 @@ const TopicsSidebar = ({
   handleNewTopic
 }: TopicSidebarProps) => {
 
-  // Handlers
-  const handleSelect = (topic: Topic) => {
-    topicHandler(topic);
-  };
-
   // First Topic is selected if the user didn't select any topic manually
   useEffect(() => {
     if (!selectedTopic) {
@@ -70,7 +65,7 @@ const TopicsSidebar = ({
               isSelected={
                 selectedTopic ? selectedTopic === topic._id : index === 0
               }
-              onSelect={handleSelect}
+              onSelect={topicHandler}
             />
           ))}
       </div>

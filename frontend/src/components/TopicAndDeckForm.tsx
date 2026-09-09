@@ -60,7 +60,6 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
       }
       const data = (await res.json()) as T
       newEntity(data)
-      console.log(`Form:`, data)
       setIsError(false);
       setIsLoading(false);
       setFormData(initialFormData);

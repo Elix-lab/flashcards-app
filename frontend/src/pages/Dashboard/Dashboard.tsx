@@ -8,12 +8,14 @@ import type { Topic } from "../../types";
 import { API_URL } from "../../lib/api";
 import { LuPlus } from "react-icons/lu";
 import { ImSpinner2 } from "react-icons/im";
+import type { Deck } from "../../types";
 
 const Dashboard = () => {
   const [topics, setTopics] = useState<Topic[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [error, setError] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [decks, setDecks] = useState<Deck[]>([]);
 
   useEffect(() => {
     let ignore = false;
@@ -45,12 +47,50 @@ const Dashboard = () => {
     };
   }, []);
 
+  useEffect(() => {
+    let ignore = false;
+
+    const fetchDecks = async () => {
+      try {
+        const res = await fetch(
+          `${API_URL}/topics/${selectedTopic?._id}/decks`,
+        );
+        if (!res.ok) {
+          throw new Error(`Error: ${res.status}`);
+        }
+        const data = await res.json();
+
+        if (!ignore) {
+          setDecks(data);
+        }
+      } catch (error) {
+        if (!ignore) {
+          console.error(error);
+        }
+      }
+    };
+    if (selectedTopic) {
+      fetchDecks();
+    }
+    return () => {
+      ignore = true;
+    };
+  }, [selectedTopic]);
+
   const topicHandler = (topic: Topic) => {
     setSelectedTopic(topic);
   };
 
   const handleNewTopic = (data: Topic) => {
-    setTopics(prev => [...prev,data])
+    setTopics(prev => [data,...prev])
+    setSelectedTopic(data)
+  }
+
+  const handleNewDeck=(data:Deck)=>{
+    setDecks((prev)=>[data,...prev])
+    setTopics(prev=>prev.map(topic=>(
+      topic._id === data.topic ? {...topic, decksCount: topic.decksCount + 1} : topic
+    )))
   }
 
   if (isLoading) {
@@ -106,7 +146,7 @@ const Dashboard = () => {
               selectedTopic={selectedTopic?._id ?? null}
               handleNewTopic={handleNewTopic}
             />
-            <DeckView selectedTopic={selectedTopic} />
+            <DeckView decks={decks} selectedTopic={selectedTopic} handleNewDeck={handleNewDeck}/>
           </>
         )}
       </section>

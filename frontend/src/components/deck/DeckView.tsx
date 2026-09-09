@@ -1,8 +1,6 @@
 import { TopicHeader } from "./TopicHeader";
 import { SearchBar } from "./SearchBar";
 import { LuPlus } from "react-icons/lu";
-import { useEffect, useState } from "react";
-import { API_URL } from "../../lib/api";
 import DeckList from "./DeckList";
 import type { Deck, Topic } from "../../types";
 import {
@@ -13,45 +11,14 @@ import {
 import TopicAndDeckForm from "#components/TopicAndDeckForm";
 
 type DeckViewProps = {
-  selectedTopic: Topic | null;
+  decks: Deck[],
+  selectedTopic: Topic | null,
+  handleNewDeck: (data: Deck)=>void
 };
 
-const DeckView = ({ selectedTopic }: DeckViewProps) => {
-  const [decks, setDecks] = useState<Deck[]>([]);
+const DeckView = ({ decks, handleNewDeck, selectedTopic }: DeckViewProps) => {
 
-  useEffect(() => {
-    let ignore = false;
 
-    const fetchDecks = async () => {
-      try {
-        const res = await fetch(
-          `${API_URL}/topics/${selectedTopic?._id}/decks`,
-        );
-        if (!res.ok) {
-          throw new Error(`Error: ${res.status}`);
-        }
-        const data = await res.json();
-
-        if (!ignore) {
-          setDecks(data);
-        }
-      } catch (error) {
-        if (!ignore) {
-          console.error(error);
-        }
-      }
-    };
-    if (selectedTopic) {
-      fetchDecks();
-    }
-    return () => {
-      ignore = true;
-    };
-  }, [selectedTopic]);
-
-  const handleNewDeck = (data:Deck)=>{
-    setDecks(prev=> [...prev,data])
-  }
 
   return selectedTopic ? (
     <div className="flex-1">
