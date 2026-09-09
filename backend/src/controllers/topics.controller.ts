@@ -4,8 +4,8 @@ import { Deck } from "../models/Deck.js";
 
 export const createTopic = async (req: Request, res: Response) => {
   try {
-    const newTopic = await Topic.create(req.body);
-    res.status(201).json(newTopic);
+    let newTopic = await Topic.create(req.body);
+    res.status(201).json({...newTopic.toObject(), decksCount: 0});
   } catch (error) {
     res.status(400).json({ message: "Error creating the topic", error: error });
   }

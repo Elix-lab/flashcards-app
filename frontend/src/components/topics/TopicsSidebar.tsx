@@ -18,6 +18,7 @@ type TopicSidebarProps = {
   topics: Topic[];
   topicHandler: (topic: Topic) => void;
   selectedTopic: string | null;
+  handleNewTopic: (data: Topic)=>void
 };
 
 // COMPONENT
@@ -25,6 +26,7 @@ const TopicsSidebar = ({
   topics,
   topicHandler,
   selectedTopic,
+  handleNewTopic
 }: TopicSidebarProps) => {
 
   // Handlers
@@ -54,7 +56,7 @@ const TopicsSidebar = ({
             }
           />
           <PopoverContent align="center" className="p-6">
-            <TopicAndDeckForm route="topics" entityType="Topic"/>
+            <TopicAndDeckForm<Topic> route="topics" entityType="Topic" newEntity={handleNewTopic}/>
           </PopoverContent>
         </Popover>
       </div>

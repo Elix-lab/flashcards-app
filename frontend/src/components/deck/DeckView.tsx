@@ -16,8 +16,8 @@ type DeckViewProps = {
   selectedTopic: Topic | null;
 };
 
-export function DeckView({ selectedTopic }: DeckViewProps) {
-  const [decks, setDecks] = useState<Deck[] | null>(null);
+const DeckView = ({ selectedTopic }: DeckViewProps) => {
+  const [decks, setDecks] = useState<Deck[]>([]);
 
   useEffect(() => {
     let ignore = false;
@@ -49,6 +49,10 @@ export function DeckView({ selectedTopic }: DeckViewProps) {
     };
   }, [selectedTopic]);
 
+  const handleNewDeck = (data:Deck)=>{
+    setDecks(prev=> [...prev,data])
+  }
+
   return selectedTopic ? (
     <div className="flex-1">
       <div className="mb-3 flex items-start justify-between">
@@ -68,7 +72,7 @@ export function DeckView({ selectedTopic }: DeckViewProps) {
             }
           />
           <PopoverContent>
-            <TopicAndDeckForm route="decks" entityType="Deck" topicId={selectedTopic._id}/>
+            <TopicAndDeckForm<Deck> route="decks" entityType="Deck" topicId={selectedTopic._id} newEntity={handleNewDeck}/>
           </PopoverContent>
         </Popover>
       </div>
@@ -84,3 +88,5 @@ export function DeckView({ selectedTopic }: DeckViewProps) {
     </div>
   ) : null;
 }
+
+export default DeckView;

@@ -1,6 +1,6 @@
 import TopicsSidebar from "../../components/topics/TopicsSidebar";
 import { HeroSection } from "../../components/hero/HeroSection";
-import { DeckView } from "../../components/deck/DeckView";
+import DeckView from "../../components/deck/DeckView";
 import { Navbar } from "../../components/navbar/Navbar";
 import StatsRow from "../../components/stats/StatsRow";
 import { useState, useEffect } from "react";
@@ -32,9 +32,11 @@ const Dashboard = () => {
           setIsLoading(false);
         }
       } catch (error) {
+        if(!ignore){
         console.error(error);
         setIsLoading(false);
         setError(true);
+        }
       }
     };
     fetchTopics();
@@ -46,6 +48,10 @@ const Dashboard = () => {
   const topicHandler = (topic: Topic) => {
     setSelectedTopic(topic);
   };
+
+  const handleNewTopic = (data: Topic) => {
+    setTopics(prev => [...prev,data])
+  }
 
   if (isLoading) {
     return (
@@ -98,6 +104,7 @@ const Dashboard = () => {
               topics={topics}
               topicHandler={topicHandler}
               selectedTopic={selectedTopic?._id ?? null}
+              handleNewTopic={handleNewTopic}
             />
             <DeckView selectedTopic={selectedTopic} />
           </>

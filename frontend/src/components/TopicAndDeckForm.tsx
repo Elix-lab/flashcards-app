@@ -2,11 +2,13 @@ import { ImSpinner2 } from "react-icons/im";
 import { Button } from "./ui/button";
 import { API_URL } from "#lib/api";
 import { useState } from "react";
+import type { Topic, Deck } from "../types";
 
-type TopicAndDeckFormProps = {
+type TopicAndDeckFormProps<T extends Topic | Deck> = {
   route: string;
   entityType: "Topic" | "Deck";
   topicId?: string;
+  newEntity: (data: T) => void;
 };
 
 // Initial form data
@@ -16,11 +18,12 @@ const initialFormData = {
 };
 
 // COMPONENT
-const TopicAndDeckForm = ({
+const TopicAndDeckForm = <T extends Topic | Deck>({
   route,
   entityType,
   topicId,
-}: TopicAndDeckFormProps) => {
+  newEntity
+}: TopicAndDeckFormProps<T>) => {
   // Variables & States
   const titleMaxLength: number = 25;
   const descriptionMaxLength: number = 60;
@@ -55,6 +58,9 @@ const TopicAndDeckForm = ({
         setIsError(true);
         throw new Error(`Error: ${res.status}}`);
       }
+      const data = (await res.json()) as T
+      newEntity(data)
+      console.log(`Form:`, data)
       setIsError(false);
       setIsLoading(false);
       setFormData(initialFormData);
