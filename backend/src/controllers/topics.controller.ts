@@ -13,7 +13,7 @@ export const createTopic = async (req: Request, res: Response) => {
 
 export const getTopics = async (req: Request, res: Response) => {
   try {
-    const topics = await Topic.find()
+    const topics = await Topic.find().sort({createdAt: 'desc'})
 
     const topicsWithCounts = await Promise.all(
       topics.map(async (topic) => {
@@ -34,7 +34,7 @@ export const getDecksByTopic = async (req:Request, res: Response) => {
   if(!topicId) {
     return res.status(400).json({message: 'No topicId found in the URL'})
   }
-    const decks = await Deck.find({topic: topicId})
+    const decks = await Deck.find({topic: topicId}).sort({createdAt: 'desc'})
     res.status(200).json(decks)
   } catch (error) {
     console.error(error)
