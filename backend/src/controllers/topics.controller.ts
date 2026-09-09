@@ -13,7 +13,7 @@ export const createTopic = async (req: Request, res: Response) => {
 
 export const getTopics = async (req: Request, res: Response) => {
   try {
-    const topics = await Topic.find().sort({createdAt: 'desc'})
+    const topics = await Topic.find().sort({createdAt: 'desc'}).limit(5)
 
     const topicsWithCounts = await Promise.all(
       topics.map(async (topic) => {

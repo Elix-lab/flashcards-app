@@ -3,7 +3,7 @@ import type { Deck } from "../../types";
 
 const DeckList = ({decks}: {decks: Deck[]}) => {
   return(
-    <div className="flex flex-col gap-2">
+    <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
       {decks && decks.map((deck, index)=>(
         <DeckItem key={deck._id} index={index} name={deck.title} description={deck.description}/>
       ))}

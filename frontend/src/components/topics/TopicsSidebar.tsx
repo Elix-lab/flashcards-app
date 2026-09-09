@@ -67,7 +67,7 @@ const TopicsSidebar = ({
               }
               onSelect={topicHandler}
             />
-          ))}
+          )).slice(0,5)}
       </div>
     </aside>
   );

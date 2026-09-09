@@ -127,7 +127,7 @@ const Dashboard = () => {
       <Navbar />
       <HeroSection />
       <StatsRow />
-      <section className="flex justify-center gap-8 py-6">
+      <section className="flex justify-center gap-8 py-6 h-125">
         {topics?.length === 0 ? (
           <div className="flex flex-col items-center gap-3">
             <h2 className="text-4xl font-bold">
