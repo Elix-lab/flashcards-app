@@ -28,6 +28,19 @@ export const getTopics = async (req: Request, res: Response) => {
   }
 };
 
+export const getTopic = async (req:Request, res:Response) => {
+  try {
+    const {topicId} = req.params
+    if (!topicId) {
+      return res.status(400).json({ message: "No topicId found in the URL" });
+    }
+    const topic = await Topic.findOne({_id: topicId})
+    res.status(200).json(topic)
+  } catch (error) {
+    res.status(500).json({ message: "Error getting topic", error: error });
+  }
+}
+
 export const getDecksByTopic = async (req: Request, res: Response) => {
   try {
     const { topicId } = req.params;
@@ -39,7 +52,6 @@ export const getDecksByTopic = async (req: Request, res: Response) => {
     });
     res.status(200).json(decks);
   } catch (error) {
-    console.error(error);
     res
       .status(500)
       .json({ message: "Error getting decks from this topic", error: error });
@@ -66,7 +78,6 @@ export const editTopic = async (req: Request, res: Response) => {
     res.status(200).json(toEditTopic)
 
   } catch (error) {
-    console.error(error)
     res.status(500).json({message: 'Error updationg Topic', error: error})
   }
 };

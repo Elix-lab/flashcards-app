@@ -40,7 +40,7 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic }: Deck
             }
           />
           <PopoverContent>
-            <TopicAndDeckForm<Deck> route="decks" entityType="Deck" topicId={selectedTopic._id} handler={handleNewDeck} mode="create"/>
+            <TopicAndDeckForm<Deck> route="decks" entityType="Deck" selectedTopic={selectedTopic} handler={handleNewDeck} mode="create"/>
           </PopoverContent>
         </Popover>
       </div>

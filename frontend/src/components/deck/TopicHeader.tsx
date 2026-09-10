@@ -34,7 +34,7 @@ export function TopicHeader({
             }
           />
           <PopoverContent>
-            <TopicAndDeckForm entityType="Topic" route="topics" topicId={selectedTopic._id} handler={handleEditTopic} mode='edit'/>
+            <TopicAndDeckForm entityType="Topic" route="topics" selectedTopic={selectedTopic} handler={handleEditTopic} mode='edit'/>
           </PopoverContent>
         </Popover>
         <button className="text-text-muted rounded-full p-2 cursor-pointer">

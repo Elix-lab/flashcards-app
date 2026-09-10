@@ -1,40 +1,50 @@
 import { ImSpinner2 } from "react-icons/im";
 import { Button } from "./ui/button";
 import { API_URL } from "#lib/api";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Topic, Deck } from "../types";
 
 type TopicAndDeckFormProps<T extends Topic | Deck> = {
   route: string;
   entityType: "Topic" | "Deck";
-  topicId?: string;
+  selectedTopic?: Topic;
   handler: (data: T) => void;
   mode: "create" | "edit";
-};
-
-// Initial form data
-const initialFormData = {
-  title: "",
-  description: "",
 };
 
 // COMPONENT
 const TopicAndDeckForm = <T extends Topic | Deck>({
   route,
   entityType,
-  topicId,
+  selectedTopic,
   handler,
   mode,
 }: TopicAndDeckFormProps<T>) => {
+  // Initial form data
+  const initialFormData = {
+    default: {
+      title: "",
+      description: "",
+    },
+    selected: {
+      title: selectedTopic?.title ?? '',
+      description: selectedTopic?.description ?? '',
+    }
+  };
+
   // Variables & States
   const titleMaxLength: number = 25;
   const descriptionMaxLength: number = 60;
   const [formData, setFormData] = useState<{
     title: string;
     description: string;
-  }>(initialFormData);
+  }>(mode==='edit'? initialFormData.selected : initialFormData.default);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
+  const topicId = selectedTopic?._id;
+  const emptyImput = formData.title.trim() === '' || formData.description.trim() === ''
+  const sameData = formData.title !== selectedTopic?.title || formData.description !== selectedTopic?.description
+
   const editFetch = () => {
     return fetch(`${API_URL}/topics/${topicId}`, {
       method: "PATCH",
@@ -61,6 +71,11 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
   };
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if(emptyImput) {
+      mode === 'create' ? setFormData(initialFormData.default) : setFormData(initialFormData.selected)
+      setIsError(true)
+      return
+    }
     try {
       setIsError(false);
       setIsLoading(true);
@@ -74,7 +89,7 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
       handler(data);
       setIsError(false);
       setIsLoading(false);
-      setFormData(initialFormData);
+      setFormData(initialFormData.default);
     } catch (error) {
       console.error(error);
       setIsLoading(false);
@@ -108,6 +123,7 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
           className="border border-border rounded-lg bg-card px-3 py-2.5 h-10"
           value={formData.title}
           onChange={handleChange}
+          required
         />
       </div>
       {/* Topic Description */}
@@ -128,25 +144,26 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
           className="resize-none border border-border rounded-lg px-3 py-2.5"
           value={formData.description}
           onChange={handleChange}
+          required
         />
       </div>
       {/* Create Topic button */}
       <Button
         type="submit"
         className="mt-2 cursor-pointer"
-        disabled={isLoading}
+        disabled={isLoading || emptyImput || !sameData}
       >
         {isLoading ? (
           <span className="text-2xl font-bold animate-pulse">
             <ImSpinner2 size={36} className="animate-spin" />
           </span>
         ) : (
-          "Create"
+          mode.charAt(0).toUpperCase() + mode.slice(1)
         )}
       </Button>
       {isError ? (
         <p className="mx-auto text-xs text-text-error">
-          Error creating {entityType}. Please try again
+          Error. Please try again
         </p>
       ) : null}
     </form>
