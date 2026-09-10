@@ -114,6 +114,18 @@ const Dashboard = () => {
 
   const handleDeleteTopic = (data:Topic) => {
     setTopics(prev => prev.filter(topic => topic._id !== data._id))
+    setSelectedTopic(topics[1])
+  }
+
+  const handleDeleteDeck = (data:Deck) => {
+    setDecks(prev => prev.filter(deck => deck._id !== data._id))
+    setTopics((prev) =>
+      prev.map((topic) =>
+        topic._id === data.topic
+          ? { ...topic, decksCount: topic.decksCount - 1 }
+          : topic,
+      ),
+    );
   }
 
   if (isLoading) {
@@ -177,6 +189,7 @@ const Dashboard = () => {
               handleEditTopic={handleEditTopic}
               handleDeleteTopic={handleDeleteTopic}
               handleEdtiDeck={handleEdtiDeck}
+              handleDeleteDeck={handleDeleteDeck}
             />
           </>
         )}

@@ -17,9 +17,10 @@ type DeckViewProps = {
   handleEditTopic: (data:Topic)=>void
   handleDeleteTopic: (data:Topic)=>void
   handleEdtiDeck: (data:Deck) => void
+  handleDeleteDeck: (data:Deck)=>void
 };
 
-const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handleDeleteTopic, handleEdtiDeck }: DeckViewProps) => {
+const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handleDeleteTopic, handleEdtiDeck, handleDeleteDeck }: DeckViewProps) => {
 
 
 
@@ -55,7 +56,7 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handle
         </button>
       </div>
 
-      {decks ? <DeckList handleEdtiDeck={handleEdtiDeck} decks={decks} /> : null}
+      {decks ? <DeckList handleEdtiDeck={handleEdtiDeck} handleDeleteDeck={handleDeleteDeck} decks={decks} /> : null}
     </div>
   ) : null;
 }
