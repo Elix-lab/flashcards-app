@@ -31,13 +31,13 @@ const TopicsSidebar = ({
 
   // First Topic is selected if the user didn't select any topic manually
   useEffect(() => {
-    if (!selectedTopic) {
+    if (!selectedTopic && topics.length > 0) {
       topicHandler(topics[0]);
     }
   }, [topics, selectedTopic, topicHandler]);
 
   return (
-    <aside className="w-80 shrink-0 p-1 overflow-hidden">
+    <aside className="w-80 shrink-0 p-1">
       <div className="mb-3 flex items-center justify-between">
         {/* Section Title */}
         <h2 className="text-lg font-semibold">Topics</h2>

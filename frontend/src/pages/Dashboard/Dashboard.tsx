@@ -112,9 +112,23 @@ const Dashboard = () => {
     )))
   }
 
-  const handleDeleteTopic = (data:Topic) => {
-    setTopics(prev => prev.filter(topic => topic._id !== data._id))
-    setSelectedTopic(topics[1])
+  const handleDeleteTopic = (data: Topic) => {
+    const deletedTopicIndex = topics.findIndex(
+      (topic) => topic._id === data._id,
+    );
+    const remainingTopics = topics.filter(
+      (topic) => topic._id !== data._id,
+    );
+    const nextSelectedTopic =
+      deletedTopicIndex === -1
+        ? null
+        : remainingTopics[deletedTopicIndex] ??
+          remainingTopics[remainingTopics.length - 1] ??
+          null;
+
+    setTopics(remainingTopics);
+    setSelectedTopic(nextSelectedTopic);
+    setDecks([]);
   }
 
   const handleDeleteDeck = (data:Deck) => {
