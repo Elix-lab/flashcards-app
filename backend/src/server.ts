@@ -5,17 +5,19 @@ import { connectDB } from "./util/database.js";
 import topicRoutes from "./routes/topics.routes.js";
 import deckRoutes from "./routes/decks.routes.js";
 import statsRoutes from "./routes/stats.routes.js";
+import cors from 'cors';
 
 // CORS middleware
-app.use((req, res, next) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET,POST,PUT,PATCH,DELETE, OPTIONS",
-  );
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  next();
-});
+app.use(cors())
+// app.use((req, res, next) => {
+//   res.setHeader("Access-Control-Allow-Origin", "*");
+//   res.setHeader(
+//     "Access-Control-Allow-Methods",
+//     "GET,POST,PUT,PATCH,DELETE, OPTIONS",
+//   );
+//   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+//   next();
+// });
 
 // Allowing to read the req.body 
 app.use(express.json())

@@ -14,19 +14,20 @@ type DeckViewProps = {
   decks: Deck[],
   selectedTopic: Topic | null,
   handleNewDeck: (data: Deck)=>void
+  handleEditTopic: (data:Topic)=>void
 };
 
-const DeckView = ({ decks, handleNewDeck, selectedTopic }: DeckViewProps) => {
+const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic }: DeckViewProps) => {
 
 
 
   return selectedTopic ? (
-    <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-2">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-2">
       <div className="mb-3 flex items-start justify-between">
         <div>
           <TopicHeader
-            topicName={selectedTopic?.title ?? null}
-            topicDescription={selectedTopic?.description ?? null}
+            selectedTopic={selectedTopic}
+            handleEditTopic={handleEditTopic}
           />
         </div>
         <Popover>
@@ -39,7 +40,7 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic }: DeckViewProps) => {
             }
           />
           <PopoverContent>
-            <TopicAndDeckForm<Deck> route="decks" entityType="Deck" topicId={selectedTopic._id} newEntity={handleNewDeck}/>
+            <TopicAndDeckForm<Deck> route="decks" entityType="Deck" topicId={selectedTopic._id} handler={handleNewDeck} mode="create"/>
           </PopoverContent>
         </Popover>
       </div>

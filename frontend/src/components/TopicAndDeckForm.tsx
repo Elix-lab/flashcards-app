@@ -8,7 +8,8 @@ type TopicAndDeckFormProps<T extends Topic | Deck> = {
   route: string;
   entityType: "Topic" | "Deck";
   topicId?: string;
-  newEntity: (data: T) => void;
+  handler: (data: T) => void;
+  mode: "create" | "edit";
 };
 
 // Initial form data
@@ -22,7 +23,8 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
   route,
   entityType,
   topicId,
-  newEntity
+  handler,
+  mode,
 }: TopicAndDeckFormProps<T>) => {
   // Variables & States
   const titleMaxLength: number = 25;
@@ -33,6 +35,23 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
   }>(initialFormData);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
+  const editFetch = () => {
+    return fetch(`${API_URL}/topics/${topicId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
+  };
+  const createFetch = () => {
+    return fetch(
+      `${API_URL}/${topicId ? "topics/" + topicId + "/" : ""}${route}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      },
+    );
+  };
 
   // Handlers
   const handleChange = (
@@ -45,21 +64,14 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
     try {
       setIsError(false);
       setIsLoading(true);
-      const res = await fetch(
-        `${API_URL}/${topicId ? "topics/" + topicId + "/" : ""}${route}`,
-        {
-          method: "post",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        },
-      );
+      const res = mode === "create" ? await createFetch() : await editFetch();
       if (!res.ok) {
         setIsLoading(false);
         setIsError(true);
-        throw new Error(`Error: ${res.status}}`);
+        throw new Error(`Error: ${res.status}`);
       }
-      const data = (await res.json()) as T
-      newEntity(data)
+      const data = (await res.json()) as T;
+      handler(data);
       setIsError(false);
       setIsLoading(false);
       setFormData(initialFormData);

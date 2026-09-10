@@ -51,7 +51,7 @@ const TopicsSidebar = ({
             }
           />
           <PopoverContent align="center" className="p-6">
-            <TopicAndDeckForm<Topic> route="topics" entityType="Topic" newEntity={handleNewTopic}/>
+            <TopicAndDeckForm<Topic> route="topics" entityType="Topic" handler={handleNewTopic} mode="create"/>
           </PopoverContent>
         </Popover>
       </div>

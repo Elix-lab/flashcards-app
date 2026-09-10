@@ -34,10 +34,10 @@ const Dashboard = () => {
           setIsLoading(false);
         }
       } catch (error) {
-        if(!ignore){
-        console.error(error);
-        setIsLoading(false);
-        setError(true);
+        if (!ignore) {
+          console.error(error);
+          setIsLoading(false);
+          setError(true);
         }
       }
     };
@@ -82,16 +82,29 @@ const Dashboard = () => {
   };
 
   const handleNewTopic = (data: Topic) => {
-    setTopics(prev => [data,...prev])
-    setSelectedTopic(data)
-  }
+    setTopics((prev) => [data, ...prev]);
+    setSelectedTopic(data);
+  };
 
-  const handleNewDeck=(data:Deck)=>{
-    setDecks((prev)=>[data,...prev])
-    setTopics(prev=>prev.map(topic=>(
-      topic._id === data.topic ? {...topic, decksCount: topic.decksCount + 1} : topic
-    )))
-  }
+  const handleNewDeck = (data: Deck) => {
+    setDecks((prev) => [data, ...prev]);
+    setTopics((prev) =>
+      prev.map((topic) =>
+        topic._id === data.topic
+          ? { ...topic, decksCount: topic.decksCount + 1 }
+          : topic,
+      ),
+    );
+  };
+
+  const handleEditTopic = (data: Topic) => {
+    setTopics((prev) =>
+      prev.map((topic) =>
+        topic._id === data._id ? { ...topic, ...data } : topic,
+      ),
+    );
+    setSelectedTopic(data)
+  };
 
   if (isLoading) {
     return (
@@ -100,7 +113,9 @@ const Dashboard = () => {
         <HeroSection />
         <StatsRow />
         <section className="flex justify-center gap-8 py-6">
-          <span className="text-2xl font-bold animate-pulse"><ImSpinner2 size={36} className="animate-spin"/></span>
+          <span className="text-2xl font-bold animate-pulse">
+            <ImSpinner2 size={36} className="animate-spin" />
+          </span>
         </section>
       </div>
     );
@@ -130,9 +145,7 @@ const Dashboard = () => {
       <section className="flex justify-center gap-8 py-6 h-125">
         {topics?.length === 0 ? (
           <div className="flex flex-col items-center gap-3">
-            <h2 className="text-4xl font-bold">
-              Add a new topic
-            </h2>
+            <h2 className="text-4xl font-bold">Add a new topic</h2>
             <button className="flex items-center gap-2 rounded-full bg-bg-orange px-4 py-2 text-sm font-semibold shadow-[4px_4px_0_var(--border-dark)] cursor-pointer hover:translate-y-0.5 transition hover:shadow-none">
               <LuPlus />
               New Topic
@@ -146,7 +159,12 @@ const Dashboard = () => {
               selectedTopic={selectedTopic?._id ?? null}
               handleNewTopic={handleNewTopic}
             />
-            <DeckView decks={decks} selectedTopic={selectedTopic} handleNewDeck={handleNewDeck}/>
+            <DeckView
+              decks={decks}
+              selectedTopic={selectedTopic}
+              handleNewDeck={handleNewDeck}
+              handleEditTopic={handleEditTopic}
+            />
           </>
         )}
       </section>
