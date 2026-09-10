@@ -5,7 +5,7 @@ import { Deck } from "../models/Deck.js";
 export const createTopic = async (req: Request, res: Response) => {
   try {
     let newTopic = await Topic.create(req.body);
-    res.status(201).json({...newTopic.toObject(), decksCount: 0});
+    res.status(201).json({ ...newTopic.toObject(), decksCount: 0 });
   } catch (error) {
     res.status(400).json({ message: "Error creating the topic", error: error });
   }
@@ -13,31 +13,60 @@ export const createTopic = async (req: Request, res: Response) => {
 
 export const getTopics = async (req: Request, res: Response) => {
   try {
-    const topics = await Topic.find().sort({createdAt: 'desc'}).limit(5)
+    const topics = await Topic.find().sort({ createdAt: "desc" }).limit(5);
 
     const topicsWithCounts = await Promise.all(
       topics.map(async (topic) => {
-        const decksCount = await Deck.countDocuments({ topic: topic._id })
-        return { ...topic.toObject(), decksCount }
-      })
-    )
+        const decksCount = await Deck.countDocuments({ topic: topic._id });
+        return { ...topic.toObject(), decksCount };
+      }),
+    );
 
-    res.status(200).json(topicsWithCounts)
+    res.status(200).json(topicsWithCounts);
   } catch (error) {
-    res.status(500).json({ message: 'Error getting topics', error: error })
+    res.status(500).json({ message: "Error getting topics", error: error });
   }
-}
+};
 
-export const getDecksByTopic = async (req:Request, res: Response) => {
+export const getDecksByTopic = async (req: Request, res: Response) => {
   try {
-  const {topicId} = req.params
-  if(!topicId) {
-    return res.status(400).json({message: 'No topicId found in the URL'})
+    const { topicId } = req.params;
+    if (!topicId) {
+      return res.status(400).json({ message: "No topicId found in the URL" });
+    }
+    const decks = await Deck.find({ topic: topicId }).sort({
+      createdAt: "desc",
+    });
+    res.status(200).json(decks);
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ message: "Error getting decks from this topic", error: error });
   }
-    const decks = await Deck.find({topic: topicId}).sort({createdAt: 'desc'})
-    res.status(200).json(decks)
+};
+
+export const editTopic = async (req: Request, res: Response) => {
+  try {
+    const {topicId} = req.params
+    if(!topicId) {
+      return res.status(400).json({message: 'No topicId found in the URL'})
+    }
+
+    const toEditTopic = await Topic.findOne({_id: topicId})
+    if(!toEditTopic) {
+      return res.status(404).json({message: 'Topic not found in the DB'})
+    }
+    
+    toEditTopic.title = req.body.title;
+    toEditTopic.description = req.body.description;
+
+    await toEditTopic.save()
+
+    res.status(200).json(toEditTopic)
+
   } catch (error) {
     console.error(error)
-    res.status(500).json({message: 'Error getting decks from this topic', error:error})
+    res.status(500).json({message: 'Error updationg Topic', error: error})
   }
-}
+};
