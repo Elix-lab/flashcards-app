@@ -106,6 +106,10 @@ const Dashboard = () => {
     setSelectedTopic(data)
   };
 
+  const handleDeleteTopic = (data:Topic) => {
+    setTopics(prev => prev.filter(topic => topic._id !== data._id))
+  }
+
   if (isLoading) {
     return (
       <div className="max-w-6xl mx-auto">
@@ -158,12 +162,14 @@ const Dashboard = () => {
               topicHandler={topicHandler}
               selectedTopic={selectedTopic?._id ?? null}
               handleNewTopic={handleNewTopic}
+              
             />
             <DeckView
               decks={decks}
               selectedTopic={selectedTopic}
               handleNewDeck={handleNewDeck}
               handleEditTopic={handleEditTopic}
+              handleDeleteTopic={handleDeleteTopic}
             />
           </>
         )}

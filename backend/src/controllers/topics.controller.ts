@@ -28,18 +28,18 @@ export const getTopics = async (req: Request, res: Response) => {
   }
 };
 
-export const getTopic = async (req:Request, res:Response) => {
+export const getTopic = async (req: Request, res: Response) => {
   try {
-    const {topicId} = req.params
+    const { topicId } = req.params;
     if (!topicId) {
       return res.status(400).json({ message: "No topicId found in the URL" });
     }
-    const topic = await Topic.findOne({_id: topicId})
-    res.status(200).json(topic)
+    const topic = await Topic.findOne({ _id: topicId });
+    res.status(200).json(topic);
   } catch (error) {
     res.status(500).json({ message: "Error getting topic", error: error });
   }
-}
+};
 
 export const getDecksByTopic = async (req: Request, res: Response) => {
   try {
@@ -60,24 +60,41 @@ export const getDecksByTopic = async (req: Request, res: Response) => {
 
 export const editTopic = async (req: Request, res: Response) => {
   try {
-    const {topicId} = req.params
-    if(!topicId) {
-      return res.status(400).json({message: 'No topicId found in the URL'})
+    const { topicId } = req.params;
+    if (!topicId) {
+      return res.status(400).json({ message: "No topicId found in the URL" });
     }
 
-    const toEditTopic = await Topic.findOne({_id: topicId})
-    if(!toEditTopic) {
-      return res.status(404).json({message: 'Topic not found in the DB'})
+    const toEditTopic = await Topic.findOne({ _id: topicId });
+    if (!toEditTopic) {
+      return res.status(404).json({ message: "Topic not found in the DB" });
     }
-    
+
     toEditTopic.title = req.body.title;
     toEditTopic.description = req.body.description;
 
-    await toEditTopic.save()
+    await toEditTopic.save();
 
-    res.status(200).json(toEditTopic)
-
+    res.status(200).json(toEditTopic);
   } catch (error) {
-    res.status(500).json({message: 'Error updationg Topic', error: error})
+    res.status(500).json({ message: "Error updationg Topic", error: error });
+  }
+};
+
+export const deleteTopic = async (req: Request, res: Response) => {
+  const { topicId } = req.params;
+  if (!topicId) {
+    return res.status(400).json({ message: "No topicId found in the URL" });
+  }
+
+  try {
+    const deletedTopic = await Topic.findByIdAndDelete(topicId)
+  if(!deleteTopic) {
+    return res.status(404).json({message: 'No topic found with that ID', deletedTopic: deletedTopic})
+  }
+  res.status(200).json({message: 'Topic deleted successfully'})
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ message: "Error deleting Topic", error: error })
   }
 };

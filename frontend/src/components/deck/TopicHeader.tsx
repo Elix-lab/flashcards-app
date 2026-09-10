@@ -6,16 +6,46 @@ import {
   PopoverContent,
 } from "#components/ui/popover";
 import TopicAndDeckForm from "#components/TopicAndDeckForm";
+import { API_URL } from "#lib/api";
+import { useState } from "react";
+import { ImSpinner2 } from "react-icons/im";
 
 type TopicHeaderProps = {
   selectedTopic: Topic;
   handleEditTopic: (data: Topic) => void;
+  handleDeleteTopic: (data: Topic) => void;
 };
 
 export function TopicHeader({
   selectedTopic,
   handleEditTopic,
+  handleDeleteTopic
 }: TopicHeaderProps) {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+
+  const handleDelete = async () => {
+    setIsLoading(true);
+    setIsError(false);
+    try {
+      const res = await fetch(`${API_URL}/topics/${selectedTopic._id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        setIsLoading(false);
+        setIsError(true);
+        return;
+      }
+      handleDeleteTopic(selectedTopic)
+      setIsError(false);
+      setIsLoading(false);
+    } catch (error) {
+      console.error(error);
+      setIsLoading(false);
+      setIsError(true);
+    }
+  };
+
   return (
     <div className="flex items-center gap-3">
       <div>
@@ -28,19 +58,34 @@ export function TopicHeader({
         <Popover>
           <PopoverTrigger
             render={
-              <button className="text-text-muted rounded-full p-2 cursor-pointer">
+              <button
+                className="text-text-muted rounded-full p-2 cursor-pointer"
+                disabled={isLoading}
+              >
                 <LuPencil size={20} />
               </button>
             }
           />
           <PopoverContent>
-            <TopicAndDeckForm entityType="Topic" route="topics" selectedTopic={selectedTopic} handler={handleEditTopic} mode='edit'/>
+            <TopicAndDeckForm
+              entityType="Topic"
+              route="topics"
+              selectedTopic={selectedTopic}
+              handler={handleEditTopic}
+              mode="edit"
+            />
           </PopoverContent>
         </Popover>
-        <button className="text-text-muted rounded-full p-2 cursor-pointer">
+        <button
+          className="text-text-muted rounded-full p-2 cursor-pointer"
+          onClick={handleDelete}
+          disabled={isLoading}
+        >
           <LuTrash2 size={20} />
         </button>
       </div>
+      {isLoading ? <span className="p-2 self-start"><ImSpinner2 size={20} className="animate-spin" /></span> : null}
+      {isError ? <span className="p-2 self-start text-xs text-text-error">Error deleting this Topic</span> : null}
     </div>
   );
 }

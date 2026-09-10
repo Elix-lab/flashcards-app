@@ -15,9 +15,10 @@ type DeckViewProps = {
   selectedTopic: Topic | null,
   handleNewDeck: (data: Deck)=>void
   handleEditTopic: (data:Topic)=>void
+  handleDeleteTopic: (data:Topic)=>void
 };
 
-const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic }: DeckViewProps) => {
+const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handleDeleteTopic }: DeckViewProps) => {
 
 
 
@@ -28,6 +29,7 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic }: Deck
           <TopicHeader
             selectedTopic={selectedTopic}
             handleEditTopic={handleEditTopic}
+            handleDeleteTopic={handleDeleteTopic}
           />
         </div>
         <Popover>

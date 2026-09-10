@@ -18,7 +18,7 @@ type TopicSidebarProps = {
   topics: Topic[];
   topicHandler: (topic: Topic) => void;
   selectedTopic: string | null;
-  handleNewTopic: (data: Topic)=>void
+  handleNewTopic: (data: Topic)=>void,
 };
 
 // COMPONENT
@@ -26,7 +26,8 @@ const TopicsSidebar = ({
   topics,
   topicHandler,
   selectedTopic,
-  handleNewTopic
+  handleNewTopic,
+  handleDeleteTopic
 }: TopicSidebarProps) => {
 
   // First Topic is selected if the user didn't select any topic manually

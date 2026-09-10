@@ -1,7 +1,7 @@
 import { ImSpinner2 } from "react-icons/im";
 import { Button } from "./ui/button";
 import { API_URL } from "#lib/api";
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import type { Topic, Deck } from "../types";
 
 type TopicAndDeckFormProps<T extends Topic | Deck> = {
