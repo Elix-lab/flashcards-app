@@ -25,7 +25,7 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handle
 
 
   return selectedTopic ? (
-    <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-2">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-1">
       <div className="mb-3 flex items-start justify-between">
         <div>
           <TopicHeader
@@ -49,12 +49,12 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handle
         </Popover>
       </div>
 
-      <div className="mb-4 flex items-center gap-2 h-12">
+      {/* <div className="mb-4 flex items-center gap-2 h-12">
         <SearchBar />
         <button className="flex items-center gap-2 h-full rounded-full border border-dark bg-card px-4 py-2.5 text-sm font-semibold hover:bg-muted-card transition-colors cursor-pointer">
           Search
         </button>
-      </div>
+      </div> */}
 
       {decks ? <DeckList handleEdtiDeck={handleEdtiDeck} handleDeleteDeck={handleDeleteDeck} decks={decks} /> : null}
     </div>

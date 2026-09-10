@@ -37,10 +37,10 @@ const TopicsSidebar = ({
   }, [topics, selectedTopic, topicHandler]);
 
   return (
-    <aside className="w-64 shrink-0">
+    <aside className="w-80 shrink-0 p-1 overflow-hidden">
       <div className="mb-3 flex items-center justify-between">
         {/* Section Title */}
-        <h2 className="text-lg font-semibold">Latest Topics</h2>
+        <h2 className="text-lg font-semibold">Topics</h2>
         {/* Form | Popover */}
         <Popover>
           <PopoverTrigger
@@ -56,7 +56,7 @@ const TopicsSidebar = ({
         </Popover>
       </div>
       {/* List of Topic Cards */}
-      <div className="flex flex-col gap-y-2.5">
+      <div className="flex flex-col h-full gap-y-2.5 p-1 min-h-0 overflow-y-auto">
         {topics &&
           topics.map((topic: Topic, index: number) => (
             <TopicCard
@@ -67,7 +67,7 @@ const TopicsSidebar = ({
               }
               onSelect={topicHandler}
             />
-          )).slice(0,5)}
+          ))}
       </div>
     </aside>
   );
