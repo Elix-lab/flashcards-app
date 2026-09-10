@@ -1,11 +1,11 @@
 import DeckItem from "./DeckItem";
 import type { Deck } from "../../types";
 
-const DeckList = ({decks}: {decks: Deck[]}) => {
+const DeckList = ({decks, handleEdtiDeck}: {decks: Deck[], handleEdtiDeck: (data:Deck)=> void}) => {
   return(
     <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
       {decks && decks.map((deck, index)=>(
-        <DeckItem key={deck._id} index={index} name={deck.title} description={deck.description}/>
+        <DeckItem key={deck._id} index={index} deck={deck} handleEdtiDeck={handleEdtiDeck}/>
       ))}
     </div>
   )

@@ -106,6 +106,12 @@ const Dashboard = () => {
     setSelectedTopic(data)
   };
 
+  const handleEdtiDeck = (data: Deck) => {
+    setDecks(prev => prev.map(deck => (
+      deck._id === data._id ? {...deck, ...data} : deck
+    )))
+  }
+
   const handleDeleteTopic = (data:Topic) => {
     setTopics(prev => prev.filter(topic => topic._id !== data._id))
   }
@@ -170,6 +176,7 @@ const Dashboard = () => {
               handleNewDeck={handleNewDeck}
               handleEditTopic={handleEditTopic}
               handleDeleteTopic={handleDeleteTopic}
+              handleEdtiDeck={handleEdtiDeck}
             />
           </>
         )}

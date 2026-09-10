@@ -27,7 +27,6 @@ const TopicsSidebar = ({
   topicHandler,
   selectedTopic,
   handleNewTopic,
-  handleDeleteTopic
 }: TopicSidebarProps) => {
 
   // First Topic is selected if the user didn't select any topic manually

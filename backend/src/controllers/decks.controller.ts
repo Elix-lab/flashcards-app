@@ -12,3 +12,26 @@ export const createDeck = async (req:Request, res: Response) => {
         res.status(400).json({message:'Error creating the deck', error: error})
     }
 }
+
+export const editDeck = async (req: Request,res:Response) => {
+    try {
+        const { deckId } = req.params;
+        if (!deckId) {
+          return res.status(400).json({ message: "No Deck ID found in the URL" });
+        }
+    
+        const toEditDeck = await Deck.findOne({ _id: deckId });
+        if (!toEditDeck) {
+          return res.status(404).json({ message: "Deck not found in the DB" });
+        }
+    
+        toEditDeck.title = req.body.title;
+        toEditDeck.description = req.body.description;
+    
+        await toEditDeck.save();
+    
+        res.status(200).json(toEditDeck);
+      } catch (error) {
+        res.status(500).json({ message: "Error updationg Deck", error: error });
+      }
+}

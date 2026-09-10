@@ -8,6 +8,7 @@ type TopicAndDeckFormProps<T extends Topic | Deck> = {
   route: string;
   entityType: "Topic" | "Deck";
   selectedTopic?: Topic;
+  selectedDeck?: Deck;
   handler: (data: T) => void;
   mode: "create" | "edit";
 };
@@ -17,6 +18,7 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
   route,
   entityType,
   selectedTopic,
+  selectedDeck,
   handler,
   mode,
 }: TopicAndDeckFormProps<T>) => {
@@ -26,9 +28,13 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
       title: "",
       description: "",
     },
-    selected: {
+    topic: {
       title: selectedTopic?.title ?? '',
       description: selectedTopic?.description ?? '',
+    },
+    deck: {
+      title: selectedDeck?.title ?? '',
+      description: selectedDeck?.description ?? '',
     }
   };
 
@@ -38,15 +44,17 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
   const [formData, setFormData] = useState<{
     title: string;
     description: string;
-  }>(mode==='edit'? initialFormData.selected : initialFormData.default);
+  }>(mode==='create'? initialFormData.default : entityType==='Topic' ? initialFormData.topic : initialFormData.deck);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const topicId = selectedTopic?._id;
-  const emptyImput = formData.title.trim() === '' || formData.description.trim() === ''
-  const sameData = formData.title !== selectedTopic?.title || formData.description !== selectedTopic?.description
+  const deckId = selectedDeck?._id
+  const emptyInput = formData.title.trim() === '' || formData.description.trim() === ''
+  // const sameData = formData.title !== selectedTopic?.title || formData.description !== selectedTopic?.description
+  const sameData = formData.title !== (entityType==='Topic' ? selectedTopic?.title : selectedDeck?.title) || formData.description !== (entityType==='Topic' ? selectedTopic?.description : selectedDeck?.description)
 
   const editFetch = () => {
-    return fetch(`${API_URL}/topics/${topicId}`, {
+    return fetch(route === 'topics' ? `${API_URL}/topics/${topicId}` : `${API_URL}/${route}/${deckId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
@@ -71,8 +79,8 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
   };
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if(emptyImput) {
-      mode === 'create' ? setFormData(initialFormData.default) : setFormData(initialFormData.selected)
+    if(emptyInput) {
+      mode==='create'? initialFormData.default : entityType==='Topic' ? initialFormData.topic : initialFormData.deck
       setIsError(true)
       return
     }
@@ -89,7 +97,7 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
       handler(data);
       setIsError(false);
       setIsLoading(false);
-      setFormData(initialFormData.default);
+      {mode === 'create' && setFormData(initialFormData.default)};
     } catch (error) {
       console.error(error);
       setIsLoading(false);
@@ -151,7 +159,7 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
       <Button
         type="submit"
         className="mt-2 cursor-pointer"
-        disabled={isLoading || emptyImput || !sameData}
+        disabled={isLoading || emptyInput || !sameData}
       >
         {isLoading ? (
           <span className="text-2xl font-bold animate-pulse">
