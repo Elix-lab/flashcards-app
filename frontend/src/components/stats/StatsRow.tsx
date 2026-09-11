@@ -31,7 +31,6 @@ const StatsRow = () => {
         if (!ignore) {
           setStats(data);
           setIsLoading(false);
-          console.log(data);
         }
       } catch (error) {
         if (!ignore) {

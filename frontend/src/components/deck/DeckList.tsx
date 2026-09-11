@@ -18,7 +18,7 @@ const DeckList = ({
         decks.map((deck, index) => (
           <DeckItem
             key={deck._id}
-            index={index}
+            index={decks.length - index}
             deck={deck}
             handleEdtiDeck={handleEdtiDeck}
             handleDeleteDeck={handleDeleteDeck}

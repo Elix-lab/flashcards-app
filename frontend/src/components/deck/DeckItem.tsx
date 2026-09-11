@@ -51,7 +51,7 @@ const DeckItem = ({
   return (
     <div className="flex items-center gap-4 rounded-3xl border border-border-card bg-card px-4 py-3 hover:border-border-dark transition-colors">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-lavender text-xs font-bold">
-        <span>{String(index + 1).padStart(2, "0")}</span>
+        <span>{String(index).padStart(2, "0")}</span>
       </div>
 
       <div className="flex-1">
