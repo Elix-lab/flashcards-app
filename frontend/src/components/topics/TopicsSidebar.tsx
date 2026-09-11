@@ -56,7 +56,7 @@ const TopicsSidebar = ({
         </Popover>
       </div>
       {/* List of Topic Cards */}
-      <div className="flex flex-col h-full gap-y-2.5 p-1 min-h-0 overflow-y-auto">
+      <div className="flex flex-col h-full gap-y-2.5 p-1 min-h-0 overflow-y-auto scrollbar-thumb-secondary">
         {topics &&
           topics.map((topic: Topic, index: number) => (
             <TopicCard
