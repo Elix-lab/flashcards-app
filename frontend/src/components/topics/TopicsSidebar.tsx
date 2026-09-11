@@ -11,7 +11,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "#components/ui/popover";
-import TopicAndDeckForm from "#components/TopicAndDeckForm";
+import TopicForm from "#components/TopicForm";
 
 // Types
 type TopicSidebarProps = {
@@ -51,7 +51,7 @@ const TopicsSidebar = ({
             }
           />
           <PopoverContent align="center" className="p-6">
-            <TopicAndDeckForm<Topic> route="topics" entityType="Topic" handler={handleNewTopic} mode="create"/>
+            <TopicForm mode="create" handler={handleNewTopic}/>
           </PopoverContent>
         </Popover>
       </div>

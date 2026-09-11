@@ -5,10 +5,10 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from "#components/ui/popover";
-import TopicAndDeckForm from "#components/TopicAndDeckForm";
 import { API_URL } from "#lib/api";
 import { useState } from "react";
 import { ImSpinner2 } from "react-icons/im";
+import TopicForm from "#components/TopicForm";
 
 type TopicHeaderProps = {
   selectedTopic: Topic;
@@ -67,13 +67,7 @@ export function TopicHeader({
             }
           />
           <PopoverContent>
-            <TopicAndDeckForm
-              entityType="Topic"
-              route="topics"
-              selectedTopic={selectedTopic}
-              handler={handleEditTopic}
-              mode="edit"
-            />
+            <TopicForm mode="edit" selectedTopic={selectedTopic} handler={handleEditTopic}/>
           </PopoverContent>
         </Popover>
         <button

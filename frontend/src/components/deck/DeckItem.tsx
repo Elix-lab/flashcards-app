@@ -5,11 +5,10 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from "#components/ui/popover";
-import TopicAndDeckForm from "#components/TopicAndDeckForm";
 import { useState } from "react";
 import { ImSpinner2 } from "react-icons/im";
 import { API_URL } from "#lib/api";
-import { clsx } from "cn";
+import DeckForm from "#components/DeckForm";
 
 type DeckItemProps = {
   index: number;
@@ -70,13 +69,7 @@ const DeckItem = ({
             }
           />
           <PopoverContent>
-            <TopicAndDeckForm<Deck>
-              route="decks"
-              entityType="Deck"
-              selectedDeck={deck}
-              handler={handleEdtiDeck}
-              mode="edit"
-            />
+            <DeckForm mode="edit" selectedDeck={deck} handler={handleEdtiDeck}/>
           </PopoverContent>
         </Popover>
         <button

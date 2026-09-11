@@ -8,7 +8,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "#components/ui/popover";
-import TopicAndDeckForm from "#components/TopicAndDeckForm";
+import DeckForm from "#components/DeckForm";
 
 type DeckViewProps = {
   decks: Deck[],
@@ -21,8 +21,6 @@ type DeckViewProps = {
 };
 
 const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handleDeleteTopic, handleEdtiDeck, handleDeleteDeck }: DeckViewProps) => {
-
-
 
   return selectedTopic ? (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-1">
@@ -44,7 +42,7 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handle
             }
           />
           <PopoverContent>
-            <TopicAndDeckForm<Deck> route="decks" entityType="Deck" selectedTopic={selectedTopic} handler={handleNewDeck} mode="create"/>
+            <DeckForm mode="create" selectedTopic={selectedTopic} handler={handleNewDeck}/>
           </PopoverContent>
         </Popover>
       </div>

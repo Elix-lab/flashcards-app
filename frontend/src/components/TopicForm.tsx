@@ -1,86 +1,65 @@
-import { ImSpinner2 } from "react-icons/im";
+import { useState } from "react";
 import { Button } from "./ui/button";
+import { ImSpinner2 } from "react-icons/im";
+import type { Topic } from "../types";
 import { API_URL } from "#lib/api";
-import {  useState } from "react";
-import type { Topic, Deck } from "../types";
 
-type TopicAndDeckFormProps<T extends Topic | Deck> = {
-  route: string;
-  entityType: "Topic" | "Deck";
-  selectedTopic?: Topic;
-  selectedDeck?: Deck;
-  handler: (data: T) => void;
+type TopicForm = {
   mode: "create" | "edit";
+  selectedTopic?: Topic;
+  handler: (data: Topic) => void;
 };
 
-// COMPONENT
-const TopicAndDeckForm = <T extends Topic | Deck>({
-  route,
-  entityType,
-  selectedTopic,
-  selectedDeck,
-  handler,
-  mode,
-}: TopicAndDeckFormProps<T>) => {
-  // Initial form data
+const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
   const initialFormData = {
     default: {
       title: "",
       description: "",
     },
     topic: {
-      title: selectedTopic?.title ?? '',
-      description: selectedTopic?.description ?? '',
+      title: selectedTopic?.title ?? "",
+      description: selectedTopic?.description ?? "",
     },
-    deck: {
-      title: selectedDeck?.title ?? '',
-      description: selectedDeck?.description ?? '',
-    }
   };
 
-  // Variables & States
   const titleMaxLength: number = 25;
   const descriptionMaxLength: number = 60;
   const [formData, setFormData] = useState<{
     title: string;
     description: string;
-  }>(mode==='create'? initialFormData.default : entityType==='Topic' ? initialFormData.topic : initialFormData.deck);
+  }>(mode === "create" ? initialFormData.default : initialFormData.topic);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const topicId = selectedTopic?._id;
-  const deckId = selectedDeck?._id
-  const emptyInput = formData.title.trim() === '' || formData.description.trim() === ''
-  // const sameData = formData.title !== selectedTopic?.title || formData.description !== selectedTopic?.description
-  const sameData = formData.title !== (entityType==='Topic' ? selectedTopic?.title : selectedDeck?.title) || formData.description !== (entityType==='Topic' ? selectedTopic?.description : selectedDeck?.description)
+  const emptyInput =
+    formData.title.trim() === "" || formData.description.trim() === "";
+  const sameData =
+    formData.title !== selectedTopic?.title ||
+    formData.description !== selectedTopic?.description;
 
+  const createFetch = () => {
+    return fetch(`${API_URL}/topics`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
+  };
   const editFetch = () => {
-    return fetch(route === 'topics' ? `${API_URL}/topics/${topicId}` : `${API_URL}/${route}/${deckId}`, {
+    return fetch(`${API_URL}/topics/${selectedTopic?._id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     });
   };
-  const createFetch = () => {
-    return fetch(
-      `${API_URL}/${topicId ? "topics/" + topicId + "/" : ""}${route}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      },
-    );
-  };
 
-  // Handlers
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
   };
+
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if(emptyInput) {
-      mode==='create'? initialFormData.default : entityType==='Topic' ? initialFormData.topic : initialFormData.deck
       setIsError(true)
       return
     }
@@ -93,7 +72,7 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
         setIsError(true);
         throw new Error(`Error: ${res.status}`);
       }
-      const data = (await res.json()) as T;
+      const data: Topic = await res.json();
       handler(data);
       setIsError(false);
       setIsLoading(false);
@@ -110,13 +89,11 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
       onSubmit={handleSubmit}
       className="flex flex-col justify-center gap-1.5 font-medium text-sm"
     >
-      <span className="font-semibold uppercase text-base">
-        Add {entityType}
-      </span>
+      <span className="font-semibold uppercase text-base">{mode === 'create' ? 'Add Topic' : 'Edit Topic'}</span>
       {/* Topic Title */}
       <div className="flex flex-col gap-y-0.5">
         <div className="flex justify-between text-muted-foreground">
-          <label htmlFor="title" className="px-1">
+          <label htmlFor="title" className="px-1 after:content-['*'] after:ml-1 after:text-xs after:text-text-error">
             Title
           </label>
           <span className="font-normal">
@@ -137,7 +114,7 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
       {/* Topic Description */}
       <div className="flex flex-col gap-y-0.5">
         <div className="flex justify-between text-muted-foreground">
-          <label htmlFor="description" className="px-1 text-muted-foreground">
+          <label htmlFor="description" className="px-1 after:content-['*'] after:ml-1 after:text-xs after:text-text-error">
             Description
           </label>
           <span className="font-normal">
@@ -171,11 +148,11 @@ const TopicAndDeckForm = <T extends Topic | Deck>({
       </Button>
       {isError ? (
         <p className="mx-auto text-xs text-text-error">
-          Error. Please try again
+          Error {mode==='create'? 'creating' : 'editing'} Topic. Please try again
         </p>
       ) : null}
     </form>
   );
 };
 
-export default TopicAndDeckForm;
+export default TopicForm;
