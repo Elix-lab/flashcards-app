@@ -3,12 +3,18 @@ import { Button } from "./ui/button";
 import { ImSpinner2 } from "react-icons/im";
 import type { Topic } from "../types";
 import { API_URL } from "#lib/api";
+import { topicSchema } from "../validation/topic.validation";
 
 type TopicForm = {
   mode: "create" | "edit";
   selectedTopic?: Topic;
   handler: (data: Topic) => void;
 };
+
+type TopicFormData = {
+  title: string;
+  description: string;
+}
 
 const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
   const initialFormData = {
@@ -36,18 +42,18 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
     formData.title !== selectedTopic?.title ||
     formData.description !== selectedTopic?.description;
 
-  const createFetch = () => {
+  const createFetch = (data: TopicFormData) => {
     return fetch(`${API_URL}/topics`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
+      body: JSON.stringify(data),
     });
   };
-  const editFetch = () => {
+  const editFetch = (data: TopicFormData) => {
     return fetch(`${API_URL}/topics/${selectedTopic?._id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
+      body: JSON.stringify(data),
     });
   };
 
@@ -59,24 +65,36 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if(emptyInput) {
-      setIsError(true)
-      return
+    const result = topicSchema.safeParse({
+      title: formData.title,
+      description: formData.description,
+    });
+    if (!result.success) {
+      console.log(result.error);
+      setIsError(true);
+      return;
     }
+
     try {
       setIsError(false);
       setIsLoading(true);
-      const res = mode === "create" ? await createFetch() : await editFetch();
+
+      const res = mode === "create" ? await createFetch(result.data) : await editFetch(result.data);
+
       if (!res.ok) {
         setIsLoading(false);
         setIsError(true);
         throw new Error(`Error: ${res.status}`);
       }
+
       const data: Topic = await res.json();
       handler(data);
       setIsError(false);
       setIsLoading(false);
-      {mode === 'create' && setFormData(initialFormData.default)};
+
+      if (mode === "create") {
+        setFormData(initialFormData.default);
+      }
     } catch (error) {
       console.error(error);
       setIsLoading(false);
@@ -89,11 +107,16 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
       onSubmit={handleSubmit}
       className="flex flex-col justify-center gap-1.5 font-medium text-sm"
     >
-      <span className="font-semibold uppercase text-base">{mode === 'create' ? 'Add Topic' : 'Edit Topic'}</span>
+      <span className="font-semibold uppercase text-base">
+        {mode === "create" ? "Add Topic" : "Edit Topic"}
+      </span>
       {/* Topic Title */}
       <div className="flex flex-col gap-y-0.5">
         <div className="flex justify-between text-muted-foreground">
-          <label htmlFor="title" className="px-1 after:content-['*'] after:ml-1 after:text-xs after:text-text-error">
+          <label
+            htmlFor="title"
+            className="px-1 after:content-['*'] after:ml-1 after:text-xs after:text-text-error"
+          >
             Title
           </label>
           <span className="font-normal">
@@ -114,7 +137,10 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
       {/* Topic Description */}
       <div className="flex flex-col gap-y-0.5">
         <div className="flex justify-between text-muted-foreground">
-          <label htmlFor="description" className="px-1 after:content-['*'] after:ml-1 after:text-xs after:text-text-error">
+          <label
+            htmlFor="description"
+            className="px-1 after:content-['*'] after:ml-1 after:text-xs after:text-text-error"
+          >
             Description
           </label>
           <span className="font-normal">
@@ -148,7 +174,8 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
       </Button>
       {isError ? (
         <p className="mx-auto text-xs text-text-error">
-          Error {mode==='create'? 'creating' : 'editing'} Topic. Please try again
+          Error {mode === "create" ? "creating" : "editing"} Topic. Please try
+          again
         </p>
       ) : null}
     </form>
