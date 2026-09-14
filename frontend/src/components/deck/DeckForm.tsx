@@ -1,30 +1,31 @@
 import { useState } from "react";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { ImSpinner2 } from "react-icons/im";
-import type { Topic } from "../types";
+import type { Deck, Topic } from "../../types";
 import { API_URL } from "#lib/api";
-import { topicSchema } from "../validation/topic.validation";
+import { deckSchema } from "../../validation/deck.validation";
 
-type TopicForm = {
+type DeckForm = {
   mode: "create" | "edit";
   selectedTopic?: Topic;
-  handler: (data: Topic) => void;
+  selectedDeck?: Deck;
+  handler: (data: Deck) => void;
 };
 
-type TopicFormData = {
+type DeckFormData = {
   title: string;
   description: string;
-}
+};
 
-const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
+const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
   const initialFormData = {
     default: {
       title: "",
       description: "",
     },
-    topic: {
-      title: selectedTopic?.title ?? "",
-      description: selectedTopic?.description ?? "",
+    deck: {
+      title: selectedDeck?.title ?? "",
+      description: selectedDeck?.description ?? "",
     },
   };
 
@@ -33,24 +34,24 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
   const [formData, setFormData] = useState<{
     title: string;
     description: string;
-  }>(mode === "create" ? initialFormData.default : initialFormData.topic);
+  }>(mode === "create" ? initialFormData.default : initialFormData.deck);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const emptyInput =
     formData.title.trim() === "" || formData.description.trim() === "";
   const sameData =
-    formData.title !== selectedTopic?.title ||
-    formData.description !== selectedTopic?.description;
+    formData.title !== selectedDeck?.title ||
+    formData.description !== selectedDeck?.description;
 
-  const createFetch = (data: TopicFormData) => {
-    return fetch(`${API_URL}/topics`, {
+  const createFetch = (data: DeckFormData) => {
+    return fetch(`${API_URL}/topics/${selectedTopic?._id}/decks`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
   };
-  const editFetch = (data: TopicFormData) => {
-    return fetch(`${API_URL}/topics/${selectedTopic?._id}`, {
+  const editFetch = (data: DeckFormData) => {
+    return fetch(`${API_URL}/decks/${selectedDeck?._id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -65,7 +66,8 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const result = topicSchema.safeParse({
+
+    const result = deckSchema.safeParse({
       title: formData.title,
       description: formData.description,
     });
@@ -78,20 +80,19 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
     try {
       setIsError(false);
       setIsLoading(true);
-
-      const res = mode === "create" ? await createFetch(result.data) : await editFetch(result.data);
-
+      const res =
+        mode === "create"
+          ? await createFetch(result.data)
+          : await editFetch(result.data);
       if (!res.ok) {
         setIsLoading(false);
         setIsError(true);
         throw new Error(`Error: ${res.status}`);
       }
-
-      const data: Topic = await res.json();
+      const data: Deck = await res.json();
       handler(data);
       setIsError(false);
       setIsLoading(false);
-
       if (mode === "create") {
         setFormData(initialFormData.default);
       }
@@ -108,7 +109,7 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
       className="flex flex-col justify-center gap-1.5 font-medium text-sm"
     >
       <span className="font-semibold uppercase text-base">
-        {mode === "create" ? "Add Topic" : "Edit Topic"}
+        {mode === "create" ? "Add Deck" : "Edit Deck"}
       </span>
       {/* Topic Title */}
       <div className="flex flex-col gap-y-0.5">
@@ -174,7 +175,7 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
       </Button>
       {isError ? (
         <p className="mx-auto text-xs text-text-error">
-          Error {mode === "create" ? "creating" : "editing"} Topic. Please try
+          Error {mode === "create" ? "creating" : "editing"} Deck. Please try
           again
         </p>
       ) : null}
@@ -182,4 +183,4 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
   );
 };
 
-export default TopicForm;
+export default DeckForm;

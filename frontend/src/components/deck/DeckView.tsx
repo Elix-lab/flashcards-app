@@ -8,20 +8,27 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "#components/ui/popover";
-import DeckForm from "#components/DeckForm";
+import DeckForm from "#components/deck/DeckForm";
 
 type DeckViewProps = {
-  decks: Deck[],
-  selectedTopic: Topic | null,
-  handleNewDeck: (data: Deck)=>void
-  handleEditTopic: (data:Topic)=>void
-  handleDeleteTopic: (data:Topic)=>void
-  handleEdtiDeck: (data:Deck) => void
-  handleDeleteDeck: (data:Deck)=>void
+  decks: Deck[];
+  selectedTopic: Topic | null;
+  handleNewDeck: (data: Deck) => void;
+  handleEditTopic: (data: Topic) => void;
+  handleDeleteTopic: (data: Topic) => void;
+  handleEdtiDeck: (data: Deck) => void;
+  handleDeleteDeck: (data: Deck) => void;
 };
 
-const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handleDeleteTopic, handleEdtiDeck, handleDeleteDeck }: DeckViewProps) => {
-
+const DeckView = ({
+  decks,
+  handleNewDeck,
+  selectedTopic,
+  handleEditTopic,
+  handleDeleteTopic,
+  handleEdtiDeck,
+  handleDeleteDeck,
+}: DeckViewProps) => {
   return selectedTopic ? (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-1">
       <div className="mb-3 flex items-start justify-between">
@@ -42,7 +49,11 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handle
             }
           />
           <PopoverContent>
-            <DeckForm mode="create" selectedTopic={selectedTopic} handler={handleNewDeck}/>
+            <DeckForm
+              mode="create"
+              selectedTopic={selectedTopic}
+              handler={handleNewDeck}
+            />
           </PopoverContent>
         </Popover>
       </div>
@@ -54,9 +65,15 @@ const DeckView = ({ decks, handleNewDeck, selectedTopic, handleEditTopic, handle
         </button>
       </div> */}
 
-      {decks ? <DeckList handleEdtiDeck={handleEdtiDeck} handleDeleteDeck={handleDeleteDeck} decks={decks} /> : null}
+      {decks ? (
+        <DeckList
+          handleEdtiDeck={handleEdtiDeck}
+          handleDeleteDeck={handleDeleteDeck}
+          decks={decks}
+        />
+      ) : null}
     </div>
   ) : null;
-}
+};
 
 export default DeckView;

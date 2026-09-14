@@ -11,14 +11,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "#components/ui/popover";
-import TopicForm from "#components/TopicForm";
+import TopicForm from "#components/topics/TopicForm";
 
 // Types
 type TopicSidebarProps = {
   topics: Topic[];
   topicHandler: (topic: Topic) => void;
   selectedTopic: string | null;
-  handleNewTopic: (data: Topic)=>void,
+  handleNewTopic: (data: Topic) => void;
 };
 
 // COMPONENT
@@ -28,7 +28,6 @@ const TopicsSidebar = ({
   selectedTopic,
   handleNewTopic,
 }: TopicSidebarProps) => {
-
   // First Topic is selected if the user didn't select any topic manually
   useEffect(() => {
     if (!selectedTopic && topics.length > 0) {
@@ -51,7 +50,7 @@ const TopicsSidebar = ({
             }
           />
           <PopoverContent align="center" className="p-6">
-            <TopicForm mode="create" handler={handleNewTopic}/>
+            <TopicForm mode="create" handler={handleNewTopic} />
           </PopoverContent>
         </Popover>
       </div>

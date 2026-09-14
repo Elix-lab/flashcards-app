@@ -8,7 +8,7 @@ import {
 import { API_URL } from "#lib/api";
 import { useState } from "react";
 import { ImSpinner2 } from "react-icons/im";
-import TopicForm from "#components/TopicForm";
+import TopicForm from "#components/topics/TopicForm";
 
 type TopicHeaderProps = {
   selectedTopic: Topic;
@@ -19,7 +19,7 @@ type TopicHeaderProps = {
 export function TopicHeader({
   selectedTopic,
   handleEditTopic,
-  handleDeleteTopic
+  handleDeleteTopic,
 }: TopicHeaderProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -36,7 +36,7 @@ export function TopicHeader({
         setIsError(true);
         return;
       }
-      handleDeleteTopic(selectedTopic)
+      handleDeleteTopic(selectedTopic);
       setIsError(false);
       setIsLoading(false);
     } catch (error) {
@@ -67,7 +67,11 @@ export function TopicHeader({
             }
           />
           <PopoverContent>
-            <TopicForm mode="edit" selectedTopic={selectedTopic} handler={handleEditTopic}/>
+            <TopicForm
+              mode="edit"
+              selectedTopic={selectedTopic}
+              handler={handleEditTopic}
+            />
           </PopoverContent>
         </Popover>
         <button
@@ -78,8 +82,16 @@ export function TopicHeader({
           <LuTrash2 size={20} />
         </button>
       </div>
-      {isLoading ? <span className="p-2 self-start"><ImSpinner2 size={20} className="animate-spin" /></span> : null}
-      {isError ? <span className="p-2 self-start text-xs text-text-error">Error deleting this Topic</span> : null}
+      {isLoading ? (
+        <span className="p-2 self-start">
+          <ImSpinner2 size={20} className="animate-spin" />
+        </span>
+      ) : null}
+      {isError ? (
+        <span className="p-2 self-start text-xs text-text-error">
+          Error deleting this Topic
+        </span>
+      ) : null}
     </div>
   );
 }

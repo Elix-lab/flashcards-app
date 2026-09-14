@@ -8,7 +8,7 @@ import {
 import { useState } from "react";
 import { ImSpinner2 } from "react-icons/im";
 import { API_URL } from "#lib/api";
-import DeckForm from "#components/DeckForm";
+import DeckForm from "#components/deck/DeckForm";
 
 type DeckItemProps = {
   index: number;
@@ -63,13 +63,20 @@ const DeckItem = ({
         <Popover>
           <PopoverTrigger
             render={
-              <button className="text-text-muted rounded-full p-1 cursor-pointer" disabled={isLoading}>
+              <button
+                className="text-text-muted rounded-full p-1 cursor-pointer"
+                disabled={isLoading}
+              >
                 <LuPencil />
               </button>
             }
           />
           <PopoverContent>
-            <DeckForm mode="edit" selectedDeck={deck} handler={handleEdtiDeck}/>
+            <DeckForm
+              mode="edit"
+              selectedDeck={deck}
+              handler={handleEdtiDeck}
+            />
           </PopoverContent>
         </Popover>
         <button
@@ -77,7 +84,7 @@ const DeckItem = ({
           onClick={handleDelete}
           disabled={isLoading}
         >
-          {isLoading ? <ImSpinner2 className="animate-spin" />:<LuTrash2 />}
+          {isLoading ? <ImSpinner2 className="animate-spin" /> : <LuTrash2 />}
         </button>
       </div>
     </div>
