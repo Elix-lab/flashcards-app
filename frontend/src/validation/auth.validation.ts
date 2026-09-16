@@ -5,3 +5,8 @@ export const signUpSchema = z.object({
     email: z.email(),
     password: z.string().trim().min(8).max(128)
 })
+
+export const signInSchema = z.object({
+    email: z.email(),
+    password: z.string().trim().min(8).max(128)
+})

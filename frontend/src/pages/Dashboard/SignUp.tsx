@@ -2,7 +2,7 @@ import { Button } from "#components/ui/button";
 import { useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { signUp } from "#lib/sign-up";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import { signUpSchema } from "../../validation/auth.validation";
 import { ImSpinner2 } from "react-icons/im";
 
@@ -38,9 +38,6 @@ const SignUp = () => {
     }
 
     await signUp(userEmail,userName,userPassword, {
-        onRequest: () => {
-            setIsLoading(true)
-        },
         onSuccess: () => {
             setIsLoading(false)
             navigate('/dashboard')
@@ -143,6 +140,7 @@ const SignUp = () => {
           Error. Please try again
         </p>
       ) : null}
+      <p className="mt-6 text-muted-foreground">Already have an account? <Link to='/' className="text-text-accent font-light">click to sign in</Link></p>
     </form>
   );
 };
