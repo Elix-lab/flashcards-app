@@ -1,7 +1,41 @@
+import { Button } from "#components/ui/button";
+import { authClient } from "#lib/auth-client";
+import { useNavigate } from "react-router";
+import { useState } from "react";
+import { ImSpinner2 } from "react-icons/im";
+
 export function StreakBadge() {
+  const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleClick = async () => {
+    setIsLoading(true);
+    await authClient.signOut({
+      fetchOptions: {
+        onSuccess: () => {
+          setIsLoading(false);
+          navigate("/");
+        },
+        onError: (ctx) => {
+          setIsLoading(false);
+          console.error(ctx.error.message);
+          return;
+        },
+      },
+    });
+  };
   return (
     <div className="flex items-center gap-3">
-      <div className="text-right">
+      <Button className="cursor-pointer w-20" onClick={handleClick}>
+        {isLoading ? (
+          <span className="text-2xl font-bold animate-pulse">
+            <ImSpinner2 size={36} className="animate-spin" />
+          </span>
+        ) : (
+          "Sign out"
+        )}
+      </Button>
+      {/* <div className="text-right">
         <p className="text-xs font-medium uppercase">
           Keep going
         </p>
@@ -9,7 +43,7 @@ export function StreakBadge() {
       </div>
       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-bg-orange text-lg font-light">
         A
-      </div>
+      </div> */}
     </div>
   );
 }
