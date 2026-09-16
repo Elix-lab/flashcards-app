@@ -6,6 +6,7 @@ const client = new MongoClient(process.env.MONGODB_URI!)
 const db = client.db()
 
 export const auth = betterAuth({
+    trustedOrigins: ["http://localhost:5173"],
     database: mongodbAdapter(db,{
         client
     }),

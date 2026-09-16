@@ -10,7 +10,10 @@ import statsRoutes from "./routes/stats.routes.js";
 import cors from 'cors';
 
 // CORS middleware
-app.use(cors())
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true,
+}))
 
 // Auth handler
 app.all('/api/auth/{*any}', toNodeHandler(auth))
