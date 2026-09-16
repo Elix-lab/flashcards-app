@@ -9,6 +9,7 @@ import { useState } from "react";
 import { ImSpinner2 } from "react-icons/im";
 import { API_URL } from "#lib/api";
 import DeckForm from "#components/deck/DeckForm";
+import { useNavigate } from "react-router";
 
 type DeckItemProps = {
   index: number;
@@ -25,6 +26,11 @@ const DeckItem = ({
 }: DeckItemProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
+  const navigate = useNavigate()
+
+  const handleClick = () => {
+    navigate('/deck')
+  }
 
   const handleDelete = async () => {
     setIsLoading(true);
@@ -49,7 +55,7 @@ const DeckItem = ({
   };
 
   return (
-    <div className="flex items-center gap-4 rounded-3xl border border-border-card bg-card px-4 py-3 hover:border-border-dark transition-colors">
+    <div onClick={handleClick} className="flex items-center gap-4 rounded-3xl border border-border-card bg-card px-4 py-3 hover:border-border-dark transition-colors cursor-pointer">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-lavender text-xs font-bold">
         <span>{String(index).padStart(2, "0")}</span>
       </div>
