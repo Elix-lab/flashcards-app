@@ -32,7 +32,8 @@ const DeckItem = ({
     navigate('/deck')
   }
 
-  const handleDelete = async () => {
+  const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation()
     setIsLoading(true);
     setIsError(false);
     try {
@@ -61,7 +62,7 @@ const DeckItem = ({
       </div>
 
       <div className="flex-1">
-        <p className="text-sm font-semibold">{deck.title}</p>
+        <p className="text-sm font-semibold" >{deck.title}</p>
         <p className="text-xs text-text-muted">{deck.description}</p>
       </div>
 
@@ -70,6 +71,7 @@ const DeckItem = ({
           <PopoverTrigger
             render={
               <button
+              onClick={(e: React.MouseEvent<HTMLButtonElement>)=>e.stopPropagation()}
                 className="text-text-muted rounded-full p-1 cursor-pointer"
                 disabled={isLoading}
               >
