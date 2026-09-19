@@ -39,6 +39,7 @@ const DeckItem = ({
     try {
       const res = await fetch(`${API_URL}/decks/${deck._id}`, {
         method: "DELETE",
+        credentials:'include'
       });
       if (!res.ok) {
         setIsLoading(false);

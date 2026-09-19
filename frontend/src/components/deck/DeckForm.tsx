@@ -48,6 +48,7 @@ const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
+      credentials: 'include'
     });
   };
   const editFetch = (data: DeckFormData) => {
@@ -55,6 +56,7 @@ const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
+      credentials: 'include'
     });
   };
 

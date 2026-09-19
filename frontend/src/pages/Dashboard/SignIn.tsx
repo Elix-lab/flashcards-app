@@ -7,10 +7,10 @@ import { signInSchema } from "../../validation/auth.validation";
 import { ImSpinner2 } from "react-icons/im";
 
 const SignIn = () => {
-  let navigate = useNavigate()
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
-  const [isError, setIsError] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const [isError, setIsError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleClick = () => {
     setShowPassword(!showPassword);
@@ -18,35 +18,32 @@ const SignIn = () => {
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsError(false)
-    setIsLoading(true)
+    setIsError(false);
+    setIsLoading(true);
     const formData = new FormData(e.currentTarget);
     const userEmail = String(formData.get("email"));
     const userPassword = String(formData.get("password"));
 
     const validation = signInSchema.safeParse({
-        email: userEmail,
-        password: userPassword,
-    })
+      email: userEmail,
+      password: userPassword,
+    });
 
-    if(!validation.success) {
-        setIsError(true)
-        setIsLoading(false)
-        return
+    if (!validation.success) {
+      setIsError(true);
+      setIsLoading(false);
+      return;
     }
-
     await signIn(userEmail, userPassword, {
-        onSuccess: () => {
-            setIsLoading(false)
-            navigate('/dashboard')
-        },
-        onError: (ctx)=>{
-            setIsError(true)
-            setIsLoading(false)
-            console.error(ctx.error.message)
-            return
-        },
-    })
+      onSuccess: () => {
+        setIsLoading(false);
+        navigate("/dashboard", { replace: true });
+      },
+      onError: () => {
+        setIsError(true);
+        setIsLoading(false);
+      },
+    });
   };
 
   return (
@@ -111,15 +108,21 @@ const SignIn = () => {
           <span className="text-2xl font-bold animate-pulse">
             <ImSpinner2 size={36} className="animate-spin" />
           </span>
-        ) :
-        'Sign In'}
+        ) : (
+          "Sign In"
+        )}
       </Button>
       {isError ? (
         <p className="mx-auto text-xs text-text-error">
           Error. Please try again
         </p>
       ) : null}
-      <p className="mt-6 text-muted-foreground">Don't have an account? <Link to='/signup' className="text-text-accent font-light">click to create one</Link></p>
+      <p className="mt-6 text-muted-foreground">
+        Don't have an account?{" "}
+        <Link to="/signup" className="text-text-accent font-light">
+          click to create one
+        </Link>
+      </p>
     </form>
   );
 };

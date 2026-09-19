@@ -8,6 +8,7 @@ import topicRoutes from "./routes/topics.routes.js";
 import deckRoutes from "./routes/decks.routes.js";
 import statsRoutes from "./routes/stats.routes.js";
 import cors from 'cors';
+import { requireAuth } from "./util/requireAuth.js";
 
 // CORS middleware
 app.use(cors({
@@ -22,7 +23,7 @@ app.all('/api/auth/{*any}', toNodeHandler(auth))
 app.use(express.json())
 
 // Routes
-app.use('/api/topics', topicRoutes)
+app.use('/api/topics',requireAuth, topicRoutes)
 app.use('/api/decks', deckRoutes)
 // app.use('/api/cards', )
 app.use('/api/stats', statsRoutes)

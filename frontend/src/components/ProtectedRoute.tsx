@@ -1,24 +1,35 @@
-import { Outlet, Navigate } from "react-router"
-import { authClient } from "#lib/auth-client"
-import { ImSpinner2 } from "react-icons/im"
+import { Navigate, Outlet } from "react-router";
+import { authClient } from "#lib/auth-client";
+import { ImSpinner2 } from "react-icons/im";
+import { useEffect, useState } from "react";
 
 const ProtectedRoute = () => {
-    const {data: session, isPending} = authClient.useSession()
+  const { data: session, isPending, refetch } = authClient.useSession();
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
 
-    if(isPending) {
-        return (
-            <div className="flex flex-col justify-center items-center h-dvh gap-3">
-                <ImSpinner2  className="animate-spin" size={35}/>
-                <span className="text-xl">Loading</span>
-            </div>
-        )
-    }
+  useEffect(() => {
+    const refreshSession = async () => {
+      await refetch();
+      setIsCheckingSession(false);
+    };
 
-    if(!session) {
-        return <Navigate to='/' />
-    }
+    refreshSession();
+  }, [refetch]);
 
-    return <Outlet />
-}
+  if (isPending || isCheckingSession) {
+    return (
+      <div className="flex flex-col justify-center items-center h-dvh gap-3">
+        <ImSpinner2 className="animate-spin" size={35} />
+        <span className="text-xl">Loading</span>
+      </div>
+    );
+  }
 
-export default ProtectedRoute
+  if (!session) {
+    return <Navigate to="/" replace />;
+  }
+
+  return <Outlet />;
+};
+
+export default ProtectedRoute;

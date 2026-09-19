@@ -5,12 +5,13 @@ import { signUp } from "#lib/sign-up";
 import { useNavigate, Link } from "react-router";
 import { signUpSchema } from "../../validation/auth.validation";
 import { ImSpinner2 } from "react-icons/im";
+import { authClient } from "#lib/auth-client";
 
 const SignUp = () => {
-  let navigate = useNavigate()
+  let navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
-  const [isError, setIsError] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const [isError, setIsError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleClick = () => {
     setShowPassword(!showPassword);
@@ -18,37 +19,38 @@ const SignUp = () => {
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsError(false)
-    setIsLoading(true)
+    setIsError(false);
+    setIsLoading(true);
     const formData = new FormData(e.currentTarget);
     const userName = String(formData.get("username"));
     const userEmail = String(formData.get("email"));
     const userPassword = String(formData.get("password"));
 
     const validation = signUpSchema.safeParse({
-        name: userName,
-        eamil: userEmail,
-        password: userPassword,
-    })
+      name: userName,
+      email: userEmail,
+      password: userPassword,
+    });
 
-    if(!validation.success) {
-        setIsError(true)
-        setIsLoading(false)
-        return
+    if (!validation.success) {
+      setIsError(true);
+      setIsLoading(false);
+      console.error(validation.error);
+      return;
     }
 
-    await signUp(userEmail,userName,userPassword, {
-        onSuccess: () => {
-            setIsLoading(false)
-            navigate('/dashboard')
-        },
-        onError: (ctx)=>{
-            setIsError(true)
-            setIsLoading(false)
-            console.error(ctx.error.message)
-            return
-        },
-    })
+    await signUp(userEmail, userName, userPassword, {
+      onSuccess: async () => {
+        setIsLoading(false);
+        navigate("/dashboard");
+      },
+      onError: (ctx) => {
+        setIsError(true);
+        setIsLoading(false);
+        console.error(ctx.error.message);
+        return;
+      },
+    });
   };
 
   return (
@@ -132,15 +134,21 @@ const SignUp = () => {
           <span className="text-2xl font-bold animate-pulse">
             <ImSpinner2 size={36} className="animate-spin" />
           </span>
-        ) :
-        'Sign Up'}
+        ) : (
+          "Sign Up"
+        )}
       </Button>
       {isError ? (
         <p className="mx-auto text-xs text-text-error">
           Error. Please try again
         </p>
       ) : null}
-      <p className="mt-6 text-muted-foreground">Already have an account? <Link to='/' className="text-text-accent font-light">click to sign in</Link></p>
+      <p className="mt-6 text-muted-foreground">
+        Already have an account?{" "}
+        <Link to="/" className="text-text-accent font-light">
+          click to sign in
+        </Link>
+      </p>
     </form>
   );
 };

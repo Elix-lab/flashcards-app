@@ -10,6 +10,10 @@ const topicSchema = new Schema({
     type: String,
     default: "",
   },
+  userId: {
+    type: String,
+    required: true,
+  }
 },
 {timestamps: true}
 );

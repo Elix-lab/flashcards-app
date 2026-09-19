@@ -47,6 +47,7 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
+      credentials: 'include'
     });
   };
   const editFetch = (data: TopicFormData) => {
@@ -54,6 +55,7 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
+      credentials: 'include'
     });
   };
 

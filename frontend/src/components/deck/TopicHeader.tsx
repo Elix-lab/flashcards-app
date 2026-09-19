@@ -30,6 +30,7 @@ export function TopicHeader({
     try {
       const res = await fetch(`${API_URL}/topics/${selectedTopic._id}`, {
         method: "DELETE",
+        credentials:'include'
       });
       if (!res.ok) {
         setIsLoading(false);

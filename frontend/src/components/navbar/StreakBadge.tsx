@@ -11,18 +11,16 @@ export function StreakBadge() {
   const handleClick = async () => {
     setIsLoading(true);
     await authClient.signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          setIsLoading(false);
-          navigate("/");
-        },
-        onError: (ctx) => {
-          setIsLoading(false);
-          console.error(ctx.error.message);
-          return;
-        },
-      },
+      fetchOptions: { onSuccess: () => navigate("/") },
     });
+    //   const {error} = await authClient.signOut();
+    //   if(error) {
+    //     console.error(error.message)
+    //     setIsLoading(false)
+    //     return
+    //   }
+    //   setIsLoading(false)
+    //   navigate('/')
   };
   return (
     <div className="flex items-center gap-3">

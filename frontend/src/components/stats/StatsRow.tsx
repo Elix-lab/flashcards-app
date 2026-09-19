@@ -23,7 +23,7 @@ const StatsRow = () => {
     setIsLoading(true);
     const fetchStats = async () => {
       try {
-        const res = await fetch(`${API_URL}/stats`);
+        const res = await fetch(`${API_URL}/stats`,{credentials:'include'});
         if (!res.ok) {
           throw new Error(`Error: ${res.status}`);
         }

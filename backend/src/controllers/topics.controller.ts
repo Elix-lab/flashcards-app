@@ -16,7 +16,7 @@ export const createTopic = async (req: Request, res: Response) => {
         .json({ message: "Invalid topic data", error: validation.error });
     }
 
-    const newTopic = await Topic.create(validation.data);
+    const newTopic = await Topic.create({...validation.data, userId: req.user!.id});
 
     res.status(201).json({
       ...newTopic.toObject(),
