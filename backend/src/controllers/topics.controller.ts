@@ -32,7 +32,7 @@ export const createTopic = async (req: Request, res: Response) => {
 
 export const getTopics = async (req: Request, res: Response) => {
   try {
-    const topics = await Topic.find().sort({ createdAt: "desc" });
+    const topics = await Topic.find({userId: req.user!.id}).sort({ createdAt: "desc" });
 
     const topicsWithCounts = await Promise.all(
       topics.map(async (topic) => {
@@ -66,7 +66,7 @@ export const getTopic = async (req: Request, res: Response) => {
 
     const { topicId } = validation.data;
 
-    const topic = await Topic.findOne({ _id: topicId });
+    const topic = await Topic.findOne({ _id: topicId, userId: req.user!.id });
 
     if (!topic) {
       return res.status(404).json({
@@ -95,7 +95,7 @@ export const getDecksByTopic = async (req: Request, res: Response) => {
 
     const { topicId } = validation.data;
 
-    const decks = await Deck.find({ topic: topicId }).sort({
+    const decks = await Deck.find({ topic: topicId, userId: req.user!.id }).sort({
       createdAt: "desc",
     });
 
@@ -121,7 +121,7 @@ export const editTopic = async (req: Request, res: Response) => {
 
     const { topicId } = validationParams.data;
 
-    const toEditTopic = await Topic.findOne({ _id: topicId });
+    const toEditTopic = await Topic.findOne({ _id: topicId, userId: req.user!.id });
 
     if (!toEditTopic) {
       return res.status(404).json({
@@ -164,7 +164,7 @@ export const deleteTopic = async (req: Request, res: Response) => {
 
     const { topicId } = validation.data;
 
-    const deletedTopic = await Topic.findByIdAndDelete(topicId);
+    const deletedTopic = await Topic.findOneAndDelete({topicId, userId: req.user!.id});
 
     if (!deletedTopic) {
       return res.status(404).json({

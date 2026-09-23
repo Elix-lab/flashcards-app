@@ -24,9 +24,9 @@ app.use(express.json())
 
 // Routes
 app.use('/api/topics',requireAuth, topicRoutes)
-app.use('/api/decks', deckRoutes)
-// app.use('/api/cards', )
-app.use('/api/stats', statsRoutes)
+app.use('/api/decks', requireAuth, deckRoutes)
+// app.use('/api/cards', requireAuth )
+app.use('/api/stats', requireAuth, statsRoutes)
 
 // Server
 const startServer = async () => {

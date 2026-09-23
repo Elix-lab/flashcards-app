@@ -17,10 +17,10 @@ const deckSchema = new Schema(
       ref: "Topic",
       required: true,
     },
-    // userId: {
-    //   type: String,
-    //   required: true,
-    // },
+    userId: {
+      type: String,
+      required: true,
+    },
   },
   { timestamps: true },
 );

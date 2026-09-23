@@ -17,10 +17,10 @@ const cardSchema = new Schema(
       ref: "Deck",
       required: true,
     },
-    // userId: {
-    //   type: String,
-    //   required: true,
-    // },
+    userId: {
+      type: String,
+      required: true,
+    },
   },
   { timestamps: true },
 );

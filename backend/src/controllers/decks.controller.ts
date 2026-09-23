@@ -23,6 +23,7 @@ export const createDeck = async (req: Request, res: Response) => {
     const newDeck = await Deck.create({
       ...validationDeck.data,
       topic: topicId,
+      userId: req.user!.id
     });
     res.status(201).json(newDeck);
   } catch (error) {
@@ -47,7 +48,7 @@ export const editDeck = async (req: Request, res: Response) => {
 
     const { deckId } = validationParams.data;
 
-    const toEditDeck = await Deck.findOne({ _id: deckId });
+    const toEditDeck = await Deck.findOne({ _id: deckId, userId: req.user!.id });
     if (!toEditDeck) {
       return res.status(404).json({ message: "Deck not found in the DB" });
     }
@@ -73,7 +74,7 @@ export const deleteDeck = async (req: Request, res: Response) => {
     }
 
   const { deckId } = validationParams.data;
-    const deletedDeck = await Deck.findByIdAndDelete(deckId);
+    const deletedDeck = await Deck.findOneAndDelete({deckId, userId: req.user!.id});
     if (!deletedDeck) {
       return res
         .status(404)

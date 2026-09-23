@@ -19,6 +19,7 @@ export const createCard = async (req: Request, res: Response) => {
     const newCard = await Card.create({
       ...validationCard.data,
       deck: validationParams.data.deckId,
+      userId: req.user!.id
     });
     res.status(201).json(newCard);
   } catch (error) {

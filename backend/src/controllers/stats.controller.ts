@@ -7,9 +7,9 @@ import { Topic } from "../models/Topic.js";
 export const getStats = async (req:Request, res:Response) => {
     try {
         const [topicsCount, decksCount, cardsCount] = await Promise.all([
-            Topic.countDocuments(),
-            Deck.countDocuments(),
-            Card.countDocuments(),
+            Topic.countDocuments({userId: req.user!.id}),
+            Deck.countDocuments({userId: req.user!.id}),
+            Card.countDocuments({userId: req.user!.id}),
         ])
         res.status(200).json({
             topicsCount,
