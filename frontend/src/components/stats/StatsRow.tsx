@@ -56,7 +56,7 @@ const StatsRow = () => {
   ];
 
   return (
-    <section className="flex gap-4 py-4">
+    <section className="flex flex-col sm:flex-row gap-3 py-4">
       {cardTypes.map((type)=>(
         <StatCard key={type.label} stat={type.stat} label={type.label} isLoading={isLoading} isError={error}/>
       ))}

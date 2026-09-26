@@ -6,7 +6,7 @@ interface AppLayoutProps {
 
 export function AppLayout({ children }: AppLayoutProps) {
   return (
-    <div className="mx-auto min-h-screen w-full bg-background px-6 py-4 md:px-10">
+    <div className="mx-auto min-h-screen w-full bg-background px-4 py-4 md:px-10">
       {children}
     </div>
   );
