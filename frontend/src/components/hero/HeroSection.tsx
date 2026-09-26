@@ -5,15 +5,14 @@ export function HeroSection() {
         ✨A little practice, every day
       </span>
 
-      <h1 className="text-6xl font-black md:text-7xl">
+      <h1 className="text-5xl font-black sm:text-7xl duration-200">
         Make
         <br />
         knowledge{" "}
         <span className="relative inline-block">
-          stick
+          stick.
           <span className="absolute h-2 left-0 bottom-0 w-full bg-bg-orange rounded-full -rotate-2" />
         </span>
-        .
       </h1>
 
       <p className="text-base text-text-muted">
