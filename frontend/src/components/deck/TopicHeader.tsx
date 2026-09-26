@@ -28,6 +28,7 @@ export function TopicHeader({
     setIsLoading(true);
     setIsError(false);
     try {
+      console.log(selectedTopic._id)
       const res = await fetch(`${API_URL}/topics/${selectedTopic._id}`, {
         method: "DELETE",
         credentials:'include'

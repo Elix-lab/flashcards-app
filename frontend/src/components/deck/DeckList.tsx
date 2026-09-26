@@ -13,7 +13,7 @@ const DeckList = ({
   handleDeleteDeck,
 }: DeckListProps) => {
   return (
-    <div className="flex min-h-0  h-160 flex-1 flex-col gap-2 overflow-y-auto scrollbar-thumb-secondary">
+    <div className="flex min-h-0 h-160 flex-1 flex-col gap-2 overflow-y-auto scrollbar-thumb-secondary">
       {decks &&
         decks.map((deck, index) => (
           <DeckItem

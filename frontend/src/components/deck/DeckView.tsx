@@ -1,5 +1,5 @@
 import { TopicHeader } from "./TopicHeader";
-import { SearchBar } from "./SearchBar";
+// import { SearchBar } from "./SearchBar";
 import { LuPlus } from "react-icons/lu";
 import DeckList from "./DeckList";
 import type { Deck, Topic } from "../../types";

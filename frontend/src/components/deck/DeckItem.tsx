@@ -57,13 +57,13 @@ const DeckItem = ({
   };
 
   return (
-    <div onClick={handleClick} className="flex items-center gap-4 rounded-3xl border border-border-card bg-card px-4 py-3 hover:border-border-dark transition-colors cursor-pointer">
+    <div className="flex items-center gap-4 rounded-3xl border border-border-card bg-card px-4 py-3 hover:border-border-dark transition-colors ">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-lavender text-xs font-bold">
         <span>{String(index).padStart(2, "0")}</span>
       </div>
 
       <div className="flex-1">
-        <p className="text-sm font-semibold" >{deck.title}</p>
+        <p className="w-fit cursor-pointer text-sm font-semibold hover:underline" onClick={handleClick} >{deck.title}</p>
         <p className="text-xs text-text-muted">{deck.description}</p>
       </div>
 

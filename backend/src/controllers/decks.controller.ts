@@ -74,7 +74,7 @@ export const deleteDeck = async (req: Request, res: Response) => {
     }
 
   const { deckId } = validationParams.data;
-    const deletedDeck = await Deck.findOneAndDelete({deckId, userId: req.user!.id});
+    const deletedDeck = await Deck.findOneAndDelete({_id: deckId, userId: req.user!.id});
     if (!deletedDeck) {
       return res
         .status(404)

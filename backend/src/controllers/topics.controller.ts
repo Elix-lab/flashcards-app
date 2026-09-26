@@ -164,7 +164,7 @@ export const deleteTopic = async (req: Request, res: Response) => {
 
     const { topicId } = validation.data;
 
-    const deletedTopic = await Topic.findOneAndDelete({topicId, userId: req.user!.id});
+    const deletedTopic = await Topic.findOneAndDelete({_id: topicId, userId: req.user!.id});
 
     if (!deletedTopic) {
       return res.status(404).json({
