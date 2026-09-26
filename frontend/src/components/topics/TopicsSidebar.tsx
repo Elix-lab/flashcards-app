@@ -36,7 +36,7 @@ const TopicsSidebar = ({
   }, [topics, selectedTopic, topicHandler]);
 
   return (
-    <aside className="w-80 shrink-0 p-1">
+    <aside className="sm:w-80 shrink-0 p-1">
       <div className="mb-3 flex items-center justify-between">
         {/* Section Title */}
         <h2 className="text-lg font-semibold">Topics</h2>
@@ -55,7 +55,7 @@ const TopicsSidebar = ({
         </Popover>
       </div>
       {/* List of Topic Cards */}
-      <div className="flex flex-col h-full gap-y-2.5 p-1 min-h-0 overflow-y-auto scrollbar-thumb-secondary">
+      <div className="flex sm:flex-col sm:h-full gap-2.5 pb-3 pt-1 sm:p-1 min-h-0 overflow-auto scrollbar-thumb-secondary">
         {topics &&
           topics.map((topic: Topic, index: number) => (
             <TopicCard
