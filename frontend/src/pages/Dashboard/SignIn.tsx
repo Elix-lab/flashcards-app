@@ -49,7 +49,7 @@ const SignIn = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col justify-center gap-1.5 font-medium text-sm w-xl border border-border-card mx-auto mt-10 p-6 rounded-3xl bg-card"
+      className="flex flex-col justify-center gap-1.5 font-medium text-sm max-w-xl border border-border-card mx-auto mt-10 p-6 rounded-3xl bg-card"
     >
       <span className="font-semibold uppercase text-base">Sign In</span>
       {/* email */}
@@ -80,22 +80,22 @@ const SignIn = () => {
             Password
           </label>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="focus-within:border-primary focus-within:border-2 focus-within:outline-1 focus-within:outline-white flex items-center gap-3 h-10 border border-border rounded-lg bg-card py-2.5 px-3">
           <input
             type={showPassword ? "text" : "password"}
             name="password"
             id="password"
             maxLength={128}
-            className="border border-border rounded-lg bg-card h-10 py-2.5 px-3 flex-1"
+            className="flex-1 focus-within:outline-none"
             required
           />
-          <span className="cursor-pointer" onClick={handleClick}>
+          <button className="cursor-pointer" tabIndex={0} type="button"  onClick={handleClick}>
             {showPassword ? (
               <FaRegEyeSlash size={20} />
             ) : (
               <FaRegEye size={20} />
             )}
-          </span>
+          </button>
         </div>
       </div>
       {/* SignIn */}
