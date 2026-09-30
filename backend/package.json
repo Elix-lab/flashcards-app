@@ -18,7 +18,7 @@
     "@types/node": "^26.4.0",
     "nodemon": "^3.1.14",
     "tsx": "^4.23.12",
-    "typescript": "^7.0.2"
+    "typescript": "~6.0.2"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.5",
