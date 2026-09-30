@@ -25,7 +25,7 @@ const DeckItem = ({
   handleDeleteDeck,
 }: DeckItemProps) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(true);
+  const [isError, setIsError] = useState(false);
   const navigate = useNavigate();
 
   const handleClick = () => {
