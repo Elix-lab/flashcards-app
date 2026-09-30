@@ -5,7 +5,6 @@ import { signUp } from "#lib/sign-up";
 import { useNavigate, Link } from "react-router";
 import { signUpSchema } from "../../validation/auth.validation";
 import { ImSpinner2 } from "react-icons/im";
-import { authClient } from "#lib/auth-client";
 
 const SignUp = () => {
   let navigate = useNavigate();
