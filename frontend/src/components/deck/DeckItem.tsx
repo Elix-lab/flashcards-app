@@ -25,21 +25,21 @@ const DeckItem = ({
   handleDeleteDeck,
 }: DeckItemProps) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(false);
-  const navigate = useNavigate()
+  const [isError, setIsError] = useState(true);
+  const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate('/deck')
-  }
+    navigate("/deck");
+  };
 
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation()
+    e.stopPropagation();
     setIsLoading(true);
     setIsError(false);
     try {
       const res = await fetch(`${API_URL}/decks/${deck._id}`, {
         method: "DELETE",
-        credentials:'include'
+        credentials: "include",
       });
       if (!res.ok) {
         setIsLoading(false);
@@ -63,7 +63,12 @@ const DeckItem = ({
       </div>
 
       <div className="flex-1">
-        <p className="w-fit cursor-pointer text-sm font-semibold hover:underline" onClick={handleClick} >{deck.title}</p>
+        <p
+          className="w-fit cursor-pointer text-sm font-semibold hover:underline"
+          onClick={handleClick}
+        >
+          {deck.title}
+        </p>
         <p className="text-xs text-text-muted">{deck.description}</p>
       </div>
 
@@ -72,7 +77,9 @@ const DeckItem = ({
           <PopoverTrigger
             render={
               <button
-              onClick={(e: React.MouseEvent<HTMLButtonElement>)=>e.stopPropagation()}
+                onClick={(e: React.MouseEvent<HTMLButtonElement>) =>
+                  e.stopPropagation()
+                }
                 className="text-text-muted rounded-full p-1 cursor-pointer"
                 disabled={isLoading}
               >
@@ -95,6 +102,9 @@ const DeckItem = ({
         >
           {isLoading ? <ImSpinner2 className="animate-spin" /> : <LuTrash2 />}
         </button>
+        {isError ? (
+          <p className="mx-auto text-xs text-text-error">Error deleting</p>
+        ) : null}
       </div>
     </div>
   );
