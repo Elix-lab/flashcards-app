@@ -1,5 +1,18 @@
+/*
+ * ESTILOS GLOBALES + TEMA
+ * -----------------------
+ * Tailwind v4 se configura acá mismo (no hay tailwind.config.js).
+ * Cómo funcionan los colores, en 3 pasos:
+ *   1. :root define los valores reales (--background-orange: #ffb232).
+ *   2. @theme inline los convierte en clases de Tailwind
+ *      (--color-bg-orange → se puede usar `bg-bg-orange`, `text-bg-orange`, etc.).
+ *   3. @media (prefers-color-scheme: dark) redefine los valores de :root,
+ *      así el modo oscuro sigue la configuración del sistema operativo.
+ * Para agregar un color nuevo: definilo en :root (y en dark) y mapealo en @theme.
+ */
 @import "tailwindcss";
 
+/* Fuentes: Inter para títulos (font-heading) y Roboto para el texto (font-body). */
 @import "@fontsource/inter/900.css";
 @import "@fontsource/inter/700.css";
 @import "@fontsource/inter/500.css";
@@ -15,6 +28,7 @@
 @import "@fontsource/roboto/700.css";
 @import "@fontsource/roboto/900.css";
 
+/* Animaciones (animate-spin, etc.) y estilos base que necesitan los componentes de shadcn. */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -166,6 +180,7 @@
   }
 }
 
+/* Estilos por defecto de los elementos HTML (body, títulos, bordes). */
 @layer base {
   * {
     @apply border-border outline-ring/50;

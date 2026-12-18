@@ -13,6 +13,7 @@ export type StatCardProps = {
   isError: boolean;
 };
 
+// Estilo e ícono de cada tipo de tarjeta. `label` funciona como clave.
 const variants = {
   Topics: {
     label: "Topics",
@@ -39,6 +40,7 @@ const StatCard = ({ label, stat, isLoading, isError }: StatCardProps) => {
     >
       <div className="flex flex-col justify-between h-full">
         <p className="mb-4 text-xs font-bold uppercase">{label}</p>
+        {/* Si hubo error muestra "...", si está cargando un spinner, y si no el número. */}
         <p className="font-heading text-4xl font-black">
           {isError ? "..." : isLoading ? <ImSpinner2 size={36} className="animate-spin"/> : stat}
         </p>

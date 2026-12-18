@@ -1,3 +1,24 @@
+/*
+ * DASHBOARD ("/dashboard")
+ * ------------------------
+ * Página principal. Es la "dueña" de todo el estado de topics y decks:
+ *   - topics:        lista de topics del usuario (GET /api/topics)
+ *   - selectedTopic: el topic que se está mirando
+ *   - decks:         decks del topic seleccionado (GET /api/topics/:id/decks)
+ *
+ * Los formularios y botones de más abajo (TopicForm, DeckForm, DeckItem, TopicHeader)
+ * hacen el request a la API ellos mismos y, cuando sale bien, avisan al Dashboard
+ * llamando a uno de los handle* de acá. El Dashboard actualiza su estado local
+ * para que la pantalla refleje el cambio sin volver a pedir todo al servidor.
+ *
+ * Camino de los handlers (prop drilling):
+ *   Dashboard ─┬─ TopicsSidebar ── TopicForm             (handleNewTopic, topicHandler)
+ *              └─ DeckView ─┬─ TopicHeader ── TopicForm  (handleEditTopic, handleDeleteTopic)
+ *                           ├─ DeckForm                  (handleNewDeck)
+ *                           └─ DeckList ── DeckItem ── DeckForm  (handleEdtiDeck, handleDeleteDeck)
+ *
+ * Layout: Navbar → HeroSection → StatsRow → [TopicsSidebar | DeckView]
+ */
 import TopicsSidebar from "../../components/topics/TopicsSidebar";
 import { HeroSection } from "../../components/hero/HeroSection";
 import DeckView from "../../components/deck/DeckView";
@@ -17,6 +38,8 @@ import {
 import TopicForm from "#components/topics/TopicForm";
 
 const Dashboard = () => {
+  // Estado principal (ver el comentario de arriba).
+  // isLoading/error se refieren solo a la carga inicial de topics.
   const [topics, setTopics] = useState<Topic[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [error, setError] = useState<boolean>(false);
@@ -27,6 +50,9 @@ const Dashboard = () => {
     let ignore = false;
     setIsLoading(true);
     setError(false);
+    // 1) Cargar los topics una sola vez al montar la página.
+    // `ignore` evita actualizar el estado si el componente se desmontó antes de que
+    // llegue la respuesta (y, con StrictMode, descarta la respuesta del primer montaje).
     const fetchTopics = async () => {
       try {
         const res = await fetch(`${API_URL}/topics`, {
@@ -58,6 +84,8 @@ const Dashboard = () => {
   useEffect(() => {
     let ignore = false;
 
+    // 2) Cada vez que cambia el topic seleccionado, cargar sus decks.
+    // El primer topic se selecciona automáticamente desde TopicsSidebar.
     const fetchDecks = async () => {
       try {
         const res = await fetch(
@@ -85,15 +113,22 @@ const Dashboard = () => {
     };
   }, [selectedTopic]);
 
+  // HANDLERS
+  // Se llaman desde los componentes hijos DESPUÉS de que el request a la API salió bien.
+  // No hacen fetch: solo actualizan el estado local para que coincida con el servidor.
+  //
+  // Click en un TopicCard → pasa a ser el topic seleccionado (dispara el useEffect de decks).
   const topicHandler = (topic: Topic) => {
     setSelectedTopic(topic);
   };
 
+  // Topic recién creado: va primero en la lista (igual que el orden del backend) y queda seleccionado.
   const handleNewTopic = (data: Topic) => {
     setTopics((prev) => [data, ...prev]);
     setSelectedTopic(data);
   };
 
+  // Deck recién creado: se agrega arriba y se suma 1 al decksCount de su topic.
   const handleNewDeck = (data: Deck) => {
     setDecks((prev) => [data, ...prev]);
     setTopics((prev) =>
@@ -105,6 +140,8 @@ const Dashboard = () => {
     );
   };
 
+  // Topic editado: se reemplaza en la lista. Se mezcla { ...topic, ...data } porque
+  // el backend devuelve el topic sin decksCount y así se conserva el valor anterior.
   const handleEditTopic = (data: Topic) => {
     setTopics((prev) =>
       prev.map((topic) =>
@@ -114,12 +151,16 @@ const Dashboard = () => {
     setSelectedTopic(data);
   };
 
+  // Deck editado: se reemplaza en la lista. ("Edti" es un typo de "Edit".)
   const handleEdtiDeck = (data: Deck) => {
     setDecks((prev) =>
       prev.map((deck) => (deck._id === data._id ? { ...deck, ...data } : deck)),
     );
   };
 
+  // Topic borrado: se saca de la lista y se selecciona el que quedó en la misma posición
+  // (o el último, si se borró el último; o null si no quedan topics).
+  // Los decks se vacían; el useEffect los vuelve a cargar para el nuevo topic seleccionado.
   const handleDeleteTopic = (data: Topic) => {
     const deletedTopicIndex = topics.findIndex(
       (topic) => topic._id === data._id,
@@ -137,6 +178,7 @@ const Dashboard = () => {
     setDecks([]);
   };
 
+  // Deck borrado: se saca de la lista y se resta 1 al decksCount de su topic.
   const handleDeleteDeck = (data: Deck) => {
     setDecks((prev) => prev.filter((deck) => deck._id !== data._id));
     setTopics((prev) =>
@@ -148,6 +190,8 @@ const Dashboard = () => {
     );
   };
 
+  // RENDER
+  // Mientras cargan los topics: mismo layout pero con un spinner en lugar del contenido.
   if (isLoading) {
     return (
       <div className="max-w-6xl mx-auto">
@@ -163,6 +207,7 @@ const Dashboard = () => {
     );
   }
 
+  // Si falló la carga de topics: mensaje de error.
   if (error) {
     return (
       <div className="max-w-6xl mx-auto">
@@ -185,6 +230,7 @@ const Dashboard = () => {
       <HeroSection />
       <StatsRow />
       <section className="flex flex-col md:flex-row justify-center gap-4 py-6 min-h-0 max-h-180">
+        {/* Sin topics todavía: invitación a crear el primero. Si hay: sidebar + vista de decks. */}
         {topics?.length === 0 ? (
           <div className="flex flex-col items-center gap-3">
             <h2 className="text-4xl font-bold">Add a new topic</h2>

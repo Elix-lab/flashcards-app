@@ -1,3 +1,11 @@
+/*
+ * ENCABEZADO DEL TOPIC SELECCIONADO (arriba de la lista de decks)
+ * ---------------------------------------------------------------
+ * Muestra título y descripción del topic, más dos acciones:
+ *   - Lápiz: abre un Popover con TopicForm en modo edit (→ handleEditTopic).
+ *   - Tacho: DELETE /api/topics/:id y, si sale bien, avisa a Dashboard (handleDeleteTopic).
+ * Ojo: en el backend, borrar un topic no borra sus decks.
+ */
 import { LuPencil, LuTrash2 } from "react-icons/lu";
 import type { Topic } from "../../types";
 import {
@@ -28,6 +36,7 @@ export function TopicHeader({
     setIsLoading(true);
     setIsError(false);
     try {
+      // Log de debug que quedó; se puede borrar.
       console.log(selectedTopic._id)
       const res = await fetch(`${API_URL}/topics/${selectedTopic._id}`, {
         method: "DELETE",

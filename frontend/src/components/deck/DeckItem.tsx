@@ -1,3 +1,11 @@
+/*
+ * FILA DE UN DECK
+ * ---------------
+ * Muestra número, título y descripción de un deck, más dos acciones:
+ *   - Lápiz: abre un Popover con DeckForm en modo edit.
+ *   - Tacho: DELETE /api/decks/:id y, si sale bien, avisa a Dashboard (handleDeleteDeck).
+ * Click en el título → navega a la página /deck (todavía en construcción).
+ */
 import { LuPencil, LuTrash2 } from "react-icons/lu";
 import type { Deck } from "../../types";
 import {
@@ -25,14 +33,18 @@ const DeckItem = ({
   handleDeleteDeck,
 }: DeckItemProps) => {
   const [isLoading, setIsLoading] = useState(false);
+  // OJO: arranca en true, así que "Error deleting" aparece apenas se renderiza la fila.
+  // Probablemente debería arrancar en false.
   const [isError, setIsError] = useState(true);
   const navigate = useNavigate();
 
+  // Todavía no pasa el id del deck: la página /deck no sabe qué deck mostrar.
   const handleClick = () => {
     navigate("/deck");
   };
 
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Evita que el click "suba" a elementos padres que también escuchen clicks.
     e.stopPropagation();
     setIsLoading(true);
     setIsError(false);

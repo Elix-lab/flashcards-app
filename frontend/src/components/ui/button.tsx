@@ -1,3 +1,10 @@
+/*
+ * COMPONENTE GENERADO POR SHADCN (no hace falta tocarlo).
+ * Botón basado en @base-ui/react con variantes de estilo (cva):
+ *   variant: default | outline | secondary | ghost | destructive | link
+ *   size:    default | xs | sm | lg | icon...
+ * Uso: <Button variant="outline" size="sm">Texto</Button>
+ */
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"

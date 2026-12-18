@@ -13,6 +13,11 @@ import {
 } from "#components/ui/popover";
 import TopicForm from "#components/topics/TopicForm";
 
+// Props (todas vienen de Dashboard):
+//   topics         → lista a mostrar
+//   topicHandler   → selecciona un topic (al hacer click en una card)
+//   selectedTopic  → _id del topic seleccionado (o null)
+//   handleNewTopic → se le pasa a TopicForm para avisar que se creó un topic
 // Types
 type TopicSidebarProps = {
   topics: Topic[];
@@ -56,6 +61,7 @@ const TopicsSidebar = ({
       </div>
       {/* List of Topic Cards */}
       <div className="flex md:flex-col md:max-h-160 gap-2.5 pb-3 pt-1 sm:p-1  overflow-auto scrollbar-thumb-secondary">
+        {/* Si todavía no hay topic seleccionado, se marca visualmente el primero (index 0). */}
         {topics &&
           topics.map((topic: Topic, index: number) => (
             <TopicCard

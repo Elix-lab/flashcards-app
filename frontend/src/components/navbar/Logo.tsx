@@ -1,3 +1,6 @@
+/*
+ * Logo de texto "FLASHMIND" (MIND en el color de acento).
+ */
 export function Logo() {
   return (
     <div className="flex items-center gap-2">

@@ -1,3 +1,6 @@
+/*
+ * Barra superior del dashboard: logo a la izquierda y StreakBadge a la derecha.
+ */
 import { Logo } from "./Logo";
 import { StreakBadge } from "./StreakBadge";
 

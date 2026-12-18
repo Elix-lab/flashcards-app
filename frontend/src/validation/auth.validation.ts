@@ -1,3 +1,8 @@
+/*
+ * Validaciones (Zod) de los formularios de SignUp y SignIn.
+ * Se chequean en el frontend antes de llamar a Better Auth,
+ * para no mandar requests con datos que seguro van a fallar.
+ */
 import {z} from 'zod'
 
 export const signUpSchema = z.object({

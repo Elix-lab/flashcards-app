@@ -1,3 +1,11 @@
+/*
+ * PÁGINA DE REGISTRO ("/signup")
+ * ------------------------------
+ * Formulario de nombre + email + contraseña.
+ * Flujo al enviar: FormData → validar con Zod (signUpSchema) → signUp() de Better Auth
+ * → si sale bien, el usuario ya queda logueado y se va a /dashboard.
+ * Misma estructura que SignIn.tsx (inputs no controlados).
+ */
 import { Button } from "#components/ui/button";
 import { useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
@@ -20,6 +28,8 @@ const SignUp = () => {
     e.preventDefault();
     setIsError(false);
     setIsLoading(true);
+    // FormData lee los valores de los inputs usando su atributo `name`
+    // (ojo: el input de usuario se llama "username" pero se manda como `name`).
     const formData = new FormData(e.currentTarget);
     const userName = String(formData.get("username"));
     const userEmail = String(formData.get("email"));
@@ -38,6 +48,7 @@ const SignUp = () => {
       return;
     }
 
+    // Crea el usuario en Better Auth; si sale bien, ya viene con la sesión iniciada.
     await signUp(userEmail, userName, userPassword, {
       onSuccess: async () => {
         setIsLoading(false);

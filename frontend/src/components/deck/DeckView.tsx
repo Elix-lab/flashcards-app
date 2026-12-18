@@ -1,3 +1,13 @@
+/*
+ * VISTA DE DECKS (columna derecha del dashboard)
+ * ----------------------------------------------
+ * Muestra el topic seleccionado y sus decks:
+ *   - TopicHeader: título/descripción del topic + editar/borrar topic
+ *   - Botón "New Deck" con un DeckForm en un Popover
+ *   - DeckList: la lista de decks
+ * No tiene estado propio: todo viene por props desde Dashboard y se reparte
+ * a los hijos. Si no hay topic seleccionado, no renderiza nada.
+ */
 import { TopicHeader } from "./TopicHeader";
 // import { SearchBar } from "./SearchBar";
 import { LuPlus } from "react-icons/lu";
@@ -58,6 +68,7 @@ const DeckView = ({
         </Popover>
       </div>
 
+      {/* Buscador de decks: desactivado por ahora (SearchBar no tiene lógica todavía). */}
       {/* <div className="mb-4 flex items-center gap-2 h-12">
         <SearchBar />
         <button className="flex items-center gap-2 h-full rounded-full border border-dark bg-card px-4 py-2.5 text-sm font-semibold hover:bg-muted-card transition-colors cursor-pointer">

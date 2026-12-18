@@ -1,3 +1,7 @@
+/*
+ * Contenedor de toda la app (se usa en App.tsx).
+ * Solo define el fondo, el alto mínimo y los márgenes laterales.
+ */
 import type { ReactNode } from "react";
 
 interface AppLayoutProps {
