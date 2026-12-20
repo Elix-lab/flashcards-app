@@ -16,7 +16,6 @@ import { ImSpinner2 } from "react-icons/im";
 import type { Topic } from "@/types";
 import { API_URL } from "@/lib/api";
 import { topicSchema } from "@/validation/topic.validation";
-import { useTopic } from "@/hooks/topic.hook";
 
 // Props. `handler` es handleNewTopic o handleEditTopic de Dashboard, según el modo.
 type TopicForm = {

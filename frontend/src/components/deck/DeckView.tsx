@@ -12,7 +12,6 @@ import { TopicHeader } from "@/components/deck/TopicHeader";
 // import { SearchBar } from "@/components/deck/SearchBar";
 import { LuPlus } from "react-icons/lu";
 import DeckList from "@/components/deck/DeckList";
-import type { Deck, Topic } from "@/types";
 import {
   Popover,
   PopoverContent,
