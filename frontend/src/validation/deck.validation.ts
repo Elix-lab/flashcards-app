@@ -1,3 +1,8 @@
+/*
+ * Validación (Zod) del formulario de decks (DeckForm.tsx).
+ * Tiene que coincidir con backend/src/validation/deck.validation.ts.
+ * Los máximos (25 / 60) también están repetidos en DeckForm como maxLength de los inputs.
+ */
 import {z} from 'zod'
 
 export const deckSchema = z.object({

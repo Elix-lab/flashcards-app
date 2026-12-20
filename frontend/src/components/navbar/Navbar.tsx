@@ -1,5 +1,8 @@
-import { Logo } from "./Logo";
-import { StreakBadge } from "./StreakBadge";
+/*
+ * Barra superior del dashboard: logo a la izquierda y StreakBadge a la derecha.
+ */
+import { Logo } from "@/components/navbar/Logo";
+import { StreakBadge } from "@/components/navbar/StreakBadge";
 
 export function Navbar() {
   return (

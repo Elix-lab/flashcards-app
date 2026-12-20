@@ -1,43 +1,37 @@
-import { TopicHeader } from "./TopicHeader";
-// import { SearchBar } from "./SearchBar";
+/*
+ * VISTA DE DECKS (columna derecha del dashboard)
+ * ----------------------------------------------
+ * Muestra el topic seleccionado y sus decks:
+ *   - TopicHeader: título/descripción del topic + editar/borrar topic
+ *   - Botón "New Deck" con un DeckForm en un Popover
+ *   - DeckList: la lista de decks
+ * No tiene estado propio: todo viene por props desde Dashboard y se reparte
+ * a los hijos. Si no hay topic seleccionado, no renderiza nada.
+ */
+import { TopicHeader } from "@/components/deck/TopicHeader";
+// import { SearchBar } from "@/components/deck/SearchBar";
 import { LuPlus } from "react-icons/lu";
-import DeckList from "./DeckList";
-import type { Deck, Topic } from "../../types";
+import DeckList from "@/components/deck/DeckList";
+import type { Deck, Topic } from "@/types";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "#components/ui/popover";
-import DeckForm from "#components/deck/DeckForm";
+} from "@/components/ui/popover";
+import DeckForm from "@/components/deck/DeckForm";
+import { useDeck } from "@/hooks/deck.hook";
+import { useTopic } from "@/hooks/topic.hook";
 
-type DeckViewProps = {
-  decks: Deck[];
-  selectedTopic: Topic | null;
-  handleNewDeck: (data: Deck) => void;
-  handleEditTopic: (data: Topic) => void;
-  handleDeleteTopic: (data: Topic) => void;
-  handleEdtiDeck: (data: Deck) => void;
-  handleDeleteDeck: (data: Deck) => void;
-};
+const DeckView = () => {
+  const { decks, handleNewDeck } = useDeck();
+  const { selectedTopic } = useTopic();
 
-const DeckView = ({
-  decks,
-  handleNewDeck,
-  selectedTopic,
-  handleEditTopic,
-  handleDeleteTopic,
-  handleEdtiDeck,
-  handleDeleteDeck,
-}: DeckViewProps) => {
   return selectedTopic ? (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-1">
       <div className="mb-3 flex items-start justify-between">
         <div>
-          <TopicHeader
-            selectedTopic={selectedTopic}
-            handleEditTopic={handleEditTopic}
-            handleDeleteTopic={handleDeleteTopic}
-          />
+          {/* Enviamos selectedTopic como prop porque es en este componente en el que estamos que chequeamos que no sea null */}
+          <TopicHeader selectedTopic={selectedTopic} />
         </div>
         <Popover>
           <PopoverTrigger
@@ -58,6 +52,7 @@ const DeckView = ({
         </Popover>
       </div>
 
+      {/* Buscador de decks: desactivado por ahora (SearchBar no tiene lógica todavía). */}
       {/* <div className="mb-4 flex items-center gap-2 h-12">
         <SearchBar />
         <button className="flex items-center gap-2 h-full rounded-full border border-dark bg-card px-4 py-2.5 text-sm font-semibold hover:bg-muted-card transition-colors cursor-pointer">
@@ -65,13 +60,7 @@ const DeckView = ({
         </button>
       </div> */}
 
-      {decks ? (
-        <DeckList
-          handleEdtiDeck={handleEdtiDeck}
-          handleDeleteDeck={handleDeleteDeck}
-          decks={decks}
-        />
-      ) : null}
+      {decks ? <DeckList/> : null}
     </div>
   ) : null;
 };

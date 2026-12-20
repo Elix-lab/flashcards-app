@@ -1,5 +1,13 @@
+/*
+ * PÁGINA DE DECK ("/deck") (EN CONSTRUCCIÓN)
+ * ------------------------------------------
+ * Se llega haciendo click en el título de un DeckItem.
+ * Por ahora solo muestra un gif y un botón para volver al dashboard.
+ * Idea a futuro: mostrar/estudiar las cards de un deck. Para eso la ruta
+ * debería llevar el id (ej: /decks/:deckId) y leerlo con useParams().
+ */
 import { useNavigate } from "react-router";
-import { Button } from "#components/ui/button";
+import { Button } from "@/components/ui/button";
 
 const Deck = () => {
   const navigate = useNavigate();

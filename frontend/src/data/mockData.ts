@@ -1,3 +1,10 @@
+/*
+ * DATOS DE PRUEBA (NO SE USAN)
+ * ----------------------------
+ * Restos del diseño inicial, de antes de tener backend. Ningún archivo los importa;
+ * los tipos reales están en src/types/index.ts. Se puede borrar.
+ * (FlashCard con `status` puede servir de idea para la futura página de estudio.)
+ */
 export interface Topic {
   id: string;
   name: string;

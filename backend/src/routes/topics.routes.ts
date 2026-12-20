@@ -1,3 +1,16 @@
+/*
+ * ROUTER DE TOPICS
+ * ----------------
+ * Montado en /api/topics (con requireAuth delante, ver server.ts).
+ *
+ *   GET    /api/topics                  → listar topics del usuario (con decksCount)
+ *   GET    /api/topics/:topicId         → un topic
+ *   GET    /api/topics/:topicId/decks   → decks de ese topic
+ *   POST   /api/topics                  → crear topic
+ *   POST   /api/topics/:topicId/decks   → crear deck dentro del topic
+ *   PATCH  /api/topics/:topicId         → editar topic
+ *   DELETE /api/topics/:topicId         → borrar topic
+ */
 import express from 'express'
 import { type Router } from 'express'
 import { createTopic, getTopics, getDecksByTopic, editTopic, getTopic, deleteTopic } from '../controllers/topics.controller.js'

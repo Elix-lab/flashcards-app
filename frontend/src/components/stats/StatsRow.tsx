@@ -2,10 +2,11 @@
  Main component for the Stats section
  */
 
-import StatCard from "./StatCard";
+import StatCard from "@/components/stats/StatCard";
 import { useEffect, useState } from "react";
-import { API_URL } from "../../lib/api";
+import { API_URL } from "@/lib/api";
 
+// Lo que devuelve GET /api/stats (backend/src/controllers/stats.controller.ts).
 type Stats = {
   topicsCount: number;
   decksCount: number;
@@ -17,6 +18,9 @@ const StatsRow = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState(false);
 
+  // Pide los totales una sola vez al montar. Mismo patrón con `ignore` que en Dashboard.
+  // OJO: no se vuelve a pedir cuando se crea o borra un topic/deck,
+  // así que los números quedan desactualizados hasta recargar la página.
   useEffect(() => {
     let ignore = false;
     setError(false);
@@ -46,6 +50,7 @@ const StatsRow = () => {
     };
   }, []);
 
+  // Una entrada por tarjeta; se renderizan con un map.
   const cardTypes: Array<{
     label: 'Topics'|'Decks'|'Cards';
     stat: number | undefined

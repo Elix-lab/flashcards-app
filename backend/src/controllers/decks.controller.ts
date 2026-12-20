@@ -1,8 +1,23 @@
+/*
+ * CONTROLLER DE DECKS
+ * -------------------
+ * Crear, editar y borrar decks. (Listar los decks de un topic está en
+ * topics.controller.ts → getDecksByTopic, porque la ruta cuelga de /topics.)
+ *
+ * Patrón que se repite en todos los controllers:
+ *   1. Validar params y/o body con Zod (safeParse no tira error, devuelve success).
+ *   2. Si algo es inválido → 400.
+ *   3. Operar en Mongo SIEMPRE filtrando por userId, así nadie toca datos ajenos.
+ *   4. Si no se encuentra el documento → 404.
+ *   5. Cualquier error inesperado cae en el catch → 400/500.
+ */
 import type { Request, Response } from "express";
 import { Deck } from "../models/Deck.js";
 import { deckSchema, deckParamsSchema } from "../validation/deck.validation.js";
 import { topicParamsSchema } from "../validation/topic.validation.js";
 
+// POST /api/topics/:topicId/decks
+// Body: { title, description } → responde 201 con el deck creado.
 export const createDeck = async (req: Request, res: Response) => {
   try {
     const validationDeck = deckSchema.safeParse(req.body);
@@ -20,6 +35,7 @@ export const createDeck = async (req: Request, res: Response) => {
 
     const { topicId } = validationParams.data;
 
+    // OJO: no se verifica que el topic exista ni que sea de este usuario.
     const newDeck = await Deck.create({
       ...validationDeck.data,
       topic: topicId,
@@ -31,6 +47,8 @@ export const createDeck = async (req: Request, res: Response) => {
   }
 };
 
+// PATCH /api/decks/:deckId
+// Body: { title, description } → responde 200 con el deck actualizado.
 export const editDeck = async (req: Request, res: Response) => {
   try {
     const validationParams = deckParamsSchema.safeParse(req.params);
@@ -48,6 +66,7 @@ export const editDeck = async (req: Request, res: Response) => {
 
     const { deckId } = validationParams.data;
 
+    // Buscar por id + userId: si el deck es de otro usuario, se trata como "no existe".
     const toEditDeck = await Deck.findOne({ _id: deckId, userId: req.user!.id });
     if (!toEditDeck) {
       return res.status(404).json({ message: "Deck not found in the DB" });
@@ -56,6 +75,7 @@ export const editDeck = async (req: Request, res: Response) => {
     toEditDeck.title = validationDeck.data.title;
     toEditDeck.description = validationDeck.data.description;
 
+    // save() actualiza también updatedAt.
     await toEditDeck.save();
 
     res.status(200).json(toEditDeck);
@@ -64,6 +84,8 @@ export const editDeck = async (req: Request, res: Response) => {
   }
 };
 
+// DELETE /api/decks/:deckId
+// Responde 200 con un mensaje si se borró, 404 si no existe (o no es del usuario).
 export const deleteDeck = async (req: Request, res: Response) => {
   try {
     const validationParams = deckParamsSchema.safeParse(req.params)
@@ -74,6 +96,7 @@ export const deleteDeck = async (req: Request, res: Response) => {
     }
 
   const { deckId } = validationParams.data;
+    // OJO: las cards de este deck no se borran (quedan huérfanas en la base).
     const deletedDeck = await Deck.findOneAndDelete({_id: deckId, userId: req.user!.id});
     if (!deletedDeck) {
       return res

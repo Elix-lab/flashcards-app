@@ -1,4 +1,9 @@
-import { authClient } from "./auth-client";
+/*
+ * Envoltorio de authClient.signUp.email para usarlo desde SignUp.tsx.
+ * Crea el usuario y además lo deja logueado (Better Auth setea la cookie de sesión).
+ * Mismos callbacks que sign-in.ts: onRequest / onSuccess / onError.
+ */
+import { authClient } from "@/lib/auth-client";
 
 export const signUp = async (
   email: string,

@@ -1,13 +1,23 @@
-import { Button } from "#components/ui/button";
+/*
+ * PÁGINA DE LOGIN ("/")
+ * ---------------------
+ * Formulario de email + contraseña.
+ * Flujo al enviar: leer los inputs con FormData → validar con Zod (signInSchema)
+ * → signIn() de Better Auth → si sale bien, ir a /dashboard.
+ *
+ * Los inputs son "no controlados": no tienen useState, se leen recién al hacer submit.
+ */
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import { signIn } from "#lib/sign-in";
+import { signIn } from "@/lib/sign-in";
 import { Link, useNavigate } from "react-router";
-import { signInSchema } from "../../validation/auth.validation";
+import { signInSchema } from "@/validation/auth.validation";
 import { ImSpinner2 } from "react-icons/im";
 
 const SignIn = () => {
   const navigate = useNavigate();
+  // Alterna el input de contraseña entre type="password" y type="text" (botón del ojo).
   const [showPassword, setShowPassword] = useState(false);
   const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -17,9 +27,11 @@ const SignIn = () => {
   };
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    // Evita que el navegador recargue la página al enviar el form.
     e.preventDefault();
     setIsError(false);
     setIsLoading(true);
+    // FormData lee los valores de los inputs usando su atributo `name`.
     const formData = new FormData(e.currentTarget);
     const userEmail = String(formData.get("email"));
     const userPassword = String(formData.get("password"));
@@ -34,6 +46,8 @@ const SignIn = () => {
       setIsLoading(false);
       return;
     }
+    // Si las credenciales son correctas, Better Auth guarda la cookie de sesión.
+    // `replace: true` para que "atrás" no vuelva al login.
     await signIn(userEmail, userPassword, {
       onSuccess: () => {
         setIsLoading(false);

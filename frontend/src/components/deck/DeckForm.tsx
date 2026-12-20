@@ -1,10 +1,22 @@
+/*
+ * FORMULARIO DE DECK (crear y editar)
+ * -----------------------------------
+ * Gemelo de TopicForm.tsx, pero para decks. Se muestra dentro de un Popover:
+ *   - DeckView → mode="create" + selectedTopic (el deck se crea dentro de ese topic)
+ *   - DeckItem → mode="edit"   + selectedDeck
+ *
+ * Flujo al enviar: validar con Zod → POST /api/topics/:topicId/decks (crear) o
+ * PATCH /api/decks/:deckId (editar) → si sale bien, llama a handler(deck)
+ * para que el Dashboard actualice su estado.
+ */
 import { useState } from "react";
-import { Button } from "../ui/button";
+import { Button } from "@/components/ui/button";
 import { ImSpinner2 } from "react-icons/im";
-import type { Deck, Topic } from "../../types";
-import { API_URL } from "#lib/api";
-import { deckSchema } from "../../validation/deck.validation";
+import type { Deck, Topic } from "@/types";
+import { API_URL } from "@/lib/api";
+import { deckSchema } from "@/validation/deck.validation";
 
+// Props. `handler` es handleNewDeck o handleEdtiDeck de Dashboard, según el modo.
 type DeckForm = {
   mode: "create" | "edit";
   selectedTopic?: Topic;
@@ -18,6 +30,7 @@ type DeckFormData = {
 };
 
 const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
+  // Valores iniciales: vacíos al crear, o los del deck actual al editar.
   const initialFormData = {
     default: {
       title: "",
@@ -29,6 +42,7 @@ const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
     },
   };
 
+  // Mismos límites que deckSchema (frontend y backend).
   const titleMaxLength: number = 25;
   const descriptionMaxLength: number = 60;
   const [formData, setFormData] = useState<{
@@ -37,12 +51,17 @@ const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
   }>(mode === "create" ? initialFormData.default : initialFormData.deck);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
+  // Valores derivados que se usan para deshabilitar el botón:
+  //   emptyInput → algún campo está vacío
+  //   sameData   → OJO: a pesar del nombre, es true cuando los datos CAMBIARON
+  //                respecto del deck original (en modo create siempre es true).
   const emptyInput =
     formData.title.trim() === "" || formData.description.trim() === "";
   const sameData =
     formData.title !== selectedDeck?.title ||
     formData.description !== selectedDeck?.description;
 
+  // Requests a la API para cada modo.
   const createFetch = (data: DeckFormData) => {
     return fetch(`${API_URL}/topics/${selectedTopic?._id}/decks`, {
       method: "POST",
@@ -60,6 +79,7 @@ const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
     });
   };
 
+  // Un solo handler para los dos campos: usa el `id` del input como clave.
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
@@ -91,6 +111,7 @@ const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
         setIsError(true);
         throw new Error(`Error: ${res.status}`);
       }
+      // El backend devuelve el deck creado/editado; se lo pasamos al Dashboard.
       const data: Deck = await res.json();
       handler(data);
       setIsError(false);
@@ -172,6 +193,7 @@ const DeckForm = ({ mode, selectedTopic, selectedDeck, handler }: DeckForm) => {
             <ImSpinner2 size={36} className="animate-spin" />
           </span>
         ) : (
+          // Texto del botón: "Create" o "Edit".
           mode.charAt(0).toUpperCase() + mode.slice(1)
         )}
       </Button>

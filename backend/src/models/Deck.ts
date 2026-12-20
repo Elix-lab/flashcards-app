@@ -1,3 +1,11 @@
+/*
+ * MODELO Deck (Mongoose)
+ * ----------------------
+ * Un mazo de cards dentro de un Topic.
+ *   - `topic` apunta al Topic al que pertenece.
+ *   - `userId` es el dueño (id de Better Auth).
+ * `timestamps: true` agrega createdAt y updatedAt (se usa createdAt para ordenar).
+ */
 import { Schema, model } from "mongoose";
 
 const deckSchema = new Schema(

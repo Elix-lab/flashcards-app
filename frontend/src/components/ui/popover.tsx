@@ -1,3 +1,12 @@
+/*
+ * COMPONENTE GENERADO POR SHADCN (no hace falta tocarlo).
+ * Popover (cuadrito flotante) basado en @base-ui/react. Uso en la app:
+ *   <Popover>
+ *     <PopoverTrigger render={<button>...</button>} />   ← el botón que lo abre
+ *     <PopoverContent>...formulario...</PopoverContent>   ← lo que se muestra
+ *   </Popover>
+ * `render` reemplaza el botón por defecto del trigger por el elemento que le pases.
+ */
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "cn"

@@ -1,3 +1,10 @@
+/*
+ * Tipos de los datos tal como los devuelve la API (JSON de Mongo).
+ * Son el "contrato" entre frontend y backend: si cambia un modelo en
+ * backend/src/models/, hay que actualizarlo acá también.
+ */
+// Un deck. `topic` es el _id del Topic al que pertenece.
+// `__v` es un campo interno de Mongoose (versión del documento); no se usa.
 export type Deck = {
   _id: string;
   title: string;
@@ -8,6 +15,8 @@ export type Deck = {
   __v: number;
 };
 
+// Un topic. `decksCount` no existe en la base: lo agrega el backend
+// en GET /api/topics y POST /api/topics.
 export type Topic = {
   createdAt: string;
   description: string;
@@ -16,3 +25,25 @@ export type Topic = {
   _id: string;
   decksCount: number;
 };
+
+export type topicContextValue = {
+    topics: Topic[];
+    setTopics: React.Dispatch<React.SetStateAction<Topic[]>>;
+    error: boolean;
+    setError: React.Dispatch<React.SetStateAction<boolean>>;
+    isLoading: boolean;
+    setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+    selectedTopic: Topic | null;
+    setSelectedTopic: React.Dispatch<React.SetStateAction<Topic | null>>;
+    topicHandler: (topic: Topic) => void;
+    handleNewTopic: (topic: Topic) => void;
+    handleEditTopic: (topic: Topic) => void;
+    handleDeleteTopic: (topic: Topic) => void;
+  };
+
+  export type decksContextValue = {
+    decks: Deck[];
+    handleNewDeck: (data: Deck) => void;
+    handleEdtiDeck: (data: Deck) => void;
+    handleDeleteDeck: (data: Deck) => void;
+  }

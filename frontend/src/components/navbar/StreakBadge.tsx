@@ -1,5 +1,10 @@
-import { Button } from "#components/ui/button";
-import { authClient } from "#lib/auth-client";
+/*
+ * Lado derecho de la navbar.
+ * El nombre viene del diseño original ("7 day streak" + avatar, que quedó comentado abajo).
+ * Hoy solo tiene el botón "Sign out": cierra la sesión en Better Auth y vuelve a "/".
+ */
+import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
 import { useNavigate } from "react-router";
 import { useState } from "react";
 import { ImSpinner2 } from "react-icons/im";
@@ -10,6 +15,8 @@ export function StreakBadge() {
 
   const handleClick = async () => {
     setIsLoading(true);
+    // Borra la sesión en el backend y la cookie; al terminar bien navega al login.
+    // (Si falla, isLoading queda en true y el spinner no se va.)
     await authClient.signOut({
       fetchOptions: { onSuccess: () => navigate("/") },
     });

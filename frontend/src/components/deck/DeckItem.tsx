@@ -1,14 +1,22 @@
+/*
+ * FILA DE UN DECK
+ * ---------------
+ * Muestra número, título y descripción de un deck, más dos acciones:
+ *   - Lápiz: abre un Popover con DeckForm en modo edit.
+ *   - Tacho: DELETE /api/decks/:id y, si sale bien, avisa a Dashboard (handleDeleteDeck).
+ * Click en el título → navega a la página /deck (todavía en construcción).
+ */
 import { LuPencil, LuTrash2 } from "react-icons/lu";
-import type { Deck } from "../../types";
+import type { Deck } from "@/types";
 import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-} from "#components/ui/popover";
+} from "@/components/ui/popover";
 import { useState } from "react";
 import { ImSpinner2 } from "react-icons/im";
-import { API_URL } from "#lib/api";
-import DeckForm from "#components/deck/DeckForm";
+import { API_URL } from "@/lib/api";
+import DeckForm from "@/components/deck/DeckForm";
 import { useNavigate } from "react-router";
 
 type DeckItemProps = {
@@ -25,14 +33,16 @@ const DeckItem = ({
   handleDeleteDeck,
 }: DeckItemProps) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(false);
+  const [isError, setIsError] = useState(true);
   const navigate = useNavigate();
 
+  // Todavía no pasa el id del deck: la página /deck no sabe qué deck mostrar.
   const handleClick = () => {
     navigate("/deck");
   };
 
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Evita que el click "suba" a elementos padres que también escuchen clicks.
     e.stopPropagation();
     setIsLoading(true);
     setIsError(false);
