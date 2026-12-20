@@ -33,7 +33,7 @@ const DeckItem = ({
   handleDeleteDeck,
 }: DeckItemProps) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [isError, setIsError] = useState(true);
+  const [isError, setIsError] = useState(false);
   const navigate = useNavigate();
 
   // Todavía no pasa el id del deck: la página /deck no sabe qué deck mostrar.
