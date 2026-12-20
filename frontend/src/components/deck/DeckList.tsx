@@ -6,7 +6,7 @@ import DeckItem from "@/components/deck/DeckItem";
 import { useDeck } from "@/hooks/deck.hook";
 
 const DeckList = () => {
-  const {decks, handleEdtiDeck, handleDeleteDeck} = useDeck()
+  const {decks} = useDeck()
   return (
     <div className="flex min-h-0 h-160 flex-1 flex-col gap-2 overflow-y-auto scrollbar-thumb-secondary">
       {decks &&
@@ -17,8 +17,6 @@ const DeckList = () => {
             // así que el más viejo queda con el 01 y el más nuevo con el número más alto.
             index={decks.length - index}
             deck={deck}
-            handleEdtiDeck={handleEdtiDeck}
-            handleDeleteDeck={handleDeleteDeck}
           />
         ))}
     </div>

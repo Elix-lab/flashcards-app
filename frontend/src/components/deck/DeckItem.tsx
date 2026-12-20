@@ -18,23 +18,18 @@ import { ImSpinner2 } from "react-icons/im";
 import { API_URL } from "@/lib/api";
 import DeckForm from "@/components/deck/DeckForm";
 import { useNavigate } from "react-router";
+import { useDeck } from "@/hooks/deck.hook";
 
 type DeckItemProps = {
   index: number;
   deck: Deck;
-  handleEdtiDeck: (data: Deck) => void;
-  handleDeleteDeck: (data: Deck) => void;
 };
 
-const DeckItem = ({
-  index,
-  deck,
-  handleEdtiDeck,
-  handleDeleteDeck,
-}: DeckItemProps) => {
+const DeckItem = ({ index, deck }: DeckItemProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const navigate = useNavigate();
+  const { handleEdtiDeck, handleDeleteDeck } = useDeck();
 
   // Todavía no pasa el id del deck: la página /deck no sabe qué deck mostrar.
   const handleClick = () => {
