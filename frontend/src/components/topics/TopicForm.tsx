@@ -11,11 +11,12 @@
  * Los inputs son "controlados": su valor vive en el estado formData.
  */
 import { useState } from "react";
-import { Button } from "../ui/button";
+import { Button } from "@/components/ui/button";
 import { ImSpinner2 } from "react-icons/im";
-import type { Topic } from "../../types";
-import { API_URL } from "#lib/api";
-import { topicSchema } from "../../validation/topic.validation";
+import type { Topic } from "@/types";
+import { API_URL } from "@/lib/api";
+import { topicSchema } from "@/validation/topic.validation";
+import { useTopic } from "@/hooks/topic.hook";
 
 // Props. `handler` es handleNewTopic o handleEditTopic de Dashboard, según el modo.
 type TopicForm = {
@@ -103,8 +104,7 @@ const TopicForm = ({ mode, selectedTopic, handler }: TopicForm) => {
       setIsError(false);
       setIsLoading(true);
 
-      const res =
-        mode === "create"
+      const res = mode === "create"
           ? await createFetch(result.data)
           : await editFetch(result.data);
 

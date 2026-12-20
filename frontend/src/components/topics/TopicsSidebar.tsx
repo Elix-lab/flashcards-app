@@ -4,14 +4,15 @@ Also allows the user to create new ones
  */
 
 import { useEffect } from "react";
-import TopicCard from "./TopicCard";
-import type { Topic } from "../../types";
+import TopicCard from "@/components/topics/TopicCard";
+import type { Topic } from "@/types";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "#components/ui/popover";
-import TopicForm from "#components/topics/TopicForm";
+} from "@/components/ui/popover";
+import TopicForm from "@/components/topics/TopicForm";
+import { useTopic } from "@/hooks/topic.hook";
 
 // Props (todas vienen de Dashboard):
 //   topics         → lista a mostrar
@@ -19,26 +20,19 @@ import TopicForm from "#components/topics/TopicForm";
 //   selectedTopic  → _id del topic seleccionado (o null)
 //   handleNewTopic → se le pasa a TopicForm para avisar que se creó un topic
 // Types
-type TopicSidebarProps = {
-  topics: Topic[];
-  topicHandler: (topic: Topic) => void;
-  selectedTopic: string | null;
-  handleNewTopic: (data: Topic) => void;
-};
+
 
 // COMPONENT
-const TopicsSidebar = ({
-  topics,
-  topicHandler,
-  selectedTopic,
-  handleNewTopic,
-}: TopicSidebarProps) => {
+const TopicsSidebar = () => {
+  const {topics, handleNewTopic, topicHandler, selectedTopic} = useTopic()
+  const selectedTopicId = selectedTopic?._id
+  
   // First Topic is selected if the user didn't select any topic manually
   useEffect(() => {
-    if (!selectedTopic && topics.length > 0) {
+    if (!selectedTopicId && topics.length > 0) {
       topicHandler(topics[0]);
     }
-  }, [topics, selectedTopic, topicHandler]);
+  }, [topics, selectedTopicId, topicHandler]);
 
   return (
     <aside className="md:w-80 shrink-0 p-1">
@@ -68,7 +62,7 @@ const TopicsSidebar = ({
               key={topic._id}
               topic={topic}
               isSelected={
-                selectedTopic ? selectedTopic === topic._id : index === 0
+                selectedTopicId ? selectedTopicId === topic._id : index === 0
               }
               onSelect={topicHandler}
             />

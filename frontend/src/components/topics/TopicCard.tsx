@@ -3,7 +3,7 @@
  * Al hacer click llama a onSelect(topic) → Dashboard lo marca como seleccionado.
  * isSelected cambia el estilo (borde oscuro + sombra) y el color del puntito.
  */
-import type { Topic } from "../../types";
+import type { Topic } from "@/types";
 
 
 const TopicCard = ({

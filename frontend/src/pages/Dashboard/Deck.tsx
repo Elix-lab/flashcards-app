@@ -7,7 +7,7 @@
  * debería llevar el id (ej: /decks/:deckId) y leerlo con useParams().
  */
 import { useNavigate } from "react-router";
-import { Button } from "#components/ui/button";
+import { Button } from "@/components/ui/button";
 
 const Deck = () => {
   const navigate = useNavigate();

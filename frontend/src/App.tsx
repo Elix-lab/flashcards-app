@@ -12,12 +12,13 @@
  * AppLayout envuelve todo y solo pone el fondo y los márgenes.
  */
 import { Route, Routes } from "react-router";
-import { AppLayout } from "./components/layout/AppLayout";
-import Dashboard from "./pages/Dashboard/Dashboard";
-import SignIn from "./pages/Dashboard/SignIn";
-import SignUp from "./pages/Dashboard/SignUp";
-import Deck from "./pages/Dashboard/Deck";
-import ProtectedRoute from "#components/ProtectedRoute";
+import { AppLayout } from "@/components/layout/AppLayout";
+import Dashboard from "@/pages/Dashboard/Dashboard";
+import SignIn from "@/pages/Dashboard/SignIn";
+import SignUp from "@/pages/Dashboard/SignUp";
+import Deck from "@/pages/Dashboard/Deck";
+import ProtectedRoute from "@/components/ProtectedRoute";
+import ProvidersRoute from "@/components/ProvidersRoute";
 
 function App() {
   return (
@@ -27,8 +28,10 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
         {/* Ruta "layout" sin path: no agrega nada a la URL, solo protege a sus hijas. */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/deck" element={<Deck />} />
+          <Route element={<ProvidersRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/deck" element={<Deck />} />
+          </Route>
         </Route>
       </Routes>
       {/* <Dashboard/> */}

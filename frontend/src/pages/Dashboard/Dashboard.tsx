@@ -19,176 +19,23 @@
  *
  * Layout: Navbar → HeroSection → StatsRow → [TopicsSidebar | DeckView]
  */
-import TopicsSidebar from "../../components/topics/TopicsSidebar";
-import { HeroSection } from "../../components/hero/HeroSection";
-import DeckView from "../../components/deck/DeckView";
-import { Navbar } from "../../components/navbar/Navbar";
-import StatsRow from "../../components/stats/StatsRow";
-import { useState, useEffect } from "react";
-import type { Topic } from "../../types";
-import { API_URL } from "../../lib/api";
+import TopicsSidebar from "@/components/topics/TopicsSidebar";
+import { HeroSection } from "@/components/hero/HeroSection";
+import DeckView from "@/components/deck/DeckView";
+import { Navbar } from "@/components/navbar/Navbar";
+import StatsRow from "@/components/stats/StatsRow";
 import { LuPlus } from "react-icons/lu";
 import { ImSpinner2 } from "react-icons/im";
-import type { Deck } from "../../types";
 import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-} from "#components/ui/popover";
-import TopicForm from "#components/topics/TopicForm";
+} from "@/components/ui/popover";
+import TopicForm from "@/components/topics/TopicForm";
+import { useTopic } from "@/hooks/topic.hook";
 
 const Dashboard = () => {
-  // Estado principal (ver el comentario de arriba).
-  // isLoading/error se refieren solo a la carga inicial de topics.
-  const [topics, setTopics] = useState<Topic[]>([]);
-  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
-  const [error, setError] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [decks, setDecks] = useState<Deck[]>([]);
-
-  useEffect(() => {
-    let ignore = false;
-    setIsLoading(true);
-    setError(false);
-    // 1) Cargar los topics una sola vez al montar la página.
-    // `ignore` evita actualizar el estado si el componente se desmontó antes de que
-    // llegue la respuesta (y, con StrictMode, descarta la respuesta del primer montaje).
-    const fetchTopics = async () => {
-      try {
-        const res = await fetch(`${API_URL}/topics`, {
-          credentials: "include"
-        });
-        if (!res.ok) {
-          throw new Error(`Error: ${res.status}`);
-        }
-        const data = await res.json();
-        if (!ignore) {
-          setError(false);
-          setTopics(data);
-          setIsLoading(false);
-        }
-      } catch (error) {
-        if (!ignore) {
-          console.error(error);
-          setIsLoading(false);
-          setError(true);
-        }
-      }
-    };
-    fetchTopics();
-    return () => {
-      ignore = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    let ignore = false;
-
-    // 2) Cada vez que cambia el topic seleccionado, cargar sus decks.
-    // El primer topic se selecciona automáticamente desde TopicsSidebar.
-    const fetchDecks = async () => {
-      try {
-        const res = await fetch(
-          `${API_URL}/topics/${selectedTopic?._id}/decks`, {credentials:"include"}
-        );
-        if (!res.ok) {
-          throw new Error(`Error: ${res.status}`);
-        }
-        const data = await res.json();
-
-        if (!ignore) {
-          setDecks(data);
-        }
-      } catch (error) {
-        if (!ignore) {
-          console.error(error);
-        }
-      }
-    };
-    if (selectedTopic) {
-      fetchDecks();
-    }
-    return () => {
-      ignore = true;
-    };
-  }, [selectedTopic]);
-
-  // HANDLERS
-  // Se llaman desde los componentes hijos DESPUÉS de que el request a la API salió bien.
-  // No hacen fetch: solo actualizan el estado local para que coincida con el servidor.
-  //
-  // Click en un TopicCard → pasa a ser el topic seleccionado (dispara el useEffect de decks).
-  const topicHandler = (topic: Topic) => {
-    setSelectedTopic(topic);
-  };
-
-  // Topic recién creado: va primero en la lista (igual que el orden del backend) y queda seleccionado.
-  const handleNewTopic = (data: Topic) => {
-    setTopics((prev) => [data, ...prev]);
-    setSelectedTopic(data);
-  };
-
-  // Deck recién creado: se agrega arriba y se suma 1 al decksCount de su topic.
-  const handleNewDeck = (data: Deck) => {
-    setDecks((prev) => [data, ...prev]);
-    setTopics((prev) =>
-      prev.map((topic) =>
-        topic._id === data.topic
-          ? { ...topic, decksCount: topic.decksCount + 1 }
-          : topic,
-      ),
-    );
-  };
-
-  // Topic editado: se reemplaza en la lista. Se mezcla { ...topic, ...data } porque
-  // el backend devuelve el topic sin decksCount y así se conserva el valor anterior.
-  const handleEditTopic = (data: Topic) => {
-    setTopics((prev) =>
-      prev.map((topic) =>
-        topic._id === data._id ? { ...topic, ...data } : topic,
-      ),
-    );
-    setSelectedTopic(data);
-  };
-
-  // Deck editado: se reemplaza en la lista. ("Edti" es un typo de "Edit".)
-  const handleEdtiDeck = (data: Deck) => {
-    setDecks((prev) =>
-      prev.map((deck) => (deck._id === data._id ? { ...deck, ...data } : deck)),
-    );
-  };
-
-  // Topic borrado: se saca de la lista y se selecciona el que quedó en la misma posición
-  // (o el último, si se borró el último; o null si no quedan topics).
-  // Los decks se vacían; el useEffect los vuelve a cargar para el nuevo topic seleccionado.
-  const handleDeleteTopic = (data: Topic) => {
-    const deletedTopicIndex = topics.findIndex(
-      (topic) => topic._id === data._id,
-    );
-    const remainingTopics = topics.filter((topic) => topic._id !== data._id);
-    const nextSelectedTopic =
-      deletedTopicIndex === -1
-        ? null
-        : (remainingTopics[deletedTopicIndex] ??
-          remainingTopics[remainingTopics.length - 1] ??
-          null);
-
-    setTopics(remainingTopics);
-    setSelectedTopic(nextSelectedTopic);
-    setDecks([]);
-  };
-
-  // Deck borrado: se saca de la lista y se resta 1 al decksCount de su topic.
-  const handleDeleteDeck = (data: Deck) => {
-    setDecks((prev) => prev.filter((deck) => deck._id !== data._id));
-    setTopics((prev) =>
-      prev.map((topic) =>
-        topic._id === data.topic
-          ? { ...topic, decksCount: topic.decksCount - 1 }
-          : topic,
-      ),
-    );
-  };
+  const { isLoading, error, topics, handleNewTopic } = useTopic();
 
   // RENDER
   // Mientras cargan los topics: mismo layout pero con un spinner en lugar del contenido.
@@ -250,21 +97,8 @@ const Dashboard = () => {
           </div>
         ) : (
           <>
-            <TopicsSidebar
-              topics={topics}
-              topicHandler={topicHandler}
-              selectedTopic={selectedTopic?._id ?? null}
-              handleNewTopic={handleNewTopic}
-            />
-            <DeckView
-              decks={decks}
-              selectedTopic={selectedTopic}
-              handleNewDeck={handleNewDeck}
-              handleEditTopic={handleEditTopic}
-              handleDeleteTopic={handleDeleteTopic}
-              handleEdtiDeck={handleEdtiDeck}
-              handleDeleteDeck={handleDeleteDeck}
-            />
+            <TopicsSidebar />
+            <DeckView />
           </>
         )}
       </section>

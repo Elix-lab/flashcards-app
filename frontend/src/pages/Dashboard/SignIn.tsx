@@ -7,12 +7,12 @@
  *
  * Los inputs son "no controlados": no tienen useState, se leen recién al hacer submit.
  */
-import { Button } from "#components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import { signIn } from "#lib/sign-in";
+import { signIn } from "@/lib/sign-in";
 import { Link, useNavigate } from "react-router";
-import { signInSchema } from "../../validation/auth.validation";
+import { signInSchema } from "@/validation/auth.validation";
 import { ImSpinner2 } from "react-icons/im";
 
 const SignIn = () => {

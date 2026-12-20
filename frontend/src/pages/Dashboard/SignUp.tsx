@@ -6,12 +6,12 @@
  * → si sale bien, el usuario ya queda logueado y se va a /dashboard.
  * Misma estructura que SignIn.tsx (inputs no controlados).
  */
-import { Button } from "#components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import { signUp } from "#lib/sign-up";
+import { signUp } from "@/lib/sign-up";
 import { useNavigate, Link } from "react-router";
-import { signUpSchema } from "../../validation/auth.validation";
+import { signUpSchema } from "@/validation/auth.validation";
 import { ImSpinner2 } from "react-icons/im";
 
 const SignUp = () => {

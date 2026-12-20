@@ -2,9 +2,9 @@
  Main component for the Stats section
  */
 
-import StatCard from "./StatCard";
+import StatCard from "@/components/stats/StatCard";
 import { useEffect, useState } from "react";
-import { API_URL } from "../../lib/api";
+import { API_URL } from "@/lib/api";
 
 // Lo que devuelve GET /api/stats (backend/src/controllers/stats.controller.ts).
 type Stats = {

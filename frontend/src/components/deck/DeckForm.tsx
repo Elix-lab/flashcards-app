@@ -10,11 +10,11 @@
  * para que el Dashboard actualice su estado.
  */
 import { useState } from "react";
-import { Button } from "../ui/button";
+import { Button } from "@/components/ui/button";
 import { ImSpinner2 } from "react-icons/im";
-import type { Deck, Topic } from "../../types";
-import { API_URL } from "#lib/api";
-import { deckSchema } from "../../validation/deck.validation";
+import type { Deck, Topic } from "@/types";
+import { API_URL } from "@/lib/api";
+import { deckSchema } from "@/validation/deck.validation";
 
 // Props. `handler` es handleNewDeck o handleEdtiDeck de Dashboard, según el modo.
 type DeckForm = {

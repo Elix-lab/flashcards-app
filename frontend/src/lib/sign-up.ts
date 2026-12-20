@@ -3,7 +3,7 @@
  * Crea el usuario y además lo deja logueado (Better Auth setea la cookie de sesión).
  * Mismos callbacks que sign-in.ts: onRequest / onSuccess / onError.
  */
-import { authClient } from "./auth-client";
+import { authClient } from "@/lib/auth-client";
 
 export const signUp = async (
   email: string,

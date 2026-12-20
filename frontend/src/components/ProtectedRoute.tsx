@@ -10,7 +10,7 @@
  * que rechaza con 401 cualquier request sin sesión.
  */
 import { Navigate, Outlet } from "react-router";
-import { authClient } from "#lib/auth-client";
+import { authClient } from "@/lib/auth-client";
 import { ImSpinner2 } from "react-icons/im";
 import { useEffect, useState } from "react";
 

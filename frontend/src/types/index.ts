@@ -25,3 +25,25 @@ export type Topic = {
   _id: string;
   decksCount: number;
 };
+
+export type topicContextValue = {
+    topics: Topic[];
+    setTopics: React.Dispatch<React.SetStateAction<Topic[]>>;
+    error: boolean;
+    setError: React.Dispatch<React.SetStateAction<boolean>>;
+    isLoading: boolean;
+    setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
+    selectedTopic: Topic | null;
+    setSelectedTopic: React.Dispatch<React.SetStateAction<Topic | null>>;
+    topicHandler: (topic: Topic) => void;
+    handleNewTopic: (topic: Topic) => void;
+    handleEditTopic: (topic: Topic) => void;
+    handleDeleteTopic: (topic: Topic) => void;
+  };
+
+  export type decksContextValue = {
+    decks: Deck[];
+    handleNewDeck: (data: Deck) => void;
+    handleEdtiDeck: (data: Deck) => void;
+    handleDeleteDeck: (data: Deck) => void;
+  }
