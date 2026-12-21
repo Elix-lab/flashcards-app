@@ -32,8 +32,8 @@ const DeckItem = ({ index, deck }: DeckItemProps) => {
   const { handleEdtiDeck, handleDeleteDeck } = useDeck();
 
   // Todavía no pasa el id del deck: la página /deck no sabe qué deck mostrar.
-  const handleClick = () => {
-    navigate("/deck");
+  const handleNavigation = () => {
+    navigate(`/decks/${deck._id}`);
   };
 
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -63,21 +63,24 @@ const DeckItem = ({ index, deck }: DeckItemProps) => {
 
   return (
     <div className="flex items-center gap-4 rounded-3xl border border-border-card bg-card px-4 py-3 hover:border-border-dark transition-colors ">
+      {/* Numeration */}
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-lavender text-xs font-bold">
         <span>{String(index).padStart(2, "0")}</span>
       </div>
-
+      {/* Title & description */}
       <div className="flex-1">
         <p
           className="w-fit cursor-pointer text-sm font-semibold hover:underline"
-          onClick={handleClick}
+          onClick={handleNavigation}
         >
           {deck.title}
         </p>
         <p className="text-xs text-text-muted">{deck.description}</p>
       </div>
 
+      {/* Buttons: edit & delete */}
       <div className="flex items-center gap-1 [&>button]:hover:bg-muted-card">
+        {/* Edit button */}
         <Popover>
           <PopoverTrigger
             render={
@@ -93,6 +96,7 @@ const DeckItem = ({ index, deck }: DeckItemProps) => {
             }
           />
           <PopoverContent>
+            {/* Editing Form */}
             <DeckForm
               mode="edit"
               selectedDeck={deck}
@@ -100,6 +104,7 @@ const DeckItem = ({ index, deck }: DeckItemProps) => {
             />
           </PopoverContent>
         </Popover>
+        {/* Deleting button */}
         <button
           className="text-text-muted rounded-full p-1 cursor-pointer"
           onClick={handleDelete}

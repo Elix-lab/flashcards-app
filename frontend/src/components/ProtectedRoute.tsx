@@ -45,7 +45,7 @@ const ProtectedRoute = () => {
     return <Navigate to="/" replace />;
   }
 
-  // Outlet = "acá va la ruta hija que matcheó" (Dashboard o Deck).
+  // Outlet = "acá va la ruta hija que matcheó" (Dashboard o Decks).
   return <Outlet />;
 };
 
