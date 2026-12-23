@@ -1,75 +1,60 @@
-# React + TypeScript + Vite
+# Flashcards App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> 🚧 **In development.** This is the project I'm currently working on.
 
-Currently, two official plugins are available:
+A web app for creating flashcards and organizing them by topic and deck.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I'm building it mainly to practice backend development with Node.js, Express and a non-relational database (MongoDB), and to work with React without Next.js.
 
-## React Compiler
+## What works today
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Sign up and sign in with email and password.
+- Create, edit and delete topics and decks.
+- Separate data for each user: everyone sees only their own.
+- Dashboard with the total number of topics, decks and cards.
+- Responsive design for mobile and desktop.
 
-## Expanding the ESLint configuration
+## What's missing
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Creating cards from the interface (for now, this is only possible through the API).
+- Viewing, editing and deleting cards.
+- The page for each deck, where you'll study its cards.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Part | Technologies |
+| --- | --- |
+| Backend | Node.js, Express, TypeScript, Zod |
+| Database | MongoDB with Mongoose |
+| Authentication | Better Auth |
+| Frontend | React, Vite, TypeScript, React Router, Tailwind CSS, shadcn |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Running it locally
 
-```
+You need Node.js, pnpm and a MongoDB database.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. Create the file `backend/.env`:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+   ```env
+   MONGODB_URI=your_connection_string
+   BETTER_AUTH_SECRET=a_long_random_key
+   BETTER_AUTH_URL=http://localhost:5173
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Start the backend, which runs on port 8080:
 
-```
+   ```bash
+   cd backend
+   pnpm install
+   pnpm dev
+   ```
+
+3. In another terminal, start the frontend:
+
+   ```bash
+   cd frontend
+   pnpm install
+   pnpm dev
+   ```
+
+4. Open `http://localhost:5173`.
