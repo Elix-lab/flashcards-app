@@ -4,7 +4,7 @@
  *   /           → SignIn (pública)
  *   /signup     → SignUp (pública)
  *   /dashboard  → Dashboard (protegida: topics + decks)
- *   /deck       → Decks (protegida, todavía en construcción)
+ *   /decks/:id  → Cards (protegida: header del deck + sus cards)
  *
  * Las rutas protegidas están anidadas dentro de <ProtectedRoute />, que verifica
  * la sesión y, si no hay, redirige a "/". Si hay sesión, renderiza la ruta hija

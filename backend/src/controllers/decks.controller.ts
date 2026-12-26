@@ -1,7 +1,7 @@
 /*
  * CONTROLLER DE DECKS
  * -------------------
- * Crear, editar y borrar decks. (Listar los decks de un topic está en
+ * Crear, traer uno, editar y borrar decks. (Listar los decks de un topic está en
  * topics.controller.ts → getDecksByTopic, porque la ruta cuelga de /topics.)
  *
  * Patrón que se repite en todos los controllers (todo dentro del try):
@@ -45,6 +45,30 @@ export const createDeck = async (req: Request, res: Response) => {
     res.status(201).json(newDeck);
   } catch (error) {
     res.status(400).json({ message: "Error creating the deck", error: error });
+  }
+};
+
+// GET /api/decks/:deckId
+// → 200 con un deck, 404 si no existe (o no es del usuario). Lo usa la página de cards.
+export const getDeck = async (req: Request, res: Response) => {
+  try {
+    const validationParams = deckParamsSchema.safeParse(req.params);
+    if (!validationParams.success) {
+      return res
+        .status(400)
+        .json({ message: "Invalid Deck ID", error: validationParams.error });
+    }
+
+    const { deckId } = validationParams.data;
+
+    const deck = await Deck.findOne({ _id: deckId, userId: req.user!.id });
+    if (!deck) {
+      return res.status(404).json({ message: "Deck not found" });
+    }
+
+    res.status(200).json(deck);
+  } catch (error) {
+    res.status(500).json({ message: "Error getting the deck", error: error });
   }
 };
 

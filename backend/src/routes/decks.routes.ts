@@ -4,6 +4,7 @@
  * Montado en /api/decks (con requireAuth delante, ver server.ts).
  * Solo conecta cada método + URL con su controller; la lógica está en controllers/.
  *
+ *   GET    /api/decks/:deckId                → un deck
  *   PATCH  /api/decks/:deckId                → editar un deck
  *   DELETE /api/decks/:deckId                → borrar un deck (y sus cards)
  *   GET    /api/decks/:deckId/cards          → listar las cards del deck
@@ -16,11 +17,12 @@
 import express from 'express'
 import type { Router } from 'express'
 import { createCard, deleteCard, editCard, getCards } from '../controllers/cards.controller.js'
-import { deleteDeck, editDeck } from '../controllers/decks.controller.js'
+import { deleteDeck, editDeck, getDeck } from '../controllers/decks.controller.js'
 
 const router: Router = express.Router()
 
 // Decks
+router.get('/:deckId', getDeck)
 router.patch('/:deckId', editDeck)
 router.delete('/:deckId', deleteDeck)
 
