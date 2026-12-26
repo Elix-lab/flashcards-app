@@ -47,9 +47,8 @@ app.use(express.json())
 // y, si la hay, deja el usuario en req.user para que los controllers filtren por userId.
 app.use('/api/topics',requireAuth, topicRoutes)
 app.use('/api/decks', requireAuth, deckRoutes)
-// Las rutas de cards todavía no existen como router propio (ver routes/cards.routes.ts).
-// Por ahora crear una card se hace desde decks.routes: POST /api/decks/:deckId/cards
-// app.use('/api/cards', requireAuth )
+// Las rutas de cards no tienen router propio: cuelgan de decks.routes
+// (/api/decks/:deckId/cards).
 app.use('/api/stats', requireAuth, statsRoutes)
 
 // Server

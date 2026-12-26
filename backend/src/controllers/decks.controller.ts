@@ -4,7 +4,7 @@
  * Crear, editar y borrar decks. (Listar los decks de un topic está en
  * topics.controller.ts → getDecksByTopic, porque la ruta cuelga de /topics.)
  *
- * Patrón que se repite en todos los controllers:
+ * Patrón que se repite en todos los controllers (todo dentro del try):
  *   1. Validar params y/o body con Zod (safeParse no tira error, devuelve success).
  *   2. Si algo es inválido → 400.
  *   3. Operar en Mongo SIEMPRE filtrando por userId, así nadie toca datos ajenos.
@@ -13,6 +13,7 @@
  */
 import type { Request, Response } from "express";
 import { Deck } from "../models/Deck.js";
+import { Card } from "../models/Card.js";
 import { deckSchema, deckParamsSchema } from "../validation/deck.validation.js";
 import { topicParamsSchema } from "../validation/topic.validation.js";
 
@@ -85,6 +86,7 @@ export const editDeck = async (req: Request, res: Response) => {
 };
 
 // DELETE /api/decks/:deckId
+// Borra el deck y todas sus cards.
 // Responde 200 con un mensaje si se borró, 404 si no existe (o no es del usuario).
 export const deleteDeck = async (req: Request, res: Response) => {
   try {
@@ -96,7 +98,6 @@ export const deleteDeck = async (req: Request, res: Response) => {
     }
 
   const { deckId } = validationParams.data;
-    // OJO: las cards de este deck no se borran (quedan huérfanas en la base).
     const deletedDeck = await Deck.findOneAndDelete({_id: deckId, userId: req.user!.id});
     if (!deletedDeck) {
       return res
@@ -106,6 +107,8 @@ export const deleteDeck = async (req: Request, res: Response) => {
           deletedTopic: deletedDeck,
         });
     }
+    // Borrar también las cards del deck, así no quedan huérfanas en la base.
+    await Card.deleteMany({ deck: deckId, userId: req.user!.id });
     res.status(200).json({ message: "Deck deleted successfully" });
   } catch (error) {
     console.error(error);

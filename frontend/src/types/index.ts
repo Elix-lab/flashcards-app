@@ -26,6 +26,18 @@ export type Topic = {
   decksCount: number;
 };
 
+export type Card = {
+  _id: string;
+  front: string;
+  back: string;
+  deck: string;
+  topic: string;
+  userId: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
 export type topicContextValue = {
     topics: Topic[];
     setTopics: React.Dispatch<React.SetStateAction<Topic[]>>;

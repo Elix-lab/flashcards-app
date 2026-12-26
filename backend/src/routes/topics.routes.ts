@@ -9,7 +9,7 @@
  *   POST   /api/topics                  → crear topic
  *   POST   /api/topics/:topicId/decks   → crear deck dentro del topic
  *   PATCH  /api/topics/:topicId         → editar topic
- *   DELETE /api/topics/:topicId         → borrar topic
+ *   DELETE /api/topics/:topicId         → borrar topic (y sus decks y cards)
  */
 import express from 'express'
 import { type Router } from 'express'

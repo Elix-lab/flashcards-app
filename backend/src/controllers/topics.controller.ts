@@ -12,6 +12,7 @@
 import type { Request, Response } from "express";
 import { Topic } from "../models/Topic.js";
 import { Deck } from "../models/Deck.js";
+import { Card } from "../models/Card.js";
 import {
   topicSchema,
   topicParamsSchema,
@@ -179,6 +180,7 @@ export const editTopic = async (req: Request, res: Response) => {
 };
 
 // DELETE /api/topics/:topicId
+// Borra el topic con todos sus decks y cards.
 // → 200 con un mensaje si se borró, 404 si no existe (o no es del usuario).
 export const deleteTopic = async (req: Request, res: Response) => {
   try {
@@ -192,7 +194,6 @@ export const deleteTopic = async (req: Request, res: Response) => {
 
     const { topicId } = validation.data;
 
-    // OJO: los decks (y cards) de este topic no se borran; quedan huérfanos en la base.
     const deletedTopic = await Topic.findOneAndDelete({_id: topicId, userId: req.user!.id});
 
     if (!deletedTopic) {
@@ -200,6 +201,10 @@ export const deleteTopic = async (req: Request, res: Response) => {
         message: "No topic found with this ID",
       });
     }
+
+    // Borrar en cascada las cards y los decks de este topic.
+    await Card.deleteMany({ topic: topicId, userId: req.user!.id });
+    await Deck.deleteMany({ topic: topicId, userId: req.user!.id });
 
     res.status(200).json({
       message: "Topic deleted successfully",

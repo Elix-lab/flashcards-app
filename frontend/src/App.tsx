@@ -16,9 +16,9 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import Dashboard from "@/pages/Dashboard";
 import SignIn from "@/pages/SignIn";
 import SignUp from "@/pages/SignUp";
-import Decks from "@/pages/Decks";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import ProvidersRoute from "@/components/ProvidersRoute";
+import Cards from "@/pages/Cards";
 
 function App() {
   return (
@@ -30,7 +30,7 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<ProvidersRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/decks/:id" element={<Decks />} />
+            <Route path="/decks/:id" element={<Cards />} />
           </Route>
         </Route>
       </Routes>

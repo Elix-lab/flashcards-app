@@ -1,0 +1,94 @@
+import type { Card } from "@/types";
+import { PopoverTrigger, Popover, PopoverContent } from "../ui/popover";
+import { useState } from "react";
+import { LuPencil, LuTrash2 } from "react-icons/lu";
+import { ImSpinner2 } from "react-icons/im";
+import { API_URL } from "@/lib/api";
+
+const CardListItem = ({ card, index, deckId }: { card: Card; index: number,deckId:string }) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+
+  const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
+      // Evita que el click "suba" a elementos padres que también escuchen clicks.
+      e.stopPropagation();
+      setIsLoading(true);
+      setIsError(false);
+      try {
+        const res = await fetch(`${API_URL}/decks/${deckId}cards/${card._id}`, {
+          method: "DELETE",
+          credentials: "include",
+        });
+        if (!res.ok) {
+          setIsLoading(false);
+          setIsError(true);
+          return;
+        }
+        // handleDeleteDeck(deck);--------------------
+        setIsError(false);
+        setIsLoading(false);
+      } catch (error) {
+        console.error(error);
+        setIsLoading(false);
+        setIsError(true);
+      }
+    };
+  
+
+  return (
+    <div className="flex items-center gap-4 rounded-3xl border border-border-card bg-card px-4 py-3 hover:border-border-dark transition-colors ">
+      {/* Numeration */}
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-lavender text-xs font-bold">
+        <span>{String(index).padStart(2, "0")}</span>
+      </div>
+      {/* Title & description */}
+      <div className="flex-1">
+        <p className="w-fit cursor-pointer text-sm font-semibold hover:underline">
+          {card.front}
+        </p>
+        <p className="text-xs text-text-muted">{card.back}</p>
+      </div>
+
+      {/* Buttons: edit & delete */}
+      <div className="flex items-center gap-1 [&>button]:hover:bg-muted-card">
+        {/* Edit button */}
+        <Popover>
+          <PopoverTrigger
+            render={
+              <button
+                onClick={(e: React.MouseEvent<HTMLButtonElement>) =>
+                  e.stopPropagation()
+                }
+                className="text-text-muted rounded-full p-1 cursor-pointer"
+                disabled={isLoading}
+              >
+                <LuPencil />
+              </button>
+            }
+          />
+          <PopoverContent>
+            {/* Editing Form */}
+            {/* <DeckForm
+              mode="edit"
+              selectedDeck={deck}
+              handler={handleEdtiDeck}
+            /> */}
+          </PopoverContent>
+        </Popover>
+        {/* Deleting button */}
+        <button
+          className="text-text-muted rounded-full p-1 cursor-pointer"
+          onClick={handleDelete}
+          disabled={isLoading}
+        >
+          {isLoading ? <ImSpinner2 className="animate-spin" /> : <LuTrash2 />}
+        </button>
+        {isError ? (
+          <p className="mx-auto text-xs text-text-error">Error deleting</p>
+        ) : null}
+      </div>
+    </div>
+  );
+};
+
+export default CardListItem;

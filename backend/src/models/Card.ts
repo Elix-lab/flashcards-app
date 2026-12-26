@@ -4,11 +4,11 @@
  * Una flashcard: pregunta (front) y respuesta (back).
  * Relaciones: Topic 1 → N Deck 1 → N Card
  *   - `deck` apunta al Deck al que pertenece.
+ *   - `topic` apunta al Topic del deck. Se copia del deck al crear la card,
+ *     así podemos filtrar o borrar cards por topic sin buscar antes los decks.
  *   - `userId` es el dueño (id de Better Auth). Se guarda en todos los modelos
  *     para poder filtrar por usuario sin tener que hacer joins.
  * `timestamps: true` agrega createdAt y updatedAt automáticamente.
- *
- * Por ahora solo se usa para crear cards y para contarlas en stats.
  */
 import mongoose, { Schema, model } from "mongoose";
 
@@ -27,6 +27,11 @@ const cardSchema = new Schema(
     deck: {
       type: Schema.Types.ObjectId,
       ref: "Deck",
+      required: true,
+    },
+    topic: {
+      type: Schema.Types.ObjectId,
+      ref: "Topic",
       required: true,
     },
     userId: {
