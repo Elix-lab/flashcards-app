@@ -1,7 +1,8 @@
 /*
  * LISTA DE CARDS
  * --------------
- * Recibe las cards y los handlers desde la página Cards y se los pasa a cada CardListItem.
+ * Recibe las cards, la card seleccionada y los handlers desde la página Cards
+ * y se los pasa a cada CardListItem.
  * La numeración va de mayor a menor porque las cards vienen ordenadas de la más nueva a la más vieja.
  */
 import type { Card } from "@/types";
@@ -10,6 +11,8 @@ import CardListItem from "./CardListItem";
 type CardListProps = {
   cardList: Card[];
   deckId: string;
+  selectedCardId: string | null;
+  handleSelectCard: (cardId: string) => void;
   handleEditCard: (card: Card) => void;
   handleDeleteCard: (card: Card) => void;
 };
@@ -17,6 +20,8 @@ type CardListProps = {
 const CardList = ({
   cardList,
   deckId,
+  selectedCardId,
+  handleSelectCard,
   handleEditCard,
   handleDeleteCard,
 }: CardListProps) => {
@@ -36,6 +41,8 @@ const CardList = ({
           card={card}
           index={cardList.length - index}
           deckId={deckId}
+          isSelected={card._id === selectedCardId}
+          handleSelectCard={handleSelectCard}
           handleEditCard={handleEditCard}
           handleDeleteCard={handleDeleteCard}
         />

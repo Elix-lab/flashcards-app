@@ -1,7 +1,9 @@
 /*
  * FILA DE UNA CARD
  * ----------------
- * Gemelo de DeckItem.tsx. Muestra número, front (pregunta) y back (respuesta), más dos acciones:
+ * Gemelo de DeckItem.tsx. Muestra número, front (pregunta) y back (respuesta) recortados
+ * (el texto completo se ve en CardPreview). Click en la fila → la selecciona.
+ * Dos acciones:
  *   - Lápiz: abre un Popover con CardForm en modo edit (→ handleEditCard).
  *   - Tacho: DELETE /api/decks/:deckId/cards/:cardId y, si sale bien, avisa a la página Cards
  *     (handleDeleteCard) para sacarla de la lista.
@@ -18,6 +20,8 @@ type CardListItemProps = {
   card: Card;
   index: number;
   deckId: string;
+  isSelected: boolean;
+  handleSelectCard: (cardId: string) => void;
   handleEditCard: (card: Card) => void;
   handleDeleteCard: (card: Card) => void;
 };
@@ -26,13 +30,17 @@ const CardListItem = ({
   card,
   index,
   deckId,
+  isSelected,
+  handleSelectCard,
   handleEditCard,
   handleDeleteCard,
 }: CardListItemProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
 
-  const handleDelete = async () => {
+  const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Evita que el click "suba" a la fila y la seleccione.
+    e.stopPropagation();
     setIsLoading(true);
     setIsError(false);
     try {
@@ -54,15 +62,20 @@ const CardListItem = ({
   };
 
   return (
-    <div className="flex items-center gap-4 rounded-3xl border border-border-card bg-card px-4 py-3 hover:border-border-dark transition-colors ">
+    <div
+      onClick={() => handleSelectCard(card._id)}
+      className={`flex cursor-pointer items-center gap-4 rounded-3xl border bg-card px-4 py-3 hover:border-border-dark transition-colors ${
+        isSelected ? "border-border-dark" : "border-border-card"
+      }`}
+    >
       {/* Numeration */}
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-lavender text-xs font-bold">
         <span>{String(index).padStart(2, "0")}</span>
       </div>
-      {/* Front & back */}
-      <div className="flex-1">
-        <p className="text-sm font-semibold">{card.front}</p>
-        <p className="text-xs text-text-muted">{card.back}</p>
+      {/* Front & back (recortados a 1 línea; min-w-0 hace que line-clamp funcione dentro del flex) */}
+      <div className="min-w-0 flex-1">
+        <p className="line-clamp-1 text-sm font-semibold">{card.front}</p>
+        <p className="line-clamp-1 text-xs text-text-muted">{card.back}</p>
       </div>
 
       {/* Buttons: edit & delete */}
@@ -72,6 +85,9 @@ const CardListItem = ({
           <PopoverTrigger
             render={
               <button
+                onClick={(e: React.MouseEvent<HTMLButtonElement>) =>
+                  e.stopPropagation()
+                }
                 className="text-text-muted rounded-full p-1 cursor-pointer"
                 disabled={isLoading}
               >
@@ -79,7 +95,7 @@ const CardListItem = ({
               </button>
             }
           />
-          <PopoverContent>
+          <PopoverContent className="w-96">
             <CardForm
               mode="edit"
               deckId={deckId}

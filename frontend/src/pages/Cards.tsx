@@ -6,7 +6,9 @@
  * (GET /api/decks/:id/cards). Así funciona aunque se recargue la página.
  *   - DeckHeader: título/descripción del deck + editar deck
  *   - Botón "Add card" con un CardForm en un Popover
- *   - CardList: la lista de cards (cada una se puede editar o borrar)
+ *   - CardList (izquierda): la lista de cards. Click en una la selecciona; cada una
+ *     se puede editar o borrar.
+ *   - CardPreview (derecha): la card seleccionada con su front y su back.
  * Esta página es dueña del estado de las cards: los handlers de crear/editar/borrar
  * se pasan por props a CardForm y CardList.
  */
@@ -18,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import CardList from "@/components/cards/CardList";
 import DeckHeader from "@/components/cards/DeckHeader";
 import CardForm from "@/components/cards/CardForm";
+import CardPreview from "@/components/cards/CardPreview";
 import {
   Popover,
   PopoverContent,
@@ -33,6 +36,9 @@ const Cards = () => {
   const { handleEdtiDeck } = useDeck();
   const [deck, setDeck] = useState<Deck | null>(null);
   const [cards, setCards] = useState<Card[]>([]);
+  // Guardamos solo el id de la card seleccionada, no la card entera: así, si se edita,
+  // el preview muestra la versión nueva porque la busca en la lista.
+  const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
 
@@ -73,6 +79,11 @@ const Cards = () => {
     };
   }, [id]);
 
+  // Card que se muestra en el preview. Si no hay ninguna seleccionada o la seleccionada
+  // ya no existe (por ejemplo, se borró), se muestra la primera de la lista.
+  const selectedCard =
+    cards.find((card) => card._id === selectedCardId) ?? cards[0] ?? null;
+
   // Deck editado: actualizamos el de esta página y también el del context,
   // así el dashboard lo muestra actualizado al volver.
   const handleEditDeck = (data: Deck) => {
@@ -81,9 +92,11 @@ const Cards = () => {
   };
 
   // Handlers de cards: actualizan la lista sin volver a pedirla al backend.
-  // Card nueva: va arriba, porque la lista está ordenada de la más nueva a la más vieja.
+  // Card nueva: va arriba (la lista está ordenada de la más nueva a la más vieja)
+  // y queda seleccionada para verla en el preview.
   const handleNewCard = (card: Card) => {
     setCards((prev) => [card, ...prev]);
+    setSelectedCardId(card._id);
   };
 
   const handleEditCard = (card: Card) => {
@@ -128,17 +141,26 @@ const Cards = () => {
                   </button>
                 }
               />
-              <PopoverContent>
+              <PopoverContent className="w-96">
                 <CardForm mode="create" deckId={id} handler={handleNewCard} />
               </PopoverContent>
             </Popover>
           </div>
-          <CardList
-            cardList={cards}
-            deckId={id}
-            handleEditCard={handleEditCard}
-            handleDeleteCard={handleDeleteCard}
-          />
+          {/* Lista a la izquierda (ocupa el espacio que sobra) y card seleccionada a la
+              derecha (ancho fijo). En móvil solo se ve la lista. */}
+          <div className="flex min-h-0 flex-1 gap-6">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+              <CardList
+                cardList={cards}
+                deckId={id}
+                selectedCardId={selectedCard?._id ?? null}
+                handleSelectCard={setSelectedCardId}
+                handleEditCard={handleEditCard}
+                handleDeleteCard={handleDeleteCard}
+              />
+            </div>
+            <CardPreview card={selectedCard} />
+          </div>
         </>
       ) : null}
     </div>

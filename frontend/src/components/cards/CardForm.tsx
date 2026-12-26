@@ -1,7 +1,8 @@
 /*
  * FORMULARIO DE CARD (crear y editar)
  * -----------------------------------
- * Gemelo de DeckForm.tsx, pero para cards. Se muestra dentro de un Popover:
+ * Gemelo de DeckForm.tsx, pero para cards. Se muestra dentro de un Popover más ancho (w-96)
+ * y los textareas se pueden estirar hacia abajo (resize-y), porque el texto puede ser largo:
  *   - Cards (página)  → mode="create" (la card se crea dentro del deck deckId)
  *   - CardListItem    → mode="edit"   + selectedCard
  *
@@ -29,8 +30,8 @@ type CardFormData = {
 };
 
 // Mismos límites que cardSchema (frontend y backend).
-const frontMaxLength = 200;
-const backMaxLength = 500;
+const frontMaxLength = 150;
+const backMaxLength = 250;
 
 const CardForm = ({ mode, deckId, selectedCard, handler }: CardFormProps) => {
   // Valores iniciales: vacíos al crear, o los de la card actual al editar.
@@ -133,9 +134,9 @@ const CardForm = ({ mode, deckId, selectedCard, handler }: CardFormProps) => {
         <textarea
           name="front"
           id="front"
-          rows={2}
+          rows={3}
           maxLength={frontMaxLength}
-          className="resize-none border border-border rounded-lg bg-card px-3 py-2.5"
+          className="resize-y max-h-48 border border-border rounded-lg bg-card px-3 py-2.5"
           value={formData.front}
           onChange={handleChange}
           required
@@ -157,9 +158,9 @@ const CardForm = ({ mode, deckId, selectedCard, handler }: CardFormProps) => {
         <textarea
           name="back"
           id="back"
-          rows={4}
+          rows={6}
           maxLength={backMaxLength}
-          className="resize-none border border-border rounded-lg px-3 py-2.5"
+          className="resize-y max-h-80 border border-border rounded-lg px-3 py-2.5"
           value={formData.back}
           onChange={handleChange}
           required
